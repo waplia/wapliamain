@@ -141,7 +141,6 @@ export default function ServiceDetail() {
                     alt={service.name}
                     loading="lazy"
                     className="w-full h-full object-cover rounded-[2.5rem]"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                 </div>
               </RevealOnScroll>

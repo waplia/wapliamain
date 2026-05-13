@@ -5,7 +5,16 @@ import { CheckCircle2, Mail, Phone, MapPin, Building, Globe2 } from "lucide-reac
 import { offices } from "@/data/offices";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { MagneticButton } from "@/components/primitives/MagneticButton";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import heroImg from "@/assets/images/contact-hero.webp";
+
+const CONTACT_FAQS = [
+  { q: "How quickly will you respond?", a: "All inquiries get a reply from a human within one business day, usually within 4 hours during US/EU working hours." },
+  { q: "Do you sign NDAs before initial calls?", a: "Yes. We will sign your NDA, or send ours, before discussing any sensitive product or commercial details." },
+  { q: "What happens after I submit the form?", a: "A solutions architect reviews your request, schedules a 30-minute discovery call, and follows up with a tailored proposal within 5 business days." },
+  { q: "What's the smallest engagement you take?", a: "Discovery sprints start around $15k and run 2-4 weeks. Build engagements typically start around $40k." },
+  { q: "Can you work with our existing team?", a: "Absolutely. We embed senior engineers into your stack, repos, and rituals — or we run as a fully independent squad. You choose the model." },
+];
 
 export default function Contact() {
   const [formState, setFormState] = useState<"idle" | "success">("idle");
@@ -171,6 +180,27 @@ export default function Contact() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section className="py-32 bg-card border-t">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="text-center mb-16">
+            <RevealOnScroll>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Before you ask</h2>
+              <p className="text-xl text-muted-foreground">Quick answers to what new clients ask us most when they reach out.</p>
+            </RevealOnScroll>
+          </div>
+          <RevealOnScroll delay={0.1}>
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {CONTACT_FAQS.map((f, i) => (
+                <AccordionItem key={i} value={`cf-${i}`} className="border bg-background rounded-2xl px-6">
+                  <AccordionTrigger className="text-left text-lg font-bold hover:no-underline py-6">{f.q}</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-6">{f.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </RevealOnScroll>
         </div>
       </section>
     </Layout>

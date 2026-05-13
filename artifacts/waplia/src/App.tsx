@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { HelmetProvider } from "react-helmet-async";
+import { CustomCursor } from "@/components/primitives/CustomCursor";
+import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Services = lazy(() => import("@/pages/Services"));
@@ -19,17 +21,9 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient();
 
-function Fallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-    </div>
-  );
-}
-
 function Router() {
   return (
-    <Suspense fallback={<Fallback />}>
+    <Suspense fallback={<RouteSkeleton />}>
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/services" component={Services} />
@@ -53,6 +47,7 @@ function App() {
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <CustomCursor />
               <Router />
             </WouterRouter>
             <Toaster />

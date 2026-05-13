@@ -1,12 +1,10 @@
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { blogPosts } from "@/data/blogPosts";
-import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Clock, Search, Tag } from "lucide-react";
+import { Calendar, Clock, Search, Tag } from "lucide-react";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { useState } from "react";
 import featuredImg from "@/assets/images/blog-featured.webp";
-import { Link } from "wouter";
 
 export default function Blog() {
   const [filter, setFilter] = useState("All");
