@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { services } from "@/data/services";
@@ -8,11 +9,16 @@ import { Button } from "@/components/ui/button";
 export default function ServiceDetail() {
   const { slug } = useParams();
   const [, setLocation] = useLocation();
-  
-  const service = services.find(s => s.slug === slug);
+
+  const service = services.find((s) => s.slug === slug);
+
+  useEffect(() => {
+    if (!service) {
+      setLocation("/services");
+    }
+  }, [service, setLocation]);
 
   if (!service) {
-    setLocation("/services");
     return null;
   }
 
