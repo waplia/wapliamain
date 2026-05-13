@@ -260,6 +260,14 @@ export function Navbar() {
               >
                 About
               </Link>
+              <Link
+                href="/blog"
+                className={`text-sm font-semibold transition-colors ${
+                  location === "/blog" ? "text-primary" : "text-foreground/80 hover:text-foreground"
+                }`}
+              >
+                Blog
+              </Link>
             </nav>
 
             <div className="hidden lg:flex items-center gap-5">

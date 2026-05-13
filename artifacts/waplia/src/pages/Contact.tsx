@@ -51,7 +51,7 @@ export default function Contact() {
       <section className="relative min-h-[60vh] flex items-center pt-32 pb-24 overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
-          <img src={heroImg} alt="Global connections" className="w-full h-full object-cover" />
+          <img src={heroImg} alt="Global connections" loading="lazy" className="w-full h-full object-cover" />
         </div>
         
         <div className="container relative z-20 mx-auto px-4 max-w-4xl text-center">

@@ -33,7 +33,7 @@ const SITE_JSON_LD = {
 
 export function SEO({ title, description, image, url, preloadImage, jsonLd }: SEOProps) {
   const fullTitle = /waplia/i.test(title) ? title : `${title} | Waplia Digital Solutions`;
-  const canonicalUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://waplia.com');
+  const canonicalUrl = url || (typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}`.replace(/\/$/, '') || `${window.location.origin}/` : 'https://waplia.com');
   const imageUrl = image || '/opengraph.jpg';
 
   const blocks: Record<string, unknown>[] = [ORG_JSON_LD, SITE_JSON_LD];

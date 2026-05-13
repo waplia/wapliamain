@@ -92,6 +92,7 @@ export default function Blog() {
                     <img 
                       src={featuredImg} 
                       alt={featuredPost.title} 
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-6 left-6">
@@ -195,6 +196,7 @@ export default function Blog() {
                           <img 
                             src={post.coverImageUrl} 
                             alt={post.title} 
+                            loading="lazy"
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                           />
                           <div className="absolute top-4 left-4">
