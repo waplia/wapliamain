@@ -1,22 +1,15 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft } from "lucide-react";
-import { asset } from "@/lib/assets";
+import { caseStudies } from "@/data/caseStudies";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
-
-const CASES = [
-  { img: "case-study-1.webp", title: "Global FinTech Platform", tag: "Finance", metric: "$2.1B", metricLabel: "annual transaction volume", blurb: "Re-platformed a multi-currency trading desk onto an event-sourced Node + Kafka core, cutting settlement latency by 71%." },
-  { img: "case-study-2.webp", title: "Next-Gen Telehealth EHR", tag: "Healthcare", metric: "1.4M", metricLabel: "patient records migrated", blurb: "HIPAA-aligned EHR built on FHIR APIs with native iOS/Android apps and an AI triage assistant for 38 specialties." },
-  { img: "case-study-3.webp", title: "AI Supply Chain Routing", tag: "Logistics", metric: "31%", metricLabel: "fuel cost reduction", blurb: "ML-driven route optimization platform processing 4M shipments/week across 14 countries, integrated with SAP TM." },
-  { img: "case-study-1.webp", title: "Enterprise Learning Platform", tag: "EdTech", metric: "850K", metricLabel: "active learners", blurb: "White-label LMS with adaptive learning paths, live cohorts, and SCORM-compatible authoring used by 40+ Fortune 1000 L&D teams." },
-  { img: "case-study-2.webp", title: "Connected Retail Cloud", tag: "Retail", metric: "12x", metricLabel: "checkout throughput", blurb: "Headless commerce stack unifying 300+ stores, online, and marketplace channels with real-time inventory across regions." },
-];
 
 export function CaseStudiesCarousel() {
   const [i, setI] = useState(0);
-  const cs = CASES[i];
-  const next = () => setI((p) => (p + 1) % CASES.length);
-  const prev = () => setI((p) => (p - 1 + CASES.length) % CASES.length);
+  const cs = caseStudies[i];
+  const next = () => setI((p) => (p + 1) % caseStudies.length);
+  const prev = () => setI((p) => (p - 1 + caseStudies.length) % caseStudies.length);
 
   return (
     <section className="py-32 bg-card border-b">
@@ -24,7 +17,7 @@ export function CaseStudiesCarousel() {
         <div className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <RevealOnScroll>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Work that speaks for itself.</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl">Recent products engineered for our enterprise partners.</p>
+            <p className="text-xl text-muted-foreground max-w-2xl">Recent products engineered for our partners. Click any card to read the full case study.</p>
           </RevealOnScroll>
           <div className="flex items-center gap-3">
             <button onClick={prev} aria-label="Previous case study" className="w-12 h-12 rounded-full border bg-background hover:bg-primary hover:text-primary-foreground transition-colors flex items-center justify-center">
@@ -39,27 +32,33 @@ export function CaseStudiesCarousel() {
         <div className="relative overflow-hidden rounded-[2rem] border bg-background min-h-[480px]">
           <AnimatePresence mode="wait">
             <motion.div
-              key={cs.title}
+              key={cs.slug}
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="grid lg:grid-cols-2 gap-0"
             >
-              <div className="aspect-[4/3] lg:aspect-auto relative overflow-hidden">
-                <img src={asset(cs.img)} alt={cs.title} loading="lazy" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
+              <Link href={`/portfolio/${cs.slug}`} className="group aspect-[4/3] lg:aspect-auto relative overflow-hidden block">
+                <div className={`absolute inset-0 bg-gradient-to-br ${cs.accent} mix-blend-multiply z-10`} />
+                <img src={cs.coverImageUrl} alt={cs.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10" />
+              </Link>
               <div className="p-10 md:p-14 flex flex-col justify-center">
-                <div className="text-sm font-bold text-primary uppercase tracking-wider mb-4">{cs.tag}</div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-6">{cs.title}</h3>
-                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">{cs.blurb}</p>
+                <div className="text-sm font-bold text-primary uppercase tracking-wider mb-4">{cs.industry} · {cs.service}</div>
+                <h3 className="text-3xl md:text-4xl font-bold mb-6">
+                  <Link href={`/portfolio/${cs.slug}`} className="hover:text-primary transition-colors">{cs.title}</Link>
+                </h3>
+                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">{cs.summary}</p>
                 <div className="flex items-baseline gap-4 mb-10">
-                  <div className="text-5xl md:text-6xl font-bold text-primary">{cs.metric}</div>
-                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider max-w-[160px]">{cs.metricLabel}</div>
+                  <div className="text-5xl md:text-6xl font-bold text-primary">{cs.metrics[0].value}</div>
+                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider max-w-[160px]">{cs.metrics[0].label}</div>
                 </div>
-                <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider">
-                  <span>Case study {i + 1} of {CASES.length}</span>
+                <div className="flex items-center justify-between gap-4">
+                  <Link href={`/portfolio/${cs.slug}`} className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary hover:gap-3 transition-all">
+                    Read case study <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Case study {i + 1} of {caseStudies.length}</span>
                 </div>
               </div>
             </motion.div>
@@ -67,14 +66,20 @@ export function CaseStudiesCarousel() {
         </div>
 
         <div className="flex items-center justify-center gap-3 mt-10">
-          {CASES.map((_, idx) => (
+          {caseStudies.map((c, idx) => (
             <button
-              key={idx}
+              key={c.slug}
               aria-label={`Go to case study ${idx + 1}`}
               onClick={() => setI(idx)}
               className={`h-2 rounded-full transition-all ${idx === i ? "w-12 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"}`}
             />
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link href="/portfolio" className="inline-flex items-center gap-2 px-6 h-12 rounded-full border bg-background font-bold text-sm hover:border-primary/50 hover:text-primary transition-all">
+            See the full portfolio <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

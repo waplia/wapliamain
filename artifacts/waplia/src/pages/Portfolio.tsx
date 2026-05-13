@@ -7,14 +7,22 @@ import { caseStudies } from "@/data/caseStudies";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 
 const INDUSTRIES = ["All", ...Array.from(new Set(caseStudies.map((c) => c.industry)))];
+const STACKS = Array.from(new Set(caseStudies.flatMap((c) => c.techStack))).sort();
 
 export default function Portfolio() {
   const [filter, setFilter] = useState<string>("All");
+  const [activeStacks, setActiveStacks] = useState<string[]>([]);
 
-  const filtered = useMemo(
-    () => (filter === "All" ? caseStudies : caseStudies.filter((c) => c.industry === filter)),
-    [filter],
-  );
+  const toggleStack = (s: string) =>
+    setActiveStacks((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
+
+  const filtered = useMemo(() => {
+    return caseStudies.filter((c) => {
+      const industryOk = filter === "All" || c.industry === filter;
+      const stackOk = activeStacks.length === 0 || activeStacks.every((s) => c.techStack.includes(s));
+      return industryOk && stackOk;
+    });
+  }, [filter, activeStacks]);
 
   return (
     <Layout>
@@ -63,24 +71,54 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="py-12 bg-background border-b sticky top-20 z-30 backdrop-blur-md bg-background/80">
-        <div className="container mx-auto px-4 max-w-6xl flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground mr-2">
-            <Filter className="w-4 h-4" /> Filter
-          </span>
-          {INDUSTRIES.map((ind) => (
-            <button
-              key={ind}
-              onClick={() => setFilter(ind)}
-              className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
-                filter === ind
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                  : "bg-card border hover:border-primary/50 text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {ind}
-            </button>
-          ))}
+      <section className="py-10 bg-background border-b sticky top-20 z-30 backdrop-blur-md bg-background/80">
+        <div className="container mx-auto px-4 max-w-6xl space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground mr-2">
+              <Filter className="w-4 h-4" /> Industry
+            </span>
+            {INDUSTRIES.map((ind) => (
+              <button
+                key={ind}
+                onClick={() => setFilter(ind)}
+                className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
+                  filter === ind
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                    : "bg-card border hover:border-primary/50 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {ind}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-2">Stack</span>
+            {STACKS.map((s) => {
+              const active = activeStacks.includes(s);
+              return (
+                <button
+                  key={s}
+                  onClick={() => toggleStack(s)}
+                  aria-pressed={active}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    active
+                      ? "bg-foreground text-background"
+                      : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {s}
+                </button>
+              );
+            })}
+            {activeStacks.length > 0 && (
+              <button
+                onClick={() => setActiveStacks([])}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold text-primary hover:underline"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
       </section>
 

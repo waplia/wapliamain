@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, ArrowRight, Calendar, Clock, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, Tag, Twitter, Linkedin, Link2, Check } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { blogPosts } from "@/data/blogPosts";
 import { Button } from "@/components/ui/button";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { NewsletterForm } from "@/components/primitives/NewsletterForm";
+
+function slugify(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 function generateBody(title: string, excerpt: string, category: string) {
   return [
@@ -46,9 +51,27 @@ function generateBody(title: string, excerpt: string, category: string) {
   ];
 }
 
+function generateFaqs(category: string) {
+  return [
+    {
+      q: `How long does a typical ${category.toLowerCase()} engagement take?`,
+      a: "Most engagements run between twelve and twenty-six weeks from kickoff to a production-ready first release, depending on integration complexity and the depth of the discovery phase.",
+    },
+    {
+      q: "Do you work fixed-price or time-and-materials?",
+      a: "We default to time-and-materials with a tight scope ceiling, because it keeps incentives honest and lets us respond to what we learn during the build. Fixed-price phases are available when scope is genuinely well-known.",
+    },
+    {
+      q: "How do you stay aligned with our internal team?",
+      a: "Every engagement gets a shared backlog, weekly demos, and a single slack channel. Our tech lead keeps a running architectural decision log and reviews it with your engineering leadership at the end of every sprint.",
+    },
+  ];
+}
+
 export default function BlogPost() {
   const { slug } = useParams();
   const post = blogPosts.find((p) => p.slug === slug);
+  const [copied, setCopied] = useState(false);
 
   if (!post) {
     return (
@@ -71,9 +94,25 @@ export default function BlogPost() {
   }
 
   const body = generateBody(post.title, post.excerpt, post.category);
+  const faqs = generateFaqs(post.category);
+  const toc = body.map((s) => ({ id: slugify(s.heading), heading: s.heading }));
   const related = blogPosts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 2);
   const fallbackRelated = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
   const relatedPosts = related.length >= 2 ? related : fallbackRelated;
+
+  const url = `https://waplia.com/blog/${post.slug}`;
+  const shareTwitter = `https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(url)}`;
+  const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* noop */
+    }
+  };
 
   return (
     <Layout>
@@ -88,7 +127,7 @@ export default function BlogPost() {
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: "https://waplia.com/" },
               { "@type": "ListItem", position: 2, name: "Blog", item: "https://waplia.com/blog" },
-              { "@type": "ListItem", position: 3, name: post.title, item: `https://waplia.com/blog/${post.slug}` },
+              { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           },
           {
@@ -105,7 +144,16 @@ export default function BlogPost() {
               name: "Waplia Digital Solutions",
               logo: { "@type": "ImageObject", url: "https://waplia.com/favicon.svg" },
             },
-            mainEntityOfPage: `https://waplia.com/blog/${post.slug}`,
+            mainEntityOfPage: url,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
           },
         ]}
       />
@@ -133,32 +181,111 @@ export default function BlogPost() {
         </header>
 
         <div className="bg-background">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <div className="-mt-12 md:-mt-16 mb-16 rounded-[2.5rem] overflow-hidden border shadow-2xl shadow-black/5">
+          <div className="container mx-auto px-4 max-w-6xl">
+            <div className="-mt-12 md:-mt-16 mb-16 rounded-[2.5rem] overflow-hidden border shadow-2xl shadow-black/5 max-w-4xl mx-auto">
               <img src={post.coverImageUrl} alt={post.title} className="w-full aspect-[16/9] object-cover" />
             </div>
 
-            <div className="prose-lg max-w-none pb-16">
-              {body.map((section) => (
-                <section key={section.heading} className="mb-12">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-5 tracking-tight">{section.heading}</h2>
-                  {section.paragraphs.map((p, i) => (
-                    <p key={i} className="text-lg text-muted-foreground leading-relaxed mb-5">
-                      {p}
-                    </p>
-                  ))}
-                </section>
-              ))}
-            </div>
+            <div className="grid lg:grid-cols-12 gap-12 pb-16">
+              <aside className="lg:col-span-3 order-2 lg:order-1">
+                <div className="lg:sticky lg:top-32 space-y-6">
+                  <nav aria-label="Table of contents" className="p-6 rounded-2xl border bg-card">
+                    <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4">On this page</div>
+                    <ol className="space-y-2.5 text-sm">
+                      {toc.map((item, i) => (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className="block text-muted-foreground hover:text-primary leading-snug transition-colors"
+                          >
+                            <span className="text-primary font-bold mr-2">{String(i + 1).padStart(2, "0")}</span>
+                            {item.heading}
+                          </a>
+                        </li>
+                      ))}
+                      <li>
+                        <a href="#faq" className="block text-muted-foreground hover:text-primary leading-snug transition-colors">
+                          <span className="text-primary font-bold mr-2">{String(toc.length + 1).padStart(2, "0")}</span>
+                          FAQ
+                        </a>
+                      </li>
+                    </ol>
+                  </nav>
 
-            <div className="p-8 md:p-10 rounded-[2rem] border bg-card mb-20">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-3">Engineering dispatch</div>
-                  <h3 className="text-2xl font-bold mb-2">Get the next one in your inbox.</h3>
-                  <p className="text-muted-foreground">Two articles a month, written by our engineers.</p>
+                  <div className="p-6 rounded-2xl border bg-card">
+                    <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4">Share</div>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={shareTwitter}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Share on Twitter"
+                        className="w-10 h-10 rounded-full border bg-background flex items-center justify-center hover:border-primary/50 hover:text-primary transition-colors"
+                      >
+                        <Twitter className="w-4 h-4" />
+                      </a>
+                      <a
+                        href={shareLinkedIn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Share on LinkedIn"
+                        className="w-10 h-10 rounded-full border bg-background flex items-center justify-center hover:border-primary/50 hover:text-primary transition-colors"
+                      >
+                        <Linkedin className="w-4 h-4" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={copyLink}
+                        aria-label="Copy article link"
+                        className="w-10 h-10 rounded-full border bg-background flex items-center justify-center hover:border-primary/50 hover:text-primary transition-colors"
+                      >
+                        {copied ? <Check className="w-4 h-4 text-primary" /> : <Link2 className="w-4 h-4" />}
+                      </button>
+                      {copied && <span className="text-xs font-bold text-primary ml-1">Copied!</span>}
+                    </div>
+                  </div>
                 </div>
-                <NewsletterForm inputId={`post-${post.slug}-newsletter`} />
+              </aside>
+
+              <div className="lg:col-span-9 order-1 lg:order-2">
+                <div className="prose-lg max-w-none">
+                  {body.map((section) => (
+                    <section key={section.heading} id={slugify(section.heading)} className="mb-12 scroll-mt-32">
+                      <h2 className="text-2xl md:text-3xl font-bold mb-5 tracking-tight">{section.heading}</h2>
+                      {section.paragraphs.map((p, i) => (
+                        <p key={i} className="text-lg text-muted-foreground leading-relaxed mb-5">
+                          {p}
+                        </p>
+                      ))}
+                    </section>
+                  ))}
+
+                  <section id="faq" className="mt-16 scroll-mt-32">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight">Frequently asked questions</h2>
+                    <div className="space-y-4">
+                      {faqs.map((f) => (
+                        <details key={f.q} className="group p-6 rounded-2xl border bg-card">
+                          <summary className="cursor-pointer font-bold text-lg list-none flex items-start justify-between gap-4">
+                            <span>{f.q}</span>
+                            <span className="text-primary text-2xl leading-none transition-transform group-open:rotate-45">+</span>
+                          </summary>
+                          <p className="mt-4 text-muted-foreground leading-relaxed">{f.a}</p>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+
+                <div className="mt-16 p-8 md:p-10 rounded-[2rem] border bg-card">
+                  <div className="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-3">Engineering dispatch</div>
+                      <h3 className="text-2xl font-bold mb-2">Get the next one in your inbox.</h3>
+                      <p className="text-muted-foreground">Two articles a month, written by our engineers.</p>
+                    </div>
+                    <NewsletterForm inputId={`post-${post.slug}-newsletter`} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

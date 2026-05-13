@@ -16,6 +16,8 @@ export interface CaseStudy {
   teamSize: string;
   coverImageUrl: string;
   accent: string;
+  testimonial: { quote: string; author: string; role: string };
+  gallery: string[];
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -52,6 +54,16 @@ export const caseStudies: CaseStudy[] = [
     coverImageUrl:
       "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     accent: "from-emerald-500/30 to-teal-500/10",
+    testimonial: {
+      quote: "Waplia rebuilt our adherence platform end-to-end and quietly took us from 800 patients to 42,000 without a single outage worth mentioning.",
+      author: "Dr. Aisha Patel",
+      role: "Chief Pharmacist, Packapill",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    ],
   },
   {
     slug: "nomergy",
@@ -86,6 +98,16 @@ export const caseStudies: CaseStudy[] = [
     coverImageUrl:
       "https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     accent: "from-amber-500/30 to-orange-500/10",
+    testimonial: {
+      quote: "We replaced six months of broker emails with a marketplace that closes deals in under two weeks. The platform paid for itself in the first quarter.",
+      author: "Lukas Berger",
+      role: "Co-founder, Nomergy",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    ],
   },
   {
     slug: "tulix",
@@ -120,6 +142,16 @@ export const caseStudies: CaseStudy[] = [
     coverImageUrl:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     accent: "from-purple-500/30 to-fuchsia-500/10",
+    testimonial: {
+      quote: "Their SREs designed a control plane that lets us sleep through Super Bowl Sunday. That's the highest praise we know how to give.",
+      author: "Marco Suarez",
+      role: "VP Engineering, Tulix",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    ],
   },
   {
     slug: "hayu",
@@ -154,6 +186,16 @@ export const caseStudies: CaseStudy[] = [
     coverImageUrl:
       "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     accent: "from-pink-500/30 to-rose-500/10",
+    testimonial: {
+      quote: "Native rebuilds usually mean blown timelines and painful regressions. Waplia delivered five platforms on schedule and our App Store rating jumped a full point.",
+      author: "Priya Williams",
+      role: "Director of Product, Hayu",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    ],
   },
   {
     slug: "pawshake",
@@ -188,6 +230,16 @@ export const caseStudies: CaseStudy[] = [
     coverImageUrl:
       "https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     accent: "from-blue-500/30 to-cyan-500/10",
+    testimonial: {
+      quote: "We were spending two months opening every new market. With Waplia we're shipping a country in days and our T&S team finally focuses on the cases that matter.",
+      author: "Hannah de Vries",
+      role: "COO, Pawshake",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    ],
   },
   {
     slug: "houzz-work",
@@ -222,5 +274,15 @@ export const caseStudies: CaseStudy[] = [
     coverImageUrl:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     accent: "from-indigo-500/30 to-violet-500/10",
+    testimonial: {
+      quote: "The Waplia team treated AI like a serious engineering problem — evals, guardrails, the works. The co-pilot now ships proposals our pros actually trust.",
+      author: "Daniel Cho",
+      role: "Senior Director of AI, Houzz",
+    },
+    gallery: [
+      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    ],
   },
 ];

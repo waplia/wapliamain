@@ -39,30 +39,51 @@ export default function ServiceDetail() {
   const service = services.find((s) => s.slug === slug);
 
   if (!service) {
+    const tokens = (slug ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const scored = services
+      .map((s) => {
+        const haystack = `${s.slug} ${s.name} ${s.tagline} ${s.techStack.join(" ")}`.toLowerCase();
+        const score = tokens.reduce((acc, t) => acc + (haystack.includes(t) ? 1 : 0), 0);
+        return { s, score };
+      })
+      .sort((a, b) => b.score - a.score);
+    const closest = (scored[0]?.score ?? 0) > 0 ? scored[0].s : services[0];
+    const otherSuggestions = services.filter((s) => s.slug !== closest.slug).slice(0, 4);
+
     return (
       <Layout>
         <SEO
           title="Service not found"
-          description="The service you were looking for could not be located. Browse our full list of engineering capabilities instead."
+          description="The service you were looking for could not be located. We've suggested the closest match from our current capabilities."
         />
         <section className="min-h-[70vh] flex items-center justify-center bg-background pt-32 pb-24 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-transparent" />
-          <div className="container relative z-10 mx-auto px-4 max-w-2xl text-center">
-            <div className="text-7xl mb-6">404</div>
+          <div className="container relative z-10 mx-auto px-4 max-w-3xl text-center">
+            <div className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-3">404 — Service not found</div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">We couldn't find that service.</h1>
             <p className="text-muted-foreground text-lg mb-10">
-              The URL <code className="px-2 py-1 rounded bg-muted text-sm font-mono">/services/{slug}</code> doesn't match anything in our current capabilities. It may have been renamed — have a look at our full list below.
+              The URL <code className="px-2 py-1 rounded bg-muted text-sm font-mono">/services/{slug}</code> doesn't match anything in our current capabilities. The closest match in what we ship today is below.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-              <Link href="/services">
-                <Button size="lg" className="h-14 px-8 text-lg">Browse all services</Button>
-              </Link>
-              <Link href="/contact">
-                <Button size="lg" variant="outline" className="h-14 px-8 text-lg">Talk to an architect</Button>
-              </Link>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-3 text-left">
-              {services.slice(0, 6).map((s) => (
+
+            <Link
+              href={`/services/${closest.slug}`}
+              className="group block mx-auto max-w-xl mb-12 p-8 rounded-[2rem] border-2 border-primary/40 bg-card hover:border-primary hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 transition-all text-left"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-3">Closest match</div>
+              <div className="flex items-start gap-4">
+                <span className={`w-14 h-14 rounded-2xl ${closest.color} flex items-center justify-center shrink-0`}>
+                  <closest.icon className="w-7 h-7" />
+                </span>
+                <div className="flex-1">
+                  <h2 className="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">{closest.name}</h2>
+                  <p className="text-muted-foreground">{closest.tagline}</p>
+                </div>
+              </div>
+            </Link>
+
+            <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4">Or browse other capabilities</div>
+            <div className="grid sm:grid-cols-2 gap-3 text-left mb-10">
+              {otherSuggestions.map((s) => (
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
@@ -74,6 +95,15 @@ export default function ServiceDetail() {
                   <span className="font-bold">{s.name}</span>
                 </Link>
               ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/services">
+                <Button size="lg" className="h-14 px-8 text-lg">Browse all services</Button>
+              </Link>
+              <Link href="/contact">
+                <Button size="lg" variant="outline" className="h-14 px-8 text-lg">Talk to an architect</Button>
+              </Link>
             </div>
           </div>
         </section>

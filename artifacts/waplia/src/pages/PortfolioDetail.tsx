@@ -1,5 +1,5 @@
 import { Link, useParams } from "wouter";
-import { ArrowRight, ArrowLeft, CheckCircle2, Calendar, Users, MapPin, Layers } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle2, Calendar, Users, MapPin, Layers, Quote } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { caseStudies } from "@/data/caseStudies";
@@ -32,6 +32,9 @@ export default function PortfolioDetail() {
     );
   }
 
+  const idx = caseStudies.findIndex((c) => c.slug === cs.slug);
+  const nextCase = caseStudies[(idx + 1) % caseStudies.length];
+  const prevCase = caseStudies[(idx - 1 + caseStudies.length) % caseStudies.length];
   const others = caseStudies.filter((c) => c.slug !== cs.slug).slice(0, 3);
 
   return (
@@ -151,6 +154,34 @@ export default function PortfolioDetail() {
                   ))}
                 </div>
               </RevealOnScroll>
+
+              <RevealOnScroll>
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">Inside the build</h2>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {cs.gallery.map((src, i) => (
+                    <div
+                      key={src}
+                      className={`rounded-2xl overflow-hidden border bg-card ${i === 0 ? "sm:col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}
+                    >
+                      <img src={src} alt={`${cs.title} screenshot ${i + 1}`} loading="lazy" className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+              </RevealOnScroll>
+
+              <RevealOnScroll>
+                <figure className={`relative p-10 md:p-14 rounded-[2.5rem] border bg-gradient-to-br ${cs.accent} overflow-hidden`}>
+                  <Quote className="absolute top-8 right-8 w-16 h-16 text-foreground/10" aria-hidden="true" />
+                  <blockquote className="text-2xl md:text-3xl font-bold leading-snug tracking-tight mb-6 relative z-10">
+                    &ldquo;{cs.testimonial.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="text-sm font-bold uppercase tracking-wider text-muted-foreground relative z-10">
+                    <span className="text-foreground">{cs.testimonial.author}</span>
+                    <span className="mx-2">·</span>
+                    {cs.testimonial.role}
+                  </figcaption>
+                </figure>
+              </RevealOnScroll>
             </div>
 
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-32 h-fit">
@@ -170,6 +201,33 @@ export default function PortfolioDetail() {
                 </Link>
               </div>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-background border-t">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="grid md:grid-cols-2 gap-6">
+            <Link
+              href={`/portfolio/${prevCase.slug}`}
+              className="group p-8 rounded-[2rem] border bg-card hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 inline-flex items-center gap-2">
+                <ArrowLeft className="w-3.5 h-3.5" /> Previous project
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-2">{prevCase.industry}</div>
+              <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">{prevCase.title}</h3>
+            </Link>
+            <Link
+              href={`/portfolio/${nextCase.slug}`}
+              className="group p-8 rounded-[2rem] border bg-card hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col md:text-right md:items-end"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 inline-flex items-center gap-2">
+                Next project <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-2">{nextCase.industry}</div>
+              <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">{nextCase.title}</h3>
+            </Link>
           </div>
         </div>
       </section>
