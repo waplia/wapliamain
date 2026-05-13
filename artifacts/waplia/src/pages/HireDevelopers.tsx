@@ -11,13 +11,13 @@ import { MagneticButton } from "@/components/primitives/MagneticButton";
 import hireImg from "@/assets/images/hire-hero.webp";
 
 const ENGAGEMENT_COMPARISON = [
-  { feature: "Best for", dedicated: "Long-running product squads", parttime: "Defined milestones, < 4 months", project: "Fixed-scope, fixed-price builds" },
-  { feature: "Min commitment", dedicated: "3 months", parttime: "1 month", project: "Per project" },
-  { feature: "Senior architect included", dedicated: true, parttime: true, project: true },
-  { feature: "Daily standup with your team", dedicated: true, parttime: true, project: false },
-  { feature: "Roadmap ownership", dedicated: true, parttime: false, project: false },
-  { feature: "Fixed delivery date", dedicated: false, parttime: false, project: true },
-  { feature: "Replace engineer in 5 days", dedicated: true, parttime: true, project: true },
+  { feature: "Best for", hourly: "Spikes & on-demand specialist help", parttime: "Ongoing support, 20 hrs/week", fulltime: "Embedded engineer in your sprints", dedicated: "Long-running cross-functional squads" },
+  { feature: "Min commitment", hourly: "10 hours", parttime: "1 month", fulltime: "3 months", dedicated: "3 months" },
+  { feature: "Hours per week", hourly: "Flex", parttime: "20 hrs", fulltime: "40 hrs", dedicated: "40+ hrs / engineer" },
+  { feature: "Senior architect included", hourly: false, parttime: true, fulltime: true, dedicated: true },
+  { feature: "Daily standup with your team", hourly: false, parttime: true, fulltime: true, dedicated: true },
+  { feature: "Roadmap ownership", hourly: false, parttime: false, fulltime: false, dedicated: true },
+  { feature: "Replace engineer in 5 days", hourly: true, parttime: true, fulltime: true, dedicated: true },
 ];
 
 const PROCESS = [
@@ -202,16 +202,17 @@ export default function HireDevelopers() {
                 <thead>
                   <tr className="border-b bg-muted/30">
                     <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground"></th>
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Hourly</th>
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Part-time</th>
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Full-time</th>
                     <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-primary">Dedicated Team</th>
-                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Part-time / Hourly</th>
-                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Project Based</th>
                   </tr>
                 </thead>
                 <tbody>
                   {ENGAGEMENT_COMPARISON.map((row) => (
                     <tr key={row.feature} className="border-b last:border-0 hover:bg-muted/20 transition-colors">
                       <td className="py-5 px-6 font-bold text-foreground">{row.feature}</td>
-                      {(["dedicated", "parttime", "project"] as const).map((k) => {
+                      {(["hourly", "parttime", "fulltime", "dedicated"] as const).map((k) => {
                         const v = row[k];
                         return (
                           <td key={k} className="py-5 px-6 text-muted-foreground font-medium">
