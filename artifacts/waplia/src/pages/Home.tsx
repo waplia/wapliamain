@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/sections/home/Testimonials";
 import { AwardsStrip } from "@/components/sections/home/AwardsStrip";
 import { FAQSection } from "@/components/sections/home/FAQSection";
 import { asset } from "@/lib/assets";
+import { faqs } from "@/data/faqs";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
@@ -41,6 +42,15 @@ export default function Home() {
             areaServed: "Worldwide",
             serviceType: ["Software Engineering", "Mobile App Development", "AI Development", "Cloud Architecture"],
           },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          },
         ]}
       />
 
@@ -58,9 +68,9 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
-              { img: "case-study-1.png", title: "Global FinTech Platform", tag: "Finance" },
-              { img: "case-study-2.png", title: "Next-Gen Telehealth EHR", tag: "Healthcare" },
-              { img: "case-study-3.png", title: "AI Supply Chain Routing", tag: "Logistics" }
+              { img: "case-study-1.webp", title: "Global FinTech Platform", tag: "Finance" },
+              { img: "case-study-2.webp", title: "Next-Gen Telehealth EHR", tag: "Healthcare" },
+              { img: "case-study-3.webp", title: "AI Supply Chain Routing", tag: "Logistics" }
             ].map((cs, i) => (
               <RevealOnScroll key={i} delay={i * 0.1} className="group cursor-pointer">
                 <div className="overflow-hidden rounded-3xl border bg-background mb-4 aspect-[4/3] relative">

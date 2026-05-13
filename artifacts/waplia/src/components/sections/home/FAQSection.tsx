@@ -6,25 +6,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SEO } from "@/components/SEO";
 
 export function FAQSection() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.answer,
-      },
-    })),
-  };
-
   return (
     <section className="py-32 bg-background">
-      <SEO title="FAQ" description="" jsonLd={faqJsonLd} />
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-16">
           <RevealOnScroll>

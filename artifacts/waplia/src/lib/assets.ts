@@ -1,4 +1,4 @@
-const modules = import.meta.glob("@/assets/images/*.png", {
+const modules = import.meta.glob("@/assets/images/*.webp", {
   eager: true,
   import: "default",
 }) as Record<string, string>;

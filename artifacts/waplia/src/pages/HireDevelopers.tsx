@@ -3,12 +3,39 @@ import { Layout } from "@/components/layout/Layout";
 import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Shield, Code, Zap, Clock, CheckCircle2, ArrowRight } from "lucide-react";
+import { Shield, Code, Zap, Clock, CheckCircle2, ArrowRight, Check, X } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { MagneticButton } from "@/components/primitives/MagneticButton";
-import hireImg from "@/assets/images/hire-hero.png";
+import hireImg from "@/assets/images/hire-hero.webp";
 
+const ENGAGEMENT_COMPARISON = [
+  { feature: "Best for", dedicated: "Long-running product squads", parttime: "Defined milestones, < 4 months", project: "Fixed-scope, fixed-price builds" },
+  { feature: "Min commitment", dedicated: "3 months", parttime: "1 month", project: "Per project" },
+  { feature: "Senior architect included", dedicated: true, parttime: true, project: true },
+  { feature: "Daily standup with your team", dedicated: true, parttime: true, project: false },
+  { feature: "Roadmap ownership", dedicated: true, parttime: false, project: false },
+  { feature: "Fixed delivery date", dedicated: false, parttime: false, project: true },
+  { feature: "Replace engineer in 5 days", dedicated: true, parttime: true, project: true },
+];
+
+const PROCESS = [
+  { step: "01", title: "Discovery call", desc: "30-minute intake to understand your product, team rituals, and the gap you need to close." },
+  { step: "02", title: "Profile shortlist", desc: "Within 24 hours we share matched senior profiles with relevant project history." },
+  { step: "03", title: "Technical interview", desc: "You interview shortlisted engineers. We sit in if helpful, then collect your feedback." },
+  { step: "04", title: "Onboarding", desc: "Engineers ramp inside your stack, repos, and rituals — typically productive on day 5." },
+  { step: "05", title: "Continuous delivery", desc: "Weekly velocity reviews and a senior architect on every account to unblock the team." },
+];
+
+const HIRE_FAQS = [
+  { q: "How fast can engineers start?", a: "Most clients have profiles in 24 hours and an engineer onboarded within 5 to 10 business days, depending on role and seniority." },
+  { q: "Can we replace an engineer if it's not a fit?", a: "Yes — we backfill within 5 business days at no cost. Our bench depth is designed for exactly this scenario." },
+  { q: "Who owns the IP and the code?", a: "You do. Every engagement is governed by a master services agreement that assigns 100% of the IP, code, and outputs to you." },
+  { q: "How do you protect our data?", a: "Engineers work from managed devices with full-disk encryption, MFA-everywhere, and SSO. We can sign HIPAA, SOC 2, and bespoke security addenda." },
+  { q: "What seniority levels are available?", a: "Mid (4–6 yrs), Senior (7–11 yrs), and Staff/Architect (12+ yrs). Senior is the default — we hire to a high bar so junior labour is not on the menu." },
+  { q: "Do you support our timezone?", a: "Yes. We staff for at least 4 hours of overlap with your core hours and can run 8+ hour overlaps when the engagement requires it." },
+];
 export default function HireDevelopers() {
   const [formState, setFormState] = useState<"idle" | "success">("idle");
 
@@ -156,6 +183,103 @@ export default function HireDevelopers() {
                 ))}
               </div>
             </Tabs>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* Engagement comparison table */}
+      <section className="py-32 bg-card border-y">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-16">
+            <RevealOnScroll>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Compare engagement models</h2>
+              <p className="text-xl text-muted-foreground">Pick the engagement that matches how you actually want to work with the team.</p>
+            </RevealOnScroll>
+          </div>
+          <RevealOnScroll delay={0.1}>
+            <div className="overflow-x-auto rounded-[2rem] border bg-background shadow-xl shadow-black/5">
+              <table className="w-full text-left min-w-[720px]">
+                <thead>
+                  <tr className="border-b bg-muted/30">
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground"></th>
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-primary">Dedicated Team</th>
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Part-time / Hourly</th>
+                    <th className="py-5 px-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Project Based</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ENGAGEMENT_COMPARISON.map((row) => (
+                    <tr key={row.feature} className="border-b last:border-0 hover:bg-muted/20 transition-colors">
+                      <td className="py-5 px-6 font-bold text-foreground">{row.feature}</td>
+                      {(["dedicated", "parttime", "project"] as const).map((k) => {
+                        const v = row[k];
+                        return (
+                          <td key={k} className="py-5 px-6 text-muted-foreground font-medium">
+                            {typeof v === "boolean" ? (
+                              v ? <Check className="w-5 h-5 text-primary" /> : <X className="w-5 h-5 text-muted-foreground/40" />
+                            ) : v}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* Process timeline */}
+      <section className="py-32 bg-background">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="text-center mb-16">
+            <RevealOnScroll>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">From intake to first commit</h2>
+              <p className="text-xl text-muted-foreground">A predictable, five-step path that gets engineers shipping inside your stack.</p>
+            </RevealOnScroll>
+          </div>
+          <RevealOnScroll delay={0.1}>
+            <div className="relative">
+              <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-border md:left-1/2 md:-translate-x-px" aria-hidden />
+              <div className="space-y-10">
+                {PROCESS.map((p, i) => (
+                  <div key={p.step} className={`relative md:grid md:grid-cols-2 md:gap-12 ${i % 2 === 0 ? "" : "md:[&>*:first-child]:order-2"}`}>
+                    <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-lg z-10 mt-8" aria-hidden />
+                    <div className={`pl-20 md:pl-0 ${i % 2 === 0 ? "md:text-right md:pr-12" : "md:text-left md:pl-12"}`}>
+                      <div className="rounded-3xl border bg-card p-8 inline-block w-full">
+                        <div className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3">Step {p.step}</div>
+                        <h3 className="text-2xl font-bold mb-3">{p.title}</h3>
+                        <p className="text-muted-foreground text-base leading-relaxed">{p.desc}</p>
+                      </div>
+                    </div>
+                    <div className="hidden md:block" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-32 bg-card border-y">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="text-center mb-16">
+            <RevealOnScroll>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Hiring questions, answered</h2>
+              <p className="text-xl text-muted-foreground">Quick answers to what enterprise buyers ask us most.</p>
+            </RevealOnScroll>
+          </div>
+          <RevealOnScroll delay={0.1}>
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {HIRE_FAQS.map((f, i) => (
+                <AccordionItem key={i} value={`hf-${i}`} className="border bg-background rounded-2xl px-6">
+                  <AccordionTrigger className="text-left text-lg font-bold hover:no-underline py-6">{f.q}</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-6">{f.a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </RevealOnScroll>
         </div>
       </section>

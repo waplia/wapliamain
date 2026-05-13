@@ -5,13 +5,14 @@ import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Clock, Search, Tag } from "lucide-react";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { useState } from "react";
-import featuredImg from "@/assets/images/blog-featured.png";
+import featuredImg from "@/assets/images/blog-featured.webp";
 import { Link } from "wouter";
 
 export default function Blog() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
-  const [visible, setVisible] = useState(4);
+  const [page, setPage] = useState(1);
+  const PAGE_SIZE = 4;
 
   const categories = ["All", ...Array.from(new Set(blogPosts.map(p => p.category)))];
 
@@ -22,12 +23,21 @@ export default function Blog() {
   });
 
   const featuredPost = blogPosts[0];
-  const showFeatured = filter === "All" && search === "";
-  const gridPosts = showFeatured
+  const showFeatured = filter === "All" && search === "" && page === 1;
+  const gridPosts = filter === "All" && search === ""
     ? filteredPosts.filter((p) => p.slug !== featuredPost.slug)
     : filteredPosts;
-  const shownPosts = gridPosts.slice(0, visible);
-  const hasMore = visible < gridPosts.length;
+  const totalPages = Math.max(1, Math.ceil(gridPosts.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const shownPosts = gridPosts.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  const goToPage = (p: number) => {
+    setPage(p);
+    if (typeof window !== "undefined") window.scrollTo({ top: 200, behavior: "smooth" });
+  };
+
+  const handleFilterChange = (cat: string) => { setFilter(cat); setPage(1); };
+  const handleSearchChange = (v: string) => { setSearch(v); setPage(1); };
 
   return (
     <Layout>
@@ -124,7 +134,7 @@ export default function Blog() {
                     placeholder="Search articles..." 
                     className="w-full h-14 pl-12 pr-4 rounded-2xl border bg-card focus:ring-2 focus:ring-primary outline-none transition-all text-base"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={(e) => handleSearchChange(e.target.value)}
                   />
                 </div>
               </div>
@@ -135,7 +145,7 @@ export default function Blog() {
                   {categories.map(cat => (
                     <button 
                       key={cat}
-                      onClick={() => setFilter(cat)}
+                      onClick={() => handleFilterChange(cat)}
                       className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
                         filter === cat 
                           ? "bg-primary text-primary-foreground" 
@@ -214,15 +224,39 @@ export default function Blog() {
                 </div>
               )}
 
-              {hasMore && (
-                <div className="mt-16 text-center">
+              {totalPages > 1 && (
+                <nav className="mt-16 flex items-center justify-center gap-2" aria-label="Blog pagination">
                   <button
-                    onClick={() => setVisible((v) => v + 4)}
-                    className="px-8 py-4 rounded-xl border bg-card hover:bg-muted font-bold text-foreground transition-colors"
+                    onClick={() => goToPage(safePage - 1)}
+                    disabled={safePage === 1}
+                    className="px-4 py-2.5 rounded-xl border bg-card font-bold text-sm hover:border-primary/50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                    aria-label="Previous page"
                   >
-                    Load More Articles
+                    Prev
                   </button>
-                </div>
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                    <button
+                      key={p}
+                      onClick={() => goToPage(p)}
+                      aria-current={p === safePage ? "page" : undefined}
+                      className={`min-w-[44px] h-11 px-3 rounded-xl border font-bold text-sm transition-colors ${
+                        p === safePage
+                          ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20"
+                          : "bg-card hover:border-primary/50 text-foreground"
+                      }`}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => goToPage(safePage + 1)}
+                    disabled={safePage === totalPages}
+                    className="px-4 py-2.5 rounded-xl border bg-card font-bold text-sm hover:border-primary/50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                    aria-label="Next page"
+                  >
+                    Next
+                  </button>
+                </nav>
               )}
             </div>
           </div>

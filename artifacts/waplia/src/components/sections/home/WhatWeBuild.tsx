@@ -5,12 +5,12 @@ import { Smartphone, MonitorSmartphone, Brain, Cloud, ShoppingCart, Activity } f
 import { motion, AnimatePresence } from "framer-motion";
 
 const categories = [
-  { id: "mobile", label: "Mobile Apps", icon: Smartphone, image: "mobile-app-development.png" },
-  { id: "web", label: "Web Platforms", icon: MonitorSmartphone, image: "full-stack-development.png" },
-  { id: "ai", label: "AI Solutions", icon: Brain, image: "ai-development.png" },
-  { id: "cloud", label: "Cloud Arch", icon: Cloud, image: "cloud-services.png" },
-  { id: "commerce", label: "eCommerce", icon: ShoppingCart, image: "ecommerce-development.png" },
-  { id: "devops", label: "DevOps", icon: Activity, image: "software-product-development.png" }
+  { id: "mobile", label: "Mobile Apps", icon: Smartphone, image: "mobile-app-development.webp" },
+  { id: "web", label: "Web Platforms", icon: MonitorSmartphone, image: "full-stack-development.webp" },
+  { id: "ai", label: "AI Solutions", icon: Brain, image: "ai-development.webp" },
+  { id: "cloud", label: "Cloud Arch", icon: Cloud, image: "cloud-services.webp" },
+  { id: "commerce", label: "eCommerce", icon: ShoppingCart, image: "ecommerce-development.webp" },
+  { id: "devops", label: "DevOps", icon: Activity, image: "software-product-development.webp" }
 ];
 
 export function WhatWeBuild() {

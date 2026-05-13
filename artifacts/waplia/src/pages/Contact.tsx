@@ -5,7 +5,7 @@ import { CheckCircle2, Mail, Phone, MapPin, Building, Globe2 } from "lucide-reac
 import { offices } from "@/data/offices";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { MagneticButton } from "@/components/primitives/MagneticButton";
-import heroImg from "@/assets/images/contact-hero.png";
+import heroImg from "@/assets/images/contact-hero.webp";
 
 export default function Contact() {
   const [formState, setFormState] = useState<"idle" | "success">("idle");

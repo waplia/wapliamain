@@ -6,7 +6,7 @@ import { MagneticButton } from "@/components/primitives/MagneticButton";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { Counter } from "@/components/primitives/Counter";
 import { stats } from "@/data/stats";
-import heroImg from "@/assets/images/home-hero.png";
+import heroImg from "@/assets/images/home-hero.webp";
 
 export function HomeHero() {
   return (

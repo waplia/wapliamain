@@ -4,7 +4,7 @@ import { offices } from "@/data/offices";
 import { stats } from "@/data/stats";
 import { milestones } from "@/data/milestones";
 import { leadership } from "@/data/leadership";
-import aboutImg from "@/assets/images/about-hero.png";
+import aboutImg from "@/assets/images/about-hero.webp";
 import { CheckCircle2, Globe2 } from "lucide-react";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { MagneticButton } from "@/components/primitives/MagneticButton";
