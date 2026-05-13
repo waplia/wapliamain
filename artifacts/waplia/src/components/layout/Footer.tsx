@@ -3,7 +3,7 @@ import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { offices } from "@/data/offices";
 import { Github, Twitter, Linkedin, Mail, ArrowRight, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { NewsletterForm } from "@/components/primitives/NewsletterForm";
 
 export function Footer() {
   return (
@@ -18,17 +18,7 @@ export function Footer() {
           <div className="max-w-xl">
             <h3 className="text-2xl font-bold mb-4">Engineering excellence delivered weekly.</h3>
             <p className="text-muted-foreground mb-6">Subscribe to our newsletter for insights on system architecture, AI implementation, and scaling engineering teams.</p>
-            <form className="flex gap-3 max-w-md" onSubmit={(e) => { e.preventDefault(); alert("Subscribed!"); }}>
-              <label htmlFor="footer-newsletter-email" className="sr-only">Email address</label>
-              <input 
-                id="footer-newsletter-email"
-                type="email" 
-                placeholder="Enter your email" 
-                className="flex h-12 w-full rounded-xl border border-input bg-background px-4 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary outline-none transition-all"
-                required 
-              />
-              <Button type="submit" size="lg" className="rounded-xl px-8 font-bold">Subscribe</Button>
-            </form>
+            <NewsletterForm inputId="footer-newsletter-email" />
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full lg:w-auto">

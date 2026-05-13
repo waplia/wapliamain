@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { blogPosts } from "@/data/blogPosts";
 import { Calendar, Clock, Search, Tag } from "lucide-react";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
+import { NewsletterForm } from "@/components/primitives/NewsletterForm";
 import { useState } from "react";
 import featuredImg from "@/assets/images/blog-featured.webp";
 
@@ -60,7 +61,7 @@ export default function Blog() {
               "@type": "BlogPosting",
               headline: p.title,
               description: p.excerpt,
-              datePublished: p.date,
+              datePublished: p.isoDate,
               author: { "@type": "Organization", name: "Waplia Engineering Team" },
               articleSection: p.category,
             })),
@@ -159,17 +160,7 @@ export default function Blog() {
               <div className="p-8 rounded-[2rem] bg-primary/5 border border-primary/20">
                 <h3 className="font-bold text-xl mb-4">Newsletter</h3>
                 <p className="text-muted-foreground mb-6">Get our latest engineering insights delivered to your inbox.</p>
-                <form onSubmit={(e) => { e.preventDefault(); alert("Subscribed!"); }}>
-                  <input 
-                    type="email" 
-                    placeholder="Email address" 
-                    required
-                    className="w-full h-12 px-4 rounded-xl border bg-background mb-3 outline-none focus:border-primary transition-colors"
-                  />
-                  <button type="submit" className="w-full h-12 bg-primary text-primary-foreground rounded-xl font-bold hover:bg-primary/90 transition-colors">
-                    Subscribe
-                  </button>
-                </form>
+                <NewsletterForm variant="stacked" />
               </div>
             </div>
 
