@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Waplia Digital Solutions"
+version = "1.0.0"
+id = "artifacts/waplia"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23124
+
+[services.development]
+run = "pnpm --filter @workspace/waplia run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/waplia", "run", "build" ]
+publicDir = "artifacts/waplia/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23124"
+BASE_PATH = "/"

@@ -1,0 +1,88 @@
+import { Activity, Briefcase, Building, Car, GraduationCap, HeartPulse, Landmark, Plane, ShoppingBag, Truck, Video, Zap } from "lucide-react";
+
+export const industries = [
+  {
+    slug: "healthcare",
+    name: "Healthcare & MedTech",
+    description: "Secure, HIPAA-compliant platforms for patient care, telemedicine, and medical device integration.",
+    useCases: ["Telemedicine Apps", "EHR/EMR Systems", "Patient Portals", "Medical IoT"],
+    icon: HeartPulse,
+  },
+  {
+    slug: "fintech",
+    name: "FinTech & Banking",
+    description: "Robust financial software, payment gateways, and blockchain solutions with enterprise-grade security.",
+    useCases: ["Mobile Banking", "Crypto Wallets", "Payment Processing", "InsurTech"],
+    icon: Landmark,
+  },
+  {
+    slug: "ecommerce",
+    name: "eCommerce & Retail",
+    description: "High-conversion digital storefronts, marketplace platforms, and inventory management systems.",
+    useCases: ["B2B/B2C Portals", "Headless Commerce", "POS Systems", "Supply Chain Integration"],
+    icon: ShoppingBag,
+  },
+  {
+    slug: "education",
+    name: "Education & EdTech",
+    description: "Interactive learning platforms, student management systems, and virtual classrooms.",
+    useCases: ["LMS Development", "E-Learning Apps", "Virtual Classrooms", "Corporate Training"],
+    icon: GraduationCap,
+  },
+  {
+    slug: "logistics",
+    name: "Logistics & Supply Chain",
+    description: "Real-time tracking, fleet management, and AI-driven route optimization tools.",
+    useCases: ["Fleet Management", "Warehouse Systems", "Delivery Tracking", "Inventory Forecasting"],
+    icon: Truck,
+  },
+  {
+    slug: "real-estate",
+    name: "Real Estate & PropTech",
+    description: "Property management software, virtual tours, and tenant portals for modern real estate.",
+    useCases: ["Property Portals", "Smart Home IoT", "Tenant Management", "Brokerage CRM"],
+    icon: Building,
+  },
+  {
+    slug: "travel",
+    name: "Travel & Hospitality",
+    description: "Booking engines, loyalty programs, and smart hotel solutions for the travel industry.",
+    useCases: ["Booking Platforms", "Travel Itinerary Apps", "Hotel Management", "Loyalty Systems"],
+    icon: Plane,
+  },
+  {
+    slug: "manufacturing",
+    name: "Manufacturing",
+    description: "Industry 4.0 solutions, predictive maintenance, and production line monitoring.",
+    useCases: ["ERP Systems", "Predictive Maintenance", "IoT Sensors", "Production Tracking"],
+    icon: Briefcase,
+  },
+  {
+    slug: "media",
+    name: "Media & Entertainment",
+    description: "High-performance streaming platforms, content management, and digital publishing tools.",
+    useCases: ["Video Streaming", "Content CMS", "Publishing Platforms", "Fan Engagement"],
+    icon: Video,
+  },
+  {
+    slug: "automotive",
+    name: "Automotive",
+    description: "Connected car applications, dealership management, and auto-retail platforms.",
+    useCases: ["Connected Vehicle Apps", "Dealership CRM", "EV Charging Software", "Auto Marketplace"],
+    icon: Car,
+  },
+  {
+    slug: "food-beverage",
+    name: "Food & Beverage",
+    description: "On-demand delivery, restaurant management, and digital menu platforms.",
+    useCases: ["Food Delivery Apps", "Restaurant POS", "Inventory Management", "QR Menus"],
+    icon: Zap,
+  },
+  {
+    slug: "on-demand",
+    name: "On-Demand Services",
+    description: "Scalable platforms connecting service providers with consumers in real-time.",
+    useCases: ["Ride Hailing", "Home Services", "Gig Economy Apps", "Live Tracking"],
+    icon: Activity,
+  },
+];

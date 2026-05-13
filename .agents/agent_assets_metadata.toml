@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "kx5FwSS9gN-bO5spUPcyk"
+uri = "file://artifacts/waplia/src/assets/images/home-hero.png"
+type = "image"
+title = "Home hero abstract tech"
+
+[[generated]]
+id = "z1VfBbJeUsbTq_qPoEaH0"
+uri = "file://artifacts/waplia/src/assets/images/about-hero.png"
+type = "image"
+title = "About page abstract map"
+
+[[generated]]
+id = "OV-qNILw3M9_CZLdO7BJ8"
+uri = "file://artifacts/waplia/src/assets/images/hire-hero.png"
+type = "image"
+title = "Hire developers abstract code"
