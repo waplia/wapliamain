@@ -13,7 +13,6 @@ import { Testimonials } from "@/components/sections/home/Testimonials";
 import { AwardsStrip } from "@/components/sections/home/AwardsStrip";
 import { CaseStudiesCarousel } from "@/components/sections/home/CaseStudiesCarousel";
 import { FAQSection } from "@/components/sections/home/FAQSection";
-import { asset } from "@/lib/assets";
 import { faqs } from "@/data/faqs";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";

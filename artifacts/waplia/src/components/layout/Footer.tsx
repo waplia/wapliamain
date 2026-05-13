@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { offices } from "@/data/offices";
-import { Github, Twitter, Linkedin, Mail, ArrowRight, ShieldCheck } from "lucide-react";
+import { Github, Twitter, Linkedin, ArrowRight, ShieldCheck } from "lucide-react";
 import { NewsletterForm } from "@/components/primitives/NewsletterForm";
 
 export function Footer() {

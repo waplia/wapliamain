@@ -4,7 +4,7 @@ import { Layout } from "@/components/layout/Layout";
 import { services } from "@/data/services";
 import { faqs } from "@/data/faqs";
 import { Link, useParams, useLocation } from "wouter";
-import { ArrowRight, CheckCircle2, Code2, ShieldCheck, Award, Sparkles } from "lucide-react";
+import { CheckCircle2, Code2, ShieldCheck, Award, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { MagneticButton } from "@/components/primitives/MagneticButton";

@@ -1,7 +1,5 @@
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { MagneticButton } from "@/components/primitives/MagneticButton";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { Counter } from "@/components/primitives/Counter";
