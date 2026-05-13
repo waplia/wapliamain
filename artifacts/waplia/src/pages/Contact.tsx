@@ -1,9 +1,11 @@
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { CheckCircle2, Mail, Phone, MapPin } from "lucide-react";
+import { CheckCircle2, Mail, Phone, MapPin, Building, Globe2 } from "lucide-react";
 import { offices } from "@/data/offices";
+import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
+import { MagneticButton } from "@/components/primitives/MagneticButton";
+import heroImg from "@/assets/images/contact-hero.png";
 
 export default function Contact() {
   const [formState, setFormState] = useState<"idle" | "success">("idle");
@@ -16,115 +18,156 @@ export default function Contact() {
 
   return (
     <Layout>
-      <SEO 
+      <SEO
         title="Contact Us - Waplia Digital Solutions"
         description="Get in touch with Waplia to discuss your software engineering needs."
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://waplia.com/" },
+              { "@type": "ListItem", position: 2, name: "Contact", item: "https://waplia.com/contact" },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            name: "Contact Waplia",
+            url: "https://waplia.com/contact",
+          },
+        ]}
       />
 
-      <section className="pt-24 pb-16 md:pt-32 md:pb-24 border-b bg-card">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">Let's build something.</h1>
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Whether you need a full product team or specific engineering expertise, we're ready to help.
-          </p>
+      <section className="relative min-h-[60vh] flex items-center pt-32 pb-24 overflow-hidden bg-background">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
+          <img src={heroImg} alt="Global connections" className="w-full h-full object-cover" />
+        </div>
+        
+        <div className="container relative z-20 mx-auto px-4 max-w-4xl text-center">
+          <RevealOnScroll>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8">Let's build something.</h1>
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+              Whether you need a full product team or specific engineering expertise, we're ready to help scale your vision.
+            </p>
+          </RevealOnScroll>
         </div>
       </section>
 
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+      <section className="py-32 bg-background border-y relative">
+        <div className="absolute top-1/2 left-0 w-full h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid lg:grid-cols-12 gap-16 max-w-7xl mx-auto">
             
             {/* Form */}
-            <div className="bg-card p-8 md:p-12 rounded-3xl border shadow-sm h-fit">
-              <h2 className="text-2xl font-bold mb-8">Send us a message</h2>
-              
-              {formState === "success" ? (
-                <div className="py-16 text-center">
-                  <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="w-10 h-10 text-primary" />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-4">Message Sent!</h3>
-                  <p className="text-muted-foreground">Thank you for reaching out. A solutions architect will be in touch within 24 hours.</p>
+            <div className="lg:col-span-7">
+              <RevealOnScroll>
+                <div className="bg-card p-10 md:p-16 rounded-[3rem] border shadow-2xl shadow-black/5 h-fit">
+                  <h2 className="text-3xl md:text-4xl font-bold mb-10">Send us a message</h2>
+                  
+                  {formState === "success" ? (
+                    <div className="py-24 text-center animate-in fade-in zoom-in duration-500">
+                      <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <CheckCircle2 className="w-12 h-12 text-primary" />
+                      </div>
+                      <h3 className="text-3xl font-bold mb-4">Message Sent!</h3>
+                      <p className="text-xl text-muted-foreground max-w-md mx-auto">Thank you for reaching out. A solutions architect will be in touch within 24 hours.</p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-8">
+                      <div className="grid md:grid-cols-2 gap-8">
+                        <div className="space-y-3">
+                          <label htmlFor="contact-name" className="text-sm font-bold uppercase tracking-wider">Name</label>
+                          <input id="contact-name" name="name" required type="text" className="w-full h-14 rounded-xl border bg-background px-5 focus:ring-2 focus:ring-primary outline-none transition-all text-lg" />
+                        </div>
+                        <div className="space-y-3">
+                          <label htmlFor="contact-email" className="text-sm font-bold uppercase tracking-wider">Work Email</label>
+                          <input id="contact-email" name="email" required type="email" className="w-full h-14 rounded-xl border bg-background px-5 focus:ring-2 focus:ring-primary outline-none transition-all text-lg" />
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <label htmlFor="contact-company" className="text-sm font-bold uppercase tracking-wider">Company</label>
+                        <input id="contact-company" name="company" required type="text" className="w-full h-14 rounded-xl border bg-background px-5 focus:ring-2 focus:ring-primary outline-none transition-all text-lg" />
+                      </div>
+                      <div className="space-y-3">
+                        <label htmlFor="contact-service" className="text-sm font-bold uppercase tracking-wider">Service of Interest</label>
+                        <select id="contact-service" name="service" className="w-full h-14 rounded-xl border bg-background px-5 focus:ring-2 focus:ring-primary outline-none transition-all text-lg appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:1em] bg-[right_1.25rem_center] bg-no-repeat">
+                          <option>Software Product Development</option>
+                          <option>Mobile App Development</option>
+                          <option>AI / Machine Learning</option>
+                          <option>Cloud Services</option>
+                          <option>Hire Dedicated Team</option>
+                          <option>Other</option>
+                        </select>
+                      </div>
+                      <div className="space-y-3">
+                        <label htmlFor="contact-message" className="text-sm font-bold uppercase tracking-wider">Project Details</label>
+                        <textarea id="contact-message" name="message" required rows={6} className="w-full rounded-xl border bg-background p-5 focus:ring-2 focus:ring-primary outline-none transition-all resize-none text-lg"></textarea>
+                      </div>
+                      <MagneticButton size="lg" className="w-full h-16 text-lg font-bold">Send Message</MagneticButton>
+                    </form>
+                  )}
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
-                      <input id="contact-name" name="name" required type="text" className="w-full h-12 rounded-lg border bg-background px-4 focus:ring-2 focus:ring-primary outline-none transition-all" />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="contact-email" className="text-sm font-medium">Email</label>
-                      <input id="contact-email" name="email" required type="email" className="w-full h-12 rounded-lg border bg-background px-4 focus:ring-2 focus:ring-primary outline-none transition-all" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="contact-company" className="text-sm font-medium">Company</label>
-                    <input id="contact-company" name="company" required type="text" className="w-full h-12 rounded-lg border bg-background px-4 focus:ring-2 focus:ring-primary outline-none transition-all" />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="contact-service" className="text-sm font-medium">Service of Interest</label>
-                    <select id="contact-service" name="service" className="w-full h-12 rounded-lg border bg-background px-4 focus:ring-2 focus:ring-primary outline-none transition-all">
-                      <option>Software Product Development</option>
-                      <option>Mobile App Development</option>
-                      <option>AI / Machine Learning</option>
-                      <option>Cloud Services</option>
-                      <option>Hire Dedicated Team</option>
-                      <option>Other</option>
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="contact-message" className="text-sm font-medium">Project Details</label>
-                    <textarea id="contact-message" name="message" required rows={5} className="w-full rounded-lg border bg-background p-4 focus:ring-2 focus:ring-primary outline-none transition-all resize-none"></textarea>
-                  </div>
-                  <Button size="lg" className="w-full h-14 text-base font-semibold">Send Message</Button>
-                </form>
-              )}
+              </RevealOnScroll>
             </div>
 
             {/* Contact Info */}
-            <div className="space-y-12">
-              <div>
-                <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <Mail className="w-6 h-6 text-primary" />
+            <div className="lg:col-span-5 space-y-16">
+              <RevealOnScroll delay={0.2}>
+                <div>
+                  <h3 className="text-3xl font-bold mb-10">Direct Contact</h3>
+                  <div className="space-y-8">
+                    <div className="flex items-start gap-6 group">
+                      <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors">
+                        <Mail className="w-8 h-8 text-primary group-hover:text-white transition-colors" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-xl mb-2">Email Us</div>
+                        <a href="mailto:hello@waplia.com" className="text-muted-foreground hover:text-primary transition-colors text-lg">hello@waplia.com</a>
+                      </div>
                     </div>
-                    <div>
-                      <div className="font-medium mb-1">Email Us</div>
-                      <a href="mailto:hello@waplia.com" className="text-muted-foreground hover:text-primary transition-colors">hello@waplia.com</a>
+                    <div className="flex items-start gap-6 group">
+                      <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors">
+                        <Phone className="w-8 h-8 text-primary group-hover:text-white transition-colors" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-xl mb-2">Call Us</div>
+                        <a href="tel:+18005550199" className="text-muted-foreground hover:text-primary transition-colors text-lg">+1 (800) 555-0199</a>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <Phone className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <div className="font-medium mb-1">Call Us</div>
-                      <a href="tel:+18005550199" className="text-muted-foreground hover:text-primary transition-colors">+1 (800) 555-0199</a>
+                    <div className="flex items-start gap-6 group">
+                      <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors">
+                        <Building className="w-8 h-8 text-primary group-hover:text-white transition-colors" />
+                      </div>
+                      <div>
+                        <div className="font-bold text-xl mb-2">Headquarters</div>
+                        <div className="text-muted-foreground text-lg">San Francisco, CA<br/>100 Market St, Suite 300</div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </RevealOnScroll>
 
-              <div className="pt-12 border-t">
-                <h3 className="text-2xl font-bold mb-6">Our Offices</h3>
-                <div className="space-y-8">
-                  {offices.map(office => (
-                    <div key={office.id} className="flex items-start gap-4">
-                      <MapPin className="w-6 h-6 text-muted-foreground mt-1 shrink-0" />
-                      <div>
-                        <div className="font-bold text-lg mb-1">{office.city}, {office.country}</div>
+              <RevealOnScroll delay={0.3}>
+                <div className="pt-16 border-t">
+                  <h3 className="text-3xl font-bold mb-10 flex items-center gap-3">
+                    <Globe2 className="w-8 h-8 text-primary" /> Global Offices
+                  </h3>
+                  <div className="grid sm:grid-cols-2 gap-8">
+                    {offices.filter(o => o.id !== 'usa').map(office => (
+                      <div key={office.id}>
+                        <div className="font-bold text-xl mb-1">{office.city}</div>
+                        <div className="text-muted-foreground font-medium mb-3">{office.country}</div>
                         <div className="text-muted-foreground">
                           {office.addressLine1}<br/>
                           {office.addressLine2}
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </RevealOnScroll>
             </div>
 
           </div>

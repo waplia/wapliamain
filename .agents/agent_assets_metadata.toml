@@ -18,3 +18,93 @@ id = "OV-qNILw3M9_CZLdO7BJ8"
 uri = "file://artifacts/waplia/src/assets/images/hire-hero.png"
 type = "image"
 title = "Hire developers abstract code"
+
+[[generated]]
+id = "m8qnHSuwMzSI7NXUQrg0S"
+uri = "file://artifacts/waplia/src/assets/images/industries-hero.png"
+type = "image"
+title = "industries hero"
+
+[[generated]]
+id = "3FgUOFXKPQJKlrV_aUkGX"
+uri = "file://artifacts/waplia/src/assets/images/trending-hero.png"
+type = "image"
+title = "trending solutions hero"
+
+[[generated]]
+id = "iOi8jxYRPs49dgjH4jr_J"
+uri = "file://artifacts/waplia/src/assets/images/contact-hero.png"
+type = "image"
+title = "contact hero"
+
+[[generated]]
+id = "D7dRU2vn1qVCKaFLH6fWi"
+uri = "file://artifacts/waplia/src/assets/images/blog-featured.png"
+type = "image"
+title = "blog featured post"
+
+[[generated]]
+id = "GPcbUGxfjniMMokMjw4kR"
+uri = "file://artifacts/waplia/src/assets/images/mobile-app-development.png"
+type = "image"
+title = "mobile app development"
+
+[[generated]]
+id = "02U5zRD1HpLMHMW4x_PDB"
+uri = "file://artifacts/waplia/src/assets/images/ai-development.png"
+type = "image"
+title = "ai development"
+
+[[generated]]
+id = "O8c_M-cxSQiHXWUvWmwlP"
+uri = "file://artifacts/waplia/src/assets/images/software-product-development.png"
+type = "image"
+title = "software product"
+
+[[generated]]
+id = "h-QwaPFFAlnJ5jC3aVym_"
+uri = "file://artifacts/waplia/src/assets/images/full-stack-development.png"
+type = "image"
+title = "full stack development"
+
+[[generated]]
+id = "8dLAfK8IbtPdDKYk6WyOJ"
+uri = "file://artifacts/waplia/src/assets/images/ui-ux-design.png"
+type = "image"
+title = "ui ux design"
+
+[[generated]]
+id = "A7gkGZM6-QHwlnLnl97ki"
+uri = "file://artifacts/waplia/src/assets/images/ecommerce-development.png"
+type = "image"
+title = "ecommerce development"
+
+[[generated]]
+id = "k9W15wbMl5456H-JRk8af"
+uri = "file://artifacts/waplia/src/assets/images/case-study-1.png"
+type = "image"
+title = "case study fintech"
+
+[[generated]]
+id = "z-g6b0RknT7D977xejXpr"
+uri = "file://artifacts/waplia/src/assets/images/case-study-2.png"
+type = "image"
+title = "case study healthcare"
+
+[[generated]]
+id = "dh07oUZLr5E4eFl8UOZrg"
+uri = "file://artifacts/waplia/src/assets/images/case-study-3.png"
+type = "image"
+title = "case study logistics"
+
+[[generated]]
+id = "Ogqmb4kXmQ4PxsJrkpP3j"
+uri = "file://artifacts/waplia/src/assets/images/cloud-services.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2yByHOiTzGUezUUgU2dn4"
+uri = "file://artifacts/waplia/src/assets/images/cybersecurity.png"
+type = "image"
+title = "generated_image"

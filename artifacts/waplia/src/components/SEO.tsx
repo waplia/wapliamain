@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 
 interface SEOProps {
   title: string;
@@ -31,60 +31,39 @@ const SITE_JSON_LD = {
 };
 
 export function SEO({ title, description, image, url, jsonLd }: SEOProps) {
-  useEffect(() => {
-    const fullTitle = `${title} | Waplia Digital Solutions`;
-    document.title = fullTitle;
+  const fullTitle = `${title} | Waplia Digital Solutions`;
+  const canonicalUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://waplia.com');
+  const imageUrl = image || '/opengraph.jpg';
 
-    const setMeta = (name: string, content: string, isProperty = false) => {
-      const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-      let element = document.querySelector(selector);
-      if (!element) {
-        element = document.createElement('meta');
-        if (isProperty) {
-          element.setAttribute('property', name);
-        } else {
-          element.setAttribute('name', name);
-        }
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
+  const blocks: Record<string, unknown>[] = [ORG_JSON_LD, SITE_JSON_LD];
+  if (jsonLd) {
+    if (Array.isArray(jsonLd)) blocks.push(...jsonLd);
+    else blocks.push(jsonLd);
+  }
 
-    setMeta('description', description);
-    setMeta('og:title', title, true);
-    setMeta('og:description', description, true);
-    setMeta('og:type', 'website', true);
-    setMeta('og:image', image ?? '/opengraph.jpg', true);
-    setMeta('og:url', url ?? window.location.href, true);
-    setMeta('twitter:card', 'summary_large_image');
-    setMeta('twitter:title', title);
-    setMeta('twitter:description', description);
-    setMeta('twitter:image', image ?? '/opengraph.jpg');
-
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', url ?? window.location.href);
-
-    const blocks: Record<string, unknown>[] = [ORG_JSON_LD, SITE_JSON_LD];
-    if (jsonLd) {
-      if (Array.isArray(jsonLd)) blocks.push(...jsonLd);
-      else blocks.push(jsonLd);
-    }
-
-    const existing = document.querySelectorAll('script[data-seo-jsonld="true"]');
-    existing.forEach((el) => el.parentNode?.removeChild(el));
-    for (const block of blocks) {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-seo-jsonld', 'true');
-      script.text = JSON.stringify(block);
-      document.head.appendChild(script);
-    }
-  }, [title, description, image, url, jsonLd]);
-
-  return null;
+  return (
+    <Helmet>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:url" content={canonicalUrl} />
+      
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={imageUrl} />
+      
+      <link rel="canonical" href={canonicalUrl} />
+      
+      {blocks.map((block, i) => (
+        <script type="application/ld+json" key={i}>
+          {JSON.stringify(block)}
+        </script>
+      ))}
+    </Helmet>
+  );
 }

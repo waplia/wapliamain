@@ -1,208 +1,160 @@
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
+import { HomeHero } from "@/components/sections/home/HomeHero";
+import { ClientMarquee } from "@/components/sections/home/ClientMarquee";
+import { WhatWeBuild } from "@/components/sections/home/WhatWeBuild";
+import { ServicesBento } from "@/components/sections/home/ServicesBento";
+import { IndustriesMarquee } from "@/components/sections/home/IndustriesMarquee";
+import { TrendingSnapScroll } from "@/components/sections/home/TrendingSnapScroll";
+import { EngagementModels } from "@/components/sections/home/EngagementModels";
+import { ProcessTimeline } from "@/components/sections/home/ProcessTimeline";
+import { TechStack } from "@/components/sections/home/TechStack";
+import { Testimonials } from "@/components/sections/home/Testimonials";
+import { AwardsStrip } from "@/components/sections/home/AwardsStrip";
+import { FAQSection } from "@/components/sections/home/FAQSection";
+import { asset } from "@/lib/assets";
 import { Link } from "wouter";
-import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
-import { services } from "@/data/services";
-import { clientLogos } from "@/data/clientLogos";
-import { industries } from "@/data/industries";
-import { stats } from "@/data/stats";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
-import heroImg from "@/assets/images/home-hero.png";
+import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 
 export default function Home() {
   return (
     <Layout>
-      <SEO 
+      <SEO
         title="World-Class Software Engineering"
         description="Waplia Digital Solutions builds mobile apps, AI solutions, custom software, and scalable web platforms for ambitious startups and enterprises."
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://waplia.com/" },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            name: "Waplia Digital Solutions",
+            url: "https://waplia.com/",
+            areaServed: "Worldwide",
+            serviceType: ["Software Engineering", "Mobile App Development", "AI Development", "Cloud Architecture"],
+          },
+        ]}
       />
 
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 pb-32 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
-          <img src={heroImg} alt="Abstract technology" className="w-full h-full object-cover" />
-        </div>
-        
-        <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8 border border-primary/20">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                </span>
-                Global Engineering Studio
-              </div>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.1]">
-                We engineer digital <br className="hidden md:block"/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">products that scale.</span>
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-                From high-performance mobile apps to complex AI-driven cloud platforms. We partner with visionaries to build software that defines industries.
-              </p>
-              
-              <div className="flex flex-wrap items-center gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="h-12 px-8 text-base">
-                    Start a Project
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline" className="h-12 px-8 text-base bg-background/50 backdrop-blur-sm">
-                    Explore Services
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
+      <HomeHero />
+      <ClientMarquee />
+      <WhatWeBuild />
+      
+      <section className="py-32 bg-card border-b">
+        <div className="container mx-auto px-4">
+          <div className="mb-16">
+            <RevealOnScroll>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Work that speaks for itself.</h2>
+              <p className="text-xl text-muted-foreground">Recent products engineered for our enterprise partners.</p>
+            </RevealOnScroll>
           </div>
-        </div>
-      </section>
-
-      {/* Client Marquee */}
-      <section className="py-12 border-b border-t bg-card/50 overflow-hidden">
-        <div className="container mx-auto px-4 mb-8">
-          <p className="text-sm font-medium text-muted-foreground text-center uppercase tracking-widest">
-            Trusted by innovative companies worldwide
-          </p>
-        </div>
-        <div className="relative w-full overflow-hidden">
-          <div
-            className="flex w-max gap-16 md:gap-24 animate-marquee opacity-60"
-            aria-hidden="false"
-          >
-            {[...clientLogos, ...clientLogos].map((logo, i) => (
-              <div key={i} className="flex items-center gap-2 shrink-0">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current text-foreground">
-                  <path d={logo.svgPath} />
-                </svg>
-                <span className="font-bold text-xl tracking-tighter whitespace-nowrap">{logo.name}</span>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {[
+              { img: "case-study-1.png", title: "Global FinTech Platform", tag: "Finance" },
+              { img: "case-study-2.png", title: "Next-Gen Telehealth EHR", tag: "Healthcare" },
+              { img: "case-study-3.png", title: "AI Supply Chain Routing", tag: "Logistics" }
+            ].map((cs, i) => (
+              <RevealOnScroll key={i} delay={i * 0.1} className="group cursor-pointer">
+                <div className="overflow-hidden rounded-3xl border bg-background mb-4 aspect-[4/3] relative">
+                  <img src={asset(cs.img)} alt={cs.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+                    <span className="text-white font-bold flex items-center gap-2">View Case Study <ArrowRight className="w-4 h-4" /></span>
+                  </div>
+                </div>
+                <div className="px-2">
+                  <div className="text-sm font-bold text-primary uppercase tracking-wider mb-2">{cs.tag}</div>
+                  <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">{cs.title}</h3>
+                </div>
+              </RevealOnScroll>
             ))}
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-card/80 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-card/80 to-transparent" />
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-32 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-16 md:flex justify-between items-end">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Expertise across the entire stack.</h2>
-              <p className="text-lg text-muted-foreground">We provide end-to-end engineering capabilities, from strategy and design to scalable backend architecture.</p>
-            </div>
-            <Link href="/services" className="hidden md:flex items-center gap-2 text-primary font-medium hover:underline mt-6 md:mt-0">
-              View all capabilities <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      <ServicesBento />
+      <IndustriesMarquee />
+      <TrendingSnapScroll />
+      <EngagementModels />
+      <ProcessTimeline />
+      <TechStack />
+      <Testimonials />
+      <AwardsStrip />
+      <FAQSection />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, i) => (
-              <Link key={service.slug} href={`/services/${service.slug}`}>
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="group block h-full bg-card hover:bg-accent/50 border border-border rounded-2xl p-6 transition-all hover:shadow-lg cursor-pointer"
-                >
-                  <div className={`w-12 h-12 rounded-xl ${service.color} flex items-center justify-center mb-6 transition-transform group-hover:scale-110`}>
-                    <service.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{service.name}</h3>
-                  <p className="text-sm text-muted-foreground mb-6 line-clamp-3">{service.description}</p>
-                  
-                  <div className="flex items-center gap-2 text-sm font-medium text-foreground mt-auto">
-                    Learn more <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-primary" />
-                  </div>
-                </motion.div>
+      {/* Blog Highlights */}
+      <section className="py-32 bg-card border-y">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-end mb-16">
+            <RevealOnScroll>
+              <h2 className="text-4xl font-bold tracking-tight mb-4">Engineering Insights</h2>
+              <p className="text-xl text-muted-foreground">Latest from our technical blog.</p>
+            </RevealOnScroll>
+            <RevealOnScroll delay={0.2}>
+              <Link href="/blog" className="hidden md:flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all">
+                View all articles <ArrowRight className="w-5 h-5" />
               </Link>
+            </RevealOnScroll>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {blogPosts.slice(0, 3).map((post, i) => (
+              <RevealOnScroll key={post.slug} delay={i * 0.1}>
+                <Link href="/blog" className="group flex flex-col h-full">
+                  <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden bg-muted mb-6 relative">
+                    <img src={post.coverImageUrl} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute top-4 left-4">
+                      <span className="bg-background/90 backdrop-blur-sm px-3 py-1 text-xs font-bold rounded-full border">
+                        {post.category}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground mb-4">
+                    <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {post.date}</span>
+                    <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" /> {post.readTime}</span>
+                  </div>
+                  <h3 className="font-bold text-2xl mb-3 leading-snug group-hover:text-primary transition-colors">
+                    {post.title}
+                  </h3>
+                </Link>
+              </RevealOnScroll>
             ))}
           </div>
-          <Link href="/services" className="md:hidden flex items-center justify-center gap-2 text-primary font-medium hover:underline mt-10">
-            View all capabilities <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
-      {/* Stats / Global Presence */}
-      <section className="py-24 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
-            <div>
-              <div className="text-4xl md:text-6xl font-bold mb-2">{stats.countries}</div>
-              <div className="text-primary-foreground/80 font-medium">Countries Served</div>
+      {/* Massive CTA */}
+      <section className="py-32 bg-primary relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary/80 animate-shimmer" style={{ background: "var(--accent-gradient)" }}></div>
+        <div className="absolute -top-1/2 -right-1/2 w-full h-full bg-white/10 blur-[100px] rounded-full"></div>
+        <div className="container mx-auto px-4 text-center max-w-4xl relative z-10">
+          <RevealOnScroll>
+            <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 text-white">Ready to build?</h2>
+            <p className="text-xl md:text-2xl text-white/80 mb-12">
+              Let's discuss your product vision and how our engineering teams can bring it to life.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/contact">
+                <Button size="lg" className="h-16 px-10 text-lg w-full sm:w-auto bg-white text-primary hover:bg-white/90">
+                  Contact Sales
+                </Button>
+              </Link>
+              <Link href="/hire-developers">
+                <Button size="lg" variant="outline" className="h-16 px-10 text-lg w-full sm:w-auto border-white/30 text-white hover:bg-white/10 glass">
+                  Hire Dedicated Team
+                </Button>
+              </Link>
             </div>
-            <div>
-              <div className="text-4xl md:text-6xl font-bold mb-2">{stats.projects}</div>
-              <div className="text-primary-foreground/80 font-medium">Projects Delivered</div>
-            </div>
-            <div>
-              <div className="text-4xl md:text-6xl font-bold mb-2">{stats.engineers}</div>
-              <div className="text-primary-foreground/80 font-medium">Expert Engineers</div>
-            </div>
-            <div>
-              <div className="text-4xl md:text-6xl font-bold mb-2">{stats.experience}</div>
-              <div className="text-primary-foreground/80 font-medium">Industry Experience</div>
-            </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
-
-      {/* Industries Marquee */}
-      <section className="py-32 bg-card overflow-hidden">
-        <div className="container mx-auto px-4 mb-16 text-center max-w-3xl">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Built for complex domains.</h2>
-          <p className="text-lg text-muted-foreground">We understand the specific regulatory, technical, and market challenges of your industry.</p>
-        </div>
-        
-        <div className="flex gap-4 px-4 overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar">
-          {industries.map((ind) => (
-            <div key={ind.slug} className="snap-start shrink-0 w-72 md:w-80 p-6 rounded-2xl border bg-background flex flex-col gap-4">
-              <ind.icon className="w-8 h-8 text-primary" />
-              <h4 className="font-bold text-lg">{ind.name}</h4>
-              <p className="text-sm text-muted-foreground line-clamp-3">{ind.description}</p>
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-8">
-          <Link href="/industries">
-            <Button variant="outline">View All Industries</Button>
-          </Link>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-32 bg-background border-t border-border">
-        <div className="container mx-auto px-4 text-center max-w-4xl">
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-8">Ready to build something great?</h2>
-          <p className="text-xl text-muted-foreground mb-10">
-            Let's discuss your product vision and how our engineering teams can bring it to life.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact">
-              <Button size="lg" className="h-14 px-8 text-lg w-full sm:w-auto">
-                Contact Sales
-              </Button>
-            </Link>
-            <Link href="/hire-developers">
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg w-full sm:w-auto">
-                Hire Dedicated Team
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
     </Layout>
   );
 }
