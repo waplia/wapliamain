@@ -336,7 +336,7 @@ export default function ServiceDetail() {
               </RevealOnScroll>
 
               <RevealOnScroll delay={0.4}>
-                <div className={`p-10 rounded-[2rem] ${service.color.replace('text-', 'bg-').replace('/10', '/10')} border border-primary/20 shadow-xl relative overflow-hidden`}>
+                <div className={`p-10 rounded-[2rem] ${service.color.replace('text-', 'bg-')} border border-primary/20 shadow-xl relative overflow-hidden`}>
                   <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent mix-blend-overlay"></div>
                   <h3 className="font-bold text-2xl mb-4 text-foreground relative z-10">Ready to start?</h3>
                   <p className="text-foreground/80 mb-8 text-lg relative z-10">

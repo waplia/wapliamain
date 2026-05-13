@@ -128,9 +128,7 @@ export function Footer() {
             © {new Date().getFullYear()} Waplia Digital Solutions. All rights reserved.
           </p>
           <div className="flex items-center gap-8">
-            <a href="mailto:legal@waplia.com" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="mailto:legal@waplia.com" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Terms of Service</a>
-            <a href="mailto:legal@waplia.com" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Cookie Policy</a>
+            <a href="mailto:legal@waplia.com?subject=Legal%20inquiry" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Legal inquiries</a>
           </div>
         </div>
       </div>
