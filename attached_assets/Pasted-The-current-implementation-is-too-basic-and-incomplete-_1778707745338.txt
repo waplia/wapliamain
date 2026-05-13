@@ -1,0 +1,288 @@
+The current implementation is too basic and incomplete.
+
+I want a PREMIUM enterprise-level redesign inspired by the visual quality, section density, animations, layouts, structure, and UI richness of:
+https://devtechnosys.com
+
+IMPORTANT:
+Do NOT copy Dev Technosys directly.
+Use it only as inspiration for:
+- layout complexity
+- premium UI quality
+- modern section structures
+- animation quality
+- enterprise design patterns
+- visual hierarchy
+- conversion-focused landing page design
+
+The rebuilt waplia.com should feel like a modern world-class tech/media platform — not a simple blog template.
+
+CRITICAL REQUIREMENTS:
+
+========================
+DESIGN QUALITY LEVEL
+========================
+
+The website currently looks too generic.
+
+I want:
+- premium modern UI
+- visually dense sections
+- layered layouts
+- custom illustrations
+- glassmorphism where suitable
+- gradients
+- modern cards
+- hover effects
+- advanced animations
+- sticky transitions
+- parallax sections
+- animated counters
+- marquees
+- interactive blocks
+- motion effects
+- smooth scrolling
+- premium typography
+- large modern hero sections
+- image overlays
+- floating elements
+- modern spacing system
+- dynamic content sections
+- modern iconography
+
+The website should feel:
+- high-end
+- expensive
+- modern
+- premium SaaS/media platform
+- visually engaging
+- conversion optimized
+
+NO BASIC TEMPLATE DESIGN.
+
+========================
+FULL WEBSITE REBUILD
+========================
+
+You must completely crawl and rebuild ALL pages from waplia.com.
+
+The previous version missed many sections and content blocks.
+
+You MUST:
+- detect ALL pages
+- detect ALL blog posts
+- detect ALL categories
+- detect ALL landing pages
+- detect ALL menus
+- detect ALL internal links
+- detect ALL important sections
+- detect all homepage blocks
+- preserve SEO structure
+
+Do NOT skip sections.
+
+Rebuild EVERYTHING.
+
+========================
+CONTENT MIGRATION
+========================
+
+The previous implementation lost content.
+
+I want:
+- ALL existing content migrated
+- ALL important headings preserved
+- ALL article structures preserved
+- ALL metadata preserved
+- ALL SEO preserved
+
+But improve:
+- readability
+- formatting
+- typography
+- layouts
+- CTAs
+- spacing
+- visual presentation
+
+Rewrite weak content professionally when needed.
+
+========================
+HOMEPAGE REQUIREMENTS
+========================
+
+The homepage should be very rich and long like enterprise websites.
+
+Include sections such as:
+- massive hero section
+- animated background
+- featured content showcase
+- trending content sliders
+- categories showcase
+- latest posts grid
+- featured apps/software section
+- stats/counters section
+- testimonials
+- feature comparison blocks
+- FAQ sections
+- CTA banners
+- newsletter section
+- modern footer
+- trust badges
+- partner logos
+- dynamic content carousels
+- tabbed sections
+- interactive cards
+- modern sidebar widgets
+
+Use alternating layouts like Dev Technosys.
+
+========================
+VISUAL SYSTEM
+========================
+
+Create:
+- custom design system
+- modern color palette
+- premium shadows
+- reusable components
+- advanced UI kit
+- responsive grids
+- animation library
+- micro-interactions
+
+Typography should look modern and premium.
+
+========================
+IMAGES & GRAPHICS
+========================
+
+Current images are poor/basic.
+
+Generate:
+- premium custom graphics
+- unique thumbnails
+- modern illustrations
+- futuristic backgrounds
+- high-quality hero visuals
+- custom SVG elements
+- modern gradients
+- layered mockups
+- premium blog featured images
+
+DO NOT use generic placeholder images.
+
+Every section should feel visually designed.
+
+========================
+ADVANCED UI/UX
+========================
+
+Add:
+- Framer Motion animations
+- reveal-on-scroll effects
+- hover animations
+- animated cards
+- animated metrics
+- smooth transitions
+- sticky section effects
+- animated navigation
+- dynamic loading skeletons
+- reading progress bar
+- table of contents
+- floating action buttons
+- advanced search UX
+- modern pagination
+- modern mega menu
+
+========================
+TECHNICAL STACK
+========================
+
+Use:
+- Next.js latest
+- TypeScript
+- TailwindCSS
+- Framer Motion
+- GSAP where useful
+- Shadcn UI
+- App Router
+- SSR
+- SEO optimized architecture
+
+========================
+SEO IS CRITICAL
+========================
+
+Do NOT damage SEO.
+
+Preserve:
+- URLs
+- metadata
+- headings
+- schema
+- internal linking
+- keyword targeting
+- sitemap structure
+
+Add:
+- OpenGraph
+- Twitter cards
+- JSON-LD schema
+- breadcrumbs
+- canonical URLs
+- auto sitemap
+- robots.txt
+
+========================
+PERFORMANCE
+========================
+
+Website must score high on:
+- Lighthouse
+- Core Web Vitals
+- mobile responsiveness
+- accessibility
+
+Use:
+- lazy loading
+- code splitting
+- optimized images
+- dynamic imports
+- caching
+
+========================
+IMPORTANT DESIGN DIRECTION
+========================
+
+The website MUST NOT look:
+- minimal/basic
+- plain WordPress theme
+- generic Tailwind template
+- simple blog
+- starter template
+
+It MUST look:
+- enterprise-level
+- award-worthy
+- visually rich
+- highly custom
+- modern tech brand
+- premium startup/company website
+
+========================
+EXECUTION PLAN
+========================
+
+First:
+1. Crawl the ENTIRE existing website
+2. Build complete sitemap
+3. List ALL pages and sections found
+4. Create complete UI redesign strategy
+5. Create component architecture
+6. Then implement EVERYTHING page-by-page
+
+DO NOT stop after homepage.
+DO NOT create placeholders.
+DO NOT leave incomplete sections.
+
+Build a production-ready complete modern platform.
