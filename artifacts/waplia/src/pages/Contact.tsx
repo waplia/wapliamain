@@ -59,8 +59,11 @@ export default function Contact() {
 
       <section className="relative min-h-[60vh] flex items-center pt-32 pb-24 overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
           <img src={heroImg} alt="Global connections" loading="lazy" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
+          <div className="absolute -top-40 right-0 w-[600px] h-[600px] bg-primary/25 blur-[140px] rounded-full z-10" />
+          <div className="absolute -bottom-40 left-0 w-[600px] h-[600px] bg-purple-500/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background z-10" />
         </div>
         
         <div className="container relative z-20 mx-auto px-4 max-w-4xl text-center">

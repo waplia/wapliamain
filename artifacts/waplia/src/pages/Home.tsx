@@ -93,7 +93,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {blogPosts.slice(0, 3).map((post, i) => (
               <RevealOnScroll key={post.slug} delay={i * 0.1}>
-                <Link href="/blog" className="group flex flex-col h-full">
+                <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full">
                   <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden bg-muted mb-6 relative">
                     <img src={post.coverImageUrl} alt={post.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute top-4 left-4">

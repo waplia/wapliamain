@@ -92,9 +92,13 @@ export function Footer() {
             <h4 className="font-bold text-foreground mb-6 uppercase tracking-wider text-sm">Company</h4>
             <ul className="space-y-4">
               <li><Link href="/about" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">About Us</Link></li>
-              <li><Link href="/hire-developers" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Careers</Link></li>
+              <li><Link href="/portfolio" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Portfolio</Link></li>
+              <li><Link href="/careers" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Careers</Link></li>
               <li><Link href="/contact" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Contact</Link></li>
               <li><Link href="/blog" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Engineering Blog</Link></li>
+              <li><Link href="/privacy-policy" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Privacy Policy</Link></li>
+              <li><Link href="/terms-and-conditions" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Terms &amp; Conditions</Link></li>
+              <li><Link href="/cookie-policy" className="text-base text-muted-foreground hover:text-primary transition-colors font-medium">Cookie Policy</Link></li>
             </ul>
           </div>
           
@@ -118,7 +122,10 @@ export function Footer() {
           <p className="text-sm font-medium text-muted-foreground">
             © {new Date().getFullYear()} Waplia Digital Solutions. All rights reserved.
           </p>
-          <div className="flex items-center gap-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/privacy-policy" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
+            <Link href="/terms-and-conditions" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Terms</Link>
+            <Link href="/cookie-policy" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Cookies</Link>
             <a href="mailto:legal@waplia.com?subject=Legal%20inquiry" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Legal inquiries</a>
           </div>
         </div>

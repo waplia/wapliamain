@@ -262,6 +262,14 @@ export function Navbar() {
               </MegaMenu>
 
               <Link
+                href="/portfolio"
+                className={`text-sm font-semibold transition-colors ${
+                  location.startsWith("/portfolio") ? "text-primary" : "text-foreground/80 hover:text-foreground"
+                }`}
+              >
+                Portfolio
+              </Link>
+              <Link
                 href="/about"
                 className={`text-sm font-semibold transition-colors ${
                   location === "/about" ? "text-primary" : "text-foreground/80 hover:text-foreground"
@@ -272,7 +280,7 @@ export function Navbar() {
               <Link
                 href="/blog"
                 className={`text-sm font-semibold transition-colors ${
-                  location === "/blog" ? "text-primary" : "text-foreground/80 hover:text-foreground"
+                  location.startsWith("/blog") ? "text-primary" : "text-foreground/80 hover:text-foreground"
                 }`}
               >
                 Blog
@@ -380,11 +388,17 @@ export function Navbar() {
                   </AccordionItem>
                 </Accordion>
 
+                <Link href="/portfolio" onClick={closeMenu} className="text-lg font-bold py-4 border-b flex justify-between items-center">
+                  Portfolio <ArrowRight className="w-5 h-5 text-muted-foreground" />
+                </Link>
                 <Link href="/about" onClick={closeMenu} className="text-lg font-bold py-4 border-b flex justify-between items-center">
                   About <ArrowRight className="w-5 h-5 text-muted-foreground" />
                 </Link>
                 <Link href="/blog" onClick={closeMenu} className="text-lg font-bold py-4 border-b flex justify-between items-center">
                   Blog <ArrowRight className="w-5 h-5 text-muted-foreground" />
+                </Link>
+                <Link href="/careers" onClick={closeMenu} className="text-lg font-bold py-4 border-b flex justify-between items-center">
+                  Careers <ArrowRight className="w-5 h-5 text-muted-foreground" />
                 </Link>
                 <Link href="/contact" onClick={closeMenu} className="text-lg font-bold py-4 border-b flex justify-between items-center">
                   Contact <ArrowRight className="w-5 h-5 text-muted-foreground" />

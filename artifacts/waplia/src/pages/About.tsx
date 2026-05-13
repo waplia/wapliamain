@@ -43,8 +43,11 @@ export default function About() {
 
       <section className="relative min-h-[70vh] flex items-center pt-32 pb-24 overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
           <img src={aboutImg} alt="Abstract map nodes" loading="lazy" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
+          <div className="absolute -top-40 -left-40 w-[700px] h-[700px] bg-primary/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute -bottom-40 -right-40 w-[700px] h-[700px] bg-purple-500/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background z-10" />
         </div>
         
         <div className="container relative z-20 mx-auto px-4 max-w-5xl text-center">

@@ -109,8 +109,11 @@ export default function TrendingSolutions() {
 
       <section className="relative min-h-[60vh] flex items-center pt-32 pb-24 overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
           <img src={heroImg} alt="Trending Technologies" loading="eager" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-10" />
+          <div className="absolute -top-32 left-1/3 w-[600px] h-[600px] bg-cyan-500/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute -bottom-32 -right-32 w-[700px] h-[700px] bg-primary/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute inset-0 bg-gradient-to-br from-background/50 via-transparent to-background z-10" />
         </div>
 
         <div className="container relative z-10 mx-auto px-4 max-w-5xl text-center">

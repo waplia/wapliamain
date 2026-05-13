@@ -1,9 +1,8 @@
-import { useEffect } from "react";
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
-import { services } from "@/data/services";
+import { services, heroVariantForSlug } from "@/data/services";
 import { faqs } from "@/data/faqs";
-import { Link, useParams, useLocation } from "wouter";
+import { Link, useParams } from "wouter";
 import { CheckCircle2, Code2, ShieldCheck, Award, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
@@ -36,19 +35,53 @@ const SPOTLIGHTS: Record<string, { client: string; outcome: string; metric: stri
 
 export default function ServiceDetail() {
   const { slug } = useParams();
-  const [, setLocation] = useLocation();
 
   const service = services.find((s) => s.slug === slug);
 
-  useEffect(() => {
-    if (!service && slug) {
-      setLocation("/services");
-    }
-  }, [service, slug, setLocation]);
-
   if (!service) {
-    return null;
+    return (
+      <Layout>
+        <SEO
+          title="Service not found"
+          description="The service you were looking for could not be located. Browse our full list of engineering capabilities instead."
+        />
+        <section className="min-h-[70vh] flex items-center justify-center bg-background pt-32 pb-24 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple-500/5 to-transparent" />
+          <div className="container relative z-10 mx-auto px-4 max-w-2xl text-center">
+            <div className="text-7xl mb-6">404</div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">We couldn't find that service.</h1>
+            <p className="text-muted-foreground text-lg mb-10">
+              The URL <code className="px-2 py-1 rounded bg-muted text-sm font-mono">/services/{slug}</code> doesn't match anything in our current capabilities. It may have been renamed — have a look at our full list below.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+              <Link href="/services">
+                <Button size="lg" className="h-14 px-8 text-lg">Browse all services</Button>
+              </Link>
+              <Link href="/contact">
+                <Button size="lg" variant="outline" className="h-14 px-8 text-lg">Talk to an architect</Button>
+              </Link>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3 text-left">
+              {services.slice(0, 6).map((s) => (
+                <Link
+                  key={s.slug}
+                  href={`/services/${s.slug}`}
+                  className="flex items-center gap-3 p-4 rounded-2xl border bg-card hover:border-primary/50 hover:-translate-y-0.5 hover:shadow-md transition-all"
+                >
+                  <span className={`w-10 h-10 rounded-xl ${s.color} flex items-center justify-center shrink-0`}>
+                    <s.icon className="w-5 h-5" />
+                  </span>
+                  <span className="font-bold">{s.name}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </Layout>
+    );
   }
+
+  const heroVariant = heroVariantForSlug(service.slug);
 
   const jsonLdBlocks = [
     {
@@ -107,47 +140,146 @@ export default function ServiceDetail() {
         jsonLd={jsonLdBlocks}
       />
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-background">
-        <div className={`absolute top-0 right-0 w-[800px] h-[800px] ${service.color.replace('text-', 'bg-')} opacity-10 blur-[120px] rounded-full transform translate-x-1/3 -translate-y-1/3`} />
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="max-w-3xl">
-              <RevealOnScroll>
-                <Link href="/services" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2">
-                  &larr; All Services
-                </Link>
-                <div className={`w-20 h-20 rounded-2xl ${service.color} flex items-center justify-center mb-8 shadow-lg shadow-black/5`}>
-                  <service.icon className="w-10 h-10" />
-                </div>
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1]">{service.name}</h1>
-                <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12">
-                  {service.tagline} {service.description}
-                </p>
-                <div className="flex gap-4">
-                  <Link href="/contact">
-                    <MagneticButton size="lg" className="h-16 px-10 text-lg">Discuss Your Project</MagneticButton>
-                  </Link>
-                </div>
-              </RevealOnScroll>
-            </div>
-            
-            <div className="hidden lg:block relative">
-              <RevealOnScroll delay={0.2}>
-                <div className="aspect-[4/3] rounded-[3rem] overflow-hidden border bg-card/50 p-4">
-                  <img
-                    src={asset(`${service.slug}.webp`)}
-                    alt={service.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover rounded-[2.5rem]"
-                  />
-                </div>
-              </RevealOnScroll>
+      {/* Hero — variant: {heroVariant} */}
+      {heroVariant === "split" && (
+        <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-background">
+          <div className={`absolute top-0 right-0 w-[800px] h-[800px] ${service.color.replace('text-', 'bg-')} opacity-10 blur-[120px] rounded-full transform translate-x-1/3 -translate-y-1/3`} />
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div className="max-w-3xl">
+                <RevealOnScroll>
+                  <Link href="/services" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2">&larr; All Services</Link>
+                  <div className={`w-20 h-20 rounded-2xl ${service.color} flex items-center justify-center mb-8 shadow-lg shadow-black/5`}>
+                    <service.icon className="w-10 h-10" />
+                  </div>
+                  <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1]">{service.name}</h1>
+                  <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12">{service.tagline} {service.description}</p>
+                  <div className="flex gap-4">
+                    <Link href="/contact"><MagneticButton size="lg" className="h-16 px-10 text-lg">Discuss Your Project</MagneticButton></Link>
+                  </div>
+                </RevealOnScroll>
+              </div>
+              <div className="hidden lg:block relative">
+                <RevealOnScroll delay={0.2}>
+                  <div className="aspect-[4/3] rounded-[3rem] overflow-hidden border bg-card/50 p-4">
+                    <img src={asset(`${service.slug}.webp`)} alt={service.name} loading="lazy" className="w-full h-full object-cover rounded-[2.5rem]" />
+                  </div>
+                </RevealOnScroll>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {heroVariant === "fullbleed" && (
+        <section className="relative pt-32 pb-32 md:pt-44 md:pb-44 overflow-hidden bg-background">
+          <div className="absolute inset-0">
+            <img src={asset(`${service.slug}.webp`)} alt="" aria-hidden="true" className="w-full h-full object-cover opacity-25 dark:opacity-15" />
+            <div className={`absolute inset-0 bg-gradient-to-br ${service.color.replace('text-', 'from-')}/40 via-background/80 to-background`} />
+            <div className="absolute inset-0 bg-background/60 backdrop-blur-[40px]" />
+          </div>
+          <div className="container relative z-10 mx-auto px-4 max-w-5xl text-center">
+            <RevealOnScroll>
+              <Link href="/services" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2">&larr; All Services</Link>
+              <div className={`mx-auto w-24 h-24 rounded-3xl ${service.color} flex items-center justify-center mb-10 shadow-2xl shadow-black/10`}>
+                <service.icon className="w-12 h-12" />
+              </div>
+              <h1 className="text-5xl md:text-8xl font-bold tracking-tight mb-8 leading-[1.05]">{service.name}</h1>
+              <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12 max-w-3xl mx-auto">{service.tagline} {service.description}</p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <Link href="/contact"><MagneticButton size="lg" className="h-16 px-10 text-lg">Discuss Your Project</MagneticButton></Link>
+              </div>
+            </RevealOnScroll>
+          </div>
+        </section>
+      )}
+
+      {heroVariant === "diagonal" && (
+        <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-card border-b">
+          <div className="absolute inset-0 opacity-60 dark:opacity-30" style={{ backgroundImage: `linear-gradient(135deg, transparent 0%, transparent 50%, var(--tw-gradient-stops, hsl(var(--primary) / 0.08)) 100%)` }} />
+          <div className={`absolute -top-32 left-1/2 w-[700px] h-[700px] ${service.color.replace('text-', 'bg-')} opacity-10 blur-[140px] rounded-full -translate-x-1/2`} />
+          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-500/10 blur-[120px] rounded-full" />
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid lg:grid-cols-12 gap-12 items-end">
+              <div className="lg:col-span-7">
+                <RevealOnScroll>
+                  <Link href="/services" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2">&larr; All Services</Link>
+                  <div className="flex items-center gap-5 mb-8">
+                    <div className={`w-16 h-16 rounded-2xl ${service.color} flex items-center justify-center shadow-lg shadow-black/5`}>
+                      <service.icon className="w-8 h-8" />
+                    </div>
+                    <div className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">{service.tagline}</div>
+                  </div>
+                  <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.05]">{service.name}</h1>
+                  <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12 max-w-2xl">{service.description}</p>
+                  <div className="flex gap-4">
+                    <Link href="/contact"><MagneticButton size="lg" className="h-16 px-10 text-lg">Discuss Your Project</MagneticButton></Link>
+                  </div>
+                </RevealOnScroll>
+              </div>
+              <div className="lg:col-span-5 hidden lg:block">
+                <RevealOnScroll delay={0.2}>
+                  <div className="relative" style={{ transform: "rotate(-3deg)" }}>
+                    <div className="aspect-[3/4] rounded-[2.5rem] overflow-hidden border-4 border-background shadow-2xl">
+                      <img src={asset(`${service.slug}.webp`)} alt={service.name} loading="lazy" className="w-full h-full object-cover" />
+                    </div>
+                    <div className={`absolute -bottom-6 -left-6 px-6 py-4 rounded-2xl ${service.color} shadow-xl border-4 border-background`}>
+                      <div className="text-xs font-bold uppercase tracking-wider opacity-80">Tech stack</div>
+                      <div className="text-lg font-bold">{service.techStack[0]} +{service.techStack.length - 1}</div>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {heroVariant === "cardstack" && (
+        <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-background">
+          <div className={`absolute -top-40 -right-40 w-[700px] h-[700px] ${service.color.replace('text-', 'bg-')} opacity-10 blur-[120px] rounded-full`} />
+          <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-blue-500/10 blur-[120px] rounded-full" />
+          <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+            <RevealOnScroll>
+              <Link href="/services" className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2">&larr; All Services</Link>
+            </RevealOnScroll>
+            <div className="grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <RevealOnScroll>
+                  <div className={`inline-flex items-center gap-3 px-5 py-2.5 rounded-full ${service.color} text-sm font-bold mb-8`}>
+                    <service.icon className="w-5 h-5" /> {service.tagline}
+                  </div>
+                  <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.05]">{service.name}</h1>
+                  <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-10">{service.description}</p>
+                  <div className="flex gap-4">
+                    <Link href="/contact"><MagneticButton size="lg" className="h-16 px-10 text-lg">Discuss Your Project</MagneticButton></Link>
+                  </div>
+                </RevealOnScroll>
+              </div>
+              <div className="lg:col-span-5 hidden lg:block">
+                <RevealOnScroll delay={0.2}>
+                  <div className="relative h-[420px]">
+                    <div className="absolute top-0 right-0 w-72 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-background shadow-2xl rotate-3 z-30">
+                      <img src={asset(`${service.slug}.webp`)} alt={service.name} loading="lazy" className="w-full h-full object-cover" />
+                    </div>
+                    <div className={`absolute top-12 right-20 w-72 aspect-[4/5] rounded-3xl ${service.color} border-4 border-background shadow-xl -rotate-3 z-20 p-6 flex flex-col justify-end`}>
+                      <div className="text-xs font-bold uppercase tracking-wider opacity-70 mb-2">What we deliver</div>
+                      <ul className="space-y-1.5">
+                        {service.featuresList.slice(0, 3).map((f) => (
+                          <li key={f} className="text-sm font-bold flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 shrink-0" /> {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="absolute top-24 right-40 w-72 aspect-[4/5] rounded-3xl bg-card border-4 border-background shadow-lg rotate-6 z-10" />
+                  </div>
+                </RevealOnScroll>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Main Content Area */}
       <section className="py-32 bg-card border-y">

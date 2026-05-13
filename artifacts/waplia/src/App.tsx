@@ -15,7 +15,14 @@ const TrendingSolutions = lazy(() => import("@/pages/TrendingSolutions"));
 const HireDevelopers = lazy(() => import("@/pages/HireDevelopers"));
 const About = lazy(() => import("@/pages/About"));
 const Blog = lazy(() => import("@/pages/Blog"));
+const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const Contact = lazy(() => import("@/pages/Contact"));
+const Portfolio = lazy(() => import("@/pages/Portfolio"));
+const PortfolioDetail = lazy(() => import("@/pages/PortfolioDetail"));
+const Careers = lazy(() => import("@/pages/Careers"));
+const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
+const TermsConditions = lazy(() => import("@/pages/TermsConditions"));
+const CookiePolicy = lazy(() => import("@/pages/CookiePolicy"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient();
@@ -32,6 +39,13 @@ function Router() {
         <Route path="/hire-developers" component={HireDevelopers} />
         <Route path="/about" component={About} />
         <Route path="/blog" component={Blog} />
+        <Route path="/blog/:slug" component={BlogPost} />
+        <Route path="/portfolio" component={Portfolio} />
+        <Route path="/portfolio/:slug" component={PortfolioDetail} />
+        <Route path="/careers" component={Careers} />
+        <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path="/terms-and-conditions" component={TermsConditions} />
+        <Route path="/cookie-policy" component={CookiePolicy} />
         <Route path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>

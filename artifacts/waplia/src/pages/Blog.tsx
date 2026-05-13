@@ -2,6 +2,7 @@ import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { blogPosts } from "@/data/blogPosts";
 import { Calendar, Clock, Search, Tag } from "lucide-react";
+import { Link } from "wouter";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { NewsletterForm } from "@/components/primitives/NewsletterForm";
 import { useState } from "react";
@@ -86,7 +87,7 @@ export default function Blog() {
           {/* Featured Post (if All is selected and no search) */}
           {showFeatured && (
             <RevealOnScroll>
-              <div className="mb-24 rounded-[3rem] overflow-hidden border bg-card hover:shadow-2xl transition-all group">
+              <Link href={`/blog/${featuredPost.slug}`} className="mb-24 block rounded-[3rem] overflow-hidden border bg-card hover:shadow-2xl hover:border-primary/30 transition-all group">
                 <div className="grid lg:grid-cols-2">
                   <div className="relative aspect-square lg:aspect-auto overflow-hidden bg-muted">
                     <img 
@@ -118,7 +119,7 @@ export default function Blog() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             </RevealOnScroll>
           )}
 
@@ -191,7 +192,7 @@ export default function Blog() {
                 <div className="grid md:grid-cols-2 gap-8">
                   {shownPosts.map((post, i) => (
                     <RevealOnScroll key={post.slug} delay={i * 0.1}>
-                      <article className="group flex flex-col border rounded-[2.5rem] overflow-hidden bg-card hover:shadow-xl hover:border-primary/30 transition-all h-full">
+                      <Link href={`/blog/${post.slug}`} className="group flex flex-col border rounded-[2.5rem] overflow-hidden bg-card hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 h-full">
                         <div className="aspect-[16/10] w-full relative overflow-hidden bg-muted">
                           <img 
                             src={post.coverImageUrl} 
@@ -224,7 +225,7 @@ export default function Blog() {
                             <span>Engineering Team</span>
                           </div>
                         </div>
-                      </article>
+                      </Link>
                     </RevealOnScroll>
                   ))}
                 </div>

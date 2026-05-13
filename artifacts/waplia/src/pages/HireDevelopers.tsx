@@ -80,8 +80,11 @@ export default function HireDevelopers() {
 
       <section className="relative min-h-[70vh] flex items-center pt-32 pb-24 overflow-hidden bg-background">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-background/90 backdrop-blur-[2px] z-10" />
           <img src={hireImg} alt="Code matrix" loading="lazy" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-background/90 backdrop-blur-[2px] z-10" />
+          <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] bg-blue-500/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute -bottom-32 right-1/4 w-[700px] h-[700px] bg-primary/20 blur-[140px] rounded-full z-10" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-background via-transparent to-background/50 z-10" />
         </div>
         
         <div className="container relative z-20 mx-auto px-4 max-w-5xl text-center">

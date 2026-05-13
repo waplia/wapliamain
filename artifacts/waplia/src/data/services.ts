@@ -9,6 +9,23 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+export type HeroVariant = "split" | "fullbleed" | "diagonal" | "cardstack";
+
+const HERO_VARIANT_BY_SLUG: Record<string, HeroVariant> = {
+  "mobile-app-development": "split",
+  "ai-development": "fullbleed",
+  "software-product-development": "diagonal",
+  "full-stack-development": "cardstack",
+  "ui-ux-design": "split",
+  "ecommerce-development": "fullbleed",
+  "cloud-services": "diagonal",
+  "cybersecurity": "cardstack",
+};
+
+export function heroVariantForSlug(slug: string): HeroVariant {
+  return HERO_VARIANT_BY_SLUG[slug] ?? "split";
+}
+
 export const services = [
   {
     slug: "mobile-app-development",
