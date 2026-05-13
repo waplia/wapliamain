@@ -11,8 +11,15 @@ import heroImg from "@/assets/images/home-hero.webp";
 export function HomeHero() {
   return (
     <section className="relative min-h-[100dvh] flex items-center pt-24 pb-32 overflow-hidden bg-background">
+      <img
+        src={heroImg}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 w-full h-full object-cover z-0 opacity-30 dark:opacity-20"
+      />
       {/* Animated gradient mesh background */}
-      <div className="absolute inset-0 z-0 opacity-40 dark:opacity-20 animate-gradient-shift" 
+      <div className="absolute inset-0 z-[1] opacity-40 dark:opacity-20 animate-gradient-shift"
            style={{ backgroundImage: "var(--accent-gradient)" }}></div>
       <div className="absolute inset-0 bg-background/80 backdrop-blur-[60px] z-10" />
       
