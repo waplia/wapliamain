@@ -31,7 +31,7 @@ const SITE_JSON_LD = {
 };
 
 export function SEO({ title, description, image, url, jsonLd }: SEOProps) {
-  const fullTitle = `${title} | Waplia Digital Solutions`;
+  const fullTitle = /waplia/i.test(title) ? title : `${title} | Waplia Digital Solutions`;
   const canonicalUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://waplia.com');
   const imageUrl = image || '/opengraph.jpg';
 
