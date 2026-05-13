@@ -36,7 +36,7 @@ export function HomeHero() {
               From high-performance mobile apps to complex AI-driven cloud platforms. We partner with visionaries to build software that defines industries.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div data-cursor="hero-cta" className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link href="/contact">
                 <MagneticButton size="lg" className="h-14 px-8 text-lg w-full sm:w-auto shadow-xl shadow-primary/20">
                   Start a Project

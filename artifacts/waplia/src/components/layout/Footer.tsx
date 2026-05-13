@@ -103,8 +103,9 @@ export function Footer() {
             <ul className="space-y-5">
               {offices.slice(0, 3).map((office) => (
                 <li key={office.id}>
-                  <div className="font-bold text-foreground mb-1">{office.city}</div>
-                  <div className="text-sm text-muted-foreground">{office.country}</div>
+                  <div className="font-bold text-foreground mb-1">{office.city}, {office.country}</div>
+                  <div className="text-sm text-muted-foreground leading-relaxed">{office.addressLine1}<br/>{office.addressLine2}</div>
+                  <div className="text-xs font-bold text-muted-foreground mt-1 uppercase tracking-wider">{office.timezone}</div>
                 </li>
               ))}
             </ul>

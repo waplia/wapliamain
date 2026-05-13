@@ -21,8 +21,8 @@ export function CustomCursor() {
       dy = e.clientY;
       if (dotRef.current) dotRef.current.style.transform = `translate3d(${dx - 4}px, ${dy - 4}px, 0)`;
       const t = e.target as HTMLElement | null;
-      const interactive = !!t?.closest("a, button, [role='button'], input, textarea, select");
-      setHover(interactive);
+      const overHero = !!t?.closest("[data-cursor='hero-cta']");
+      setHover(overHero);
     };
     const tick = () => {
       rx += (dx - rx) * 0.18;
@@ -45,13 +45,13 @@ export function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full bg-primary mix-blend-difference"
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full bg-primary mix-blend-difference transition-opacity duration-200 ${hover ? "opacity-100" : "opacity-0"}`}
       />
       <div
         ref={ringRef}
         aria-hidden
-        className={`pointer-events-none fixed left-0 top-0 z-[9999] h-9 w-9 rounded-full border border-primary/70 mix-blend-difference transition-[width,height,opacity] duration-200 ${
-          hover ? "opacity-100 scale-150" : "opacity-70"
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] h-9 w-9 rounded-full border border-primary mix-blend-difference transition-[opacity,transform] duration-200 ${
+          hover ? "opacity-100 scale-150" : "opacity-0 scale-100"
         }`}
       />
     </>
