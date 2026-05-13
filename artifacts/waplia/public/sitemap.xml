@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://waplia.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://waplia.com/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://waplia.com/services/mobile-app-development</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/ai-development</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/software-product-development</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/full-stack-development</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/ui-ux-design</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/ecommerce-development</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/cloud-services</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/services/cybersecurity</loc><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/industries</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/trending-solutions</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/hire-developers</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://waplia.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://waplia.com/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://waplia.com/contact</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+</urlset>

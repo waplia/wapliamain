@@ -122,23 +122,77 @@ export default function HireDevelopers() {
                 </div>
               </TabsContent>
               
-              {/* Other tabs omitted for brevity but they follow the same pattern, 
-                  we'll implement them minimally here */}
               <TabsContent value="ai" className="m-0 focus-visible:outline-none">
-                <h3 className="text-2xl font-bold mb-4">AI & ML Engineers</h3>
-                <p className="text-muted-foreground mb-6">Data scientists and AI specialists to build intelligent features.</p>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="text-2xl font-bold mb-4">AI & ML Engineers</h3>
+                    <p className="text-muted-foreground mb-6">Data scientists and applied AI engineers to build intelligent features, RAG pipelines, and production ML systems.</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {["PyTorch", "TensorFlow", "LangChain", "OpenAI APIs", "Vector DBs", "MLOps", "Computer Vision", "NLP"].map(t => (
+                        <div key={t} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> <span className="font-medium text-sm">{t}</span></div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="bg-muted rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                    <div className="text-4xl font-bold text-primary mb-2">25+</div>
+                    <div className="font-medium text-foreground mb-4">Available Engineers</div>
+                    <Button onClick={() => document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth" })}>Hire AI Engineers</Button>
+                  </div>
+                </div>
               </TabsContent>
               <TabsContent value="design" className="m-0 focus-visible:outline-none">
-                <h3 className="text-2xl font-bold mb-4">UI/UX Designers</h3>
-                <p className="text-muted-foreground mb-6">Product designers focused on user experience and conversion.</p>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="text-2xl font-bold mb-4">UI/UX Designers</h3>
+                    <p className="text-muted-foreground mb-6">Product designers who own discovery, interaction design, and visual systems end-to-end.</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {["Figma", "Design Systems", "User Research", "Prototyping", "Motion", "Accessibility", "Webflow", "Framer"].map(t => (
+                        <div key={t} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> <span className="font-medium text-sm">{t}</span></div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="bg-muted rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                    <div className="text-4xl font-bold text-primary mb-2">20+</div>
+                    <div className="font-medium text-foreground mb-4">Available Designers</div>
+                    <Button onClick={() => document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth" })}>Hire Designers</Button>
+                  </div>
+                </div>
               </TabsContent>
               <TabsContent value="devops" className="m-0 focus-visible:outline-none">
-                <h3 className="text-2xl font-bold mb-4">DevOps Engineers</h3>
-                <p className="text-muted-foreground mb-6">Infrastructure experts to manage cloud, CI/CD, and scaling.</p>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="text-2xl font-bold mb-4">DevOps & Platform Engineers</h3>
+                    <p className="text-muted-foreground mb-6">Infrastructure specialists for cloud architecture, Kubernetes, observability, and CI/CD pipelines.</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {["AWS", "GCP", "Azure", "Kubernetes", "Terraform", "Docker", "GitHub Actions", "Datadog"].map(t => (
+                        <div key={t} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> <span className="font-medium text-sm">{t}</span></div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="bg-muted rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                    <div className="text-4xl font-bold text-primary mb-2">18+</div>
+                    <div className="font-medium text-foreground mb-4">Available Engineers</div>
+                    <Button onClick={() => document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth" })}>Hire DevOps</Button>
+                  </div>
+                </div>
               </TabsContent>
               <TabsContent value="qa" className="m-0 focus-visible:outline-none">
-                <h3 className="text-2xl font-bold mb-4">QA Engineers</h3>
-                <p className="text-muted-foreground mb-6">Manual and automated testing specialists for flawless releases.</p>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="text-2xl font-bold mb-4">QA & Test Engineers</h3>
+                    <p className="text-muted-foreground mb-6">Manual and automation specialists who ship reliable software at velocity.</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {["Playwright", "Cypress", "Selenium", "Appium", "Jest", "k6", "Postman", "TestRail"].map(t => (
+                        <div key={t} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> <span className="font-medium text-sm">{t}</span></div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="bg-muted rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                    <div className="text-4xl font-bold text-primary mb-2">22+</div>
+                    <div className="font-medium text-foreground mb-4">Available Engineers</div>
+                    <Button onClick={() => document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth" })}>Hire QA Engineers</Button>
+                  </div>
+                </div>
               </TabsContent>
             </div>
           </Tabs>
