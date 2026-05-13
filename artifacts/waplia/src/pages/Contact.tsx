@@ -45,6 +45,15 @@ export default function Contact() {
             name: "Contact Waplia",
             url: "https://waplia.com/contact",
           },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: CONTACT_FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
         ]}
       />
 

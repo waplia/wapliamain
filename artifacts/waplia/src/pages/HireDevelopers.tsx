@@ -66,6 +66,15 @@ export default function HireDevelopers() {
             areaServed: "Worldwide",
             url: "https://waplia.com/hire-developers",
           },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: HIRE_FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
         ]}
       />
 
