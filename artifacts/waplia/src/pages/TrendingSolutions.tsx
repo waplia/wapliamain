@@ -129,6 +129,31 @@ export default function TrendingSolutions() {
         </div>
       </section>
 
+      <section className="py-20 bg-background border-b">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <RevealOnScroll>
+            <div className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground mb-6 text-center">Jump to a pattern</div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {trendingSolutions.map((s, i) => (
+                <a
+                  key={s.slug}
+                  href={`#${s.slug}`}
+                  className="group flex items-center gap-3 px-4 py-3 rounded-2xl border bg-card hover:border-primary/40 hover:bg-muted transition-all"
+                >
+                  <div className={`w-9 h-9 rounded-xl ${s.color} flex items-center justify-center shrink-0`}>
+                    <s.icon className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">0{i + 1}</div>
+                    <div className="text-sm font-bold truncate group-hover:text-primary transition-colors">{s.name}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
       <section className="py-32 bg-card border-y">
         <div className="container mx-auto px-4 max-w-6xl space-y-24">
           {trendingSolutions.map((s, i) => {
@@ -136,7 +161,7 @@ export default function TrendingSolutions() {
             const reverse = i % 2 === 1;
             return (
               <RevealOnScroll key={s.slug} delay={0.05}>
-                <article className="grid lg:grid-cols-12 gap-12 items-stretch">
+                <article id={s.slug} className="grid lg:grid-cols-12 gap-12 items-stretch scroll-mt-32">
                   <div className={`lg:col-span-7 flex flex-col ${reverse ? "lg:order-2" : ""}`}>
                     <div className="flex items-center gap-4 mb-6">
                       <div className={`w-14 h-14 rounded-2xl ${s.color} flex items-center justify-center`}>
