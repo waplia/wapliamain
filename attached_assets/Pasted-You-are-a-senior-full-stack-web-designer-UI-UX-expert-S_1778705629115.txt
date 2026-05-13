@@ -1,0 +1,200 @@
+You are a senior full-stack web designer, UI/UX expert, SEO architect, and migration specialist.
+
+Your task is to completely rebuild and redesign the entire website https://waplia.com into a modern, ultra-fast, responsive, SEO-optimized web application.
+
+IMPORTANT GOAL:
+This is NOT a simple copy.
+This is a professional redesign + rebuild inspired by the existing content and structure of waplia.com.
+
+You must:
+- Crawl and analyze the entire existing website
+- Detect all pages, categories, posts, menus, internal links, metadata, and media
+- Rebuild all pages with a completely new modern premium design
+- Preserve SEO rankings, URLs where possible, metadata, schema, and content intent
+- Rewrite weak content where necessary
+- Improve readability, conversion, and UX
+- Replace old/basic images with newly generated premium visuals
+- Make the new website significantly more modern, attractive, faster, and mobile-friendly
+
+TECH STACK:
+Use:
+- Next.js latest version
+- TypeScript
+- Tailwind CSS
+- App Router
+- Framer Motion animations
+- Shadcn/ui components
+- MDX or CMS-friendly architecture
+- Server-side rendering for SEO
+- Image optimization
+- Structured schema markup
+- Dynamic sitemap generation
+- Robots.txt generation
+
+DESIGN STYLE:
+Create a clean, premium, modern design similar in quality to:
+- Apple
+- Stripe
+- Linear
+- Vercel
+- Notion
+- Modern SaaS magazines/blogs
+
+Design requirements:
+- Dark/light mode
+- Modern typography
+- Spacious layouts
+- Smooth transitions
+- Responsive on all devices
+- High readability
+- Premium cards/grids
+- Beautiful hero sections
+- Advanced footer
+- Sticky navigation
+- Search functionality
+- Modern category/archive pages
+- Engaging CTA sections
+- Elegant blog/article pages
+
+WEBSITE ANALYSIS:
+First:
+1. Crawl all pages from waplia.com
+2. Extract:
+   - URLs
+   - categories
+   - articles
+   - headings
+   - metadata
+   - internal linking
+   - images
+   - schema
+   - breadcrumbs
+   - FAQs
+   - navigation structure
+3. Build a complete site map
+4. Recreate every important page
+
+SEO REQUIREMENTS:
+Maintain and improve SEO:
+- Preserve permalink structure where possible
+- Preserve keyword targeting
+- Preserve page intent
+- Transfer metadata
+- Generate optimized title tags
+- Generate optimized meta descriptions
+- Add OpenGraph tags
+- Add Twitter cards
+- Add canonical URLs
+- Add structured data/schema
+- Optimize Core Web Vitals
+- Lazy loading
+- Image optimization
+- Semantic HTML
+- Accessibility optimized
+
+CONTENT RULES:
+- Keep the core information and meaning from existing content
+- Rewrite outdated, thin, or weak content professionally
+- Improve headings and structure
+- Improve readability
+- Make content more engaging and modern
+- Preserve SEO keywords naturally
+- Add modern formatting:
+  - callouts
+  - tables
+  - FAQs
+  - summaries
+  - related content
+- Avoid duplicate/thin AI-looking text
+
+IMAGE REQUIREMENTS:
+Current website images are basic.
+
+You must:
+- Generate brand-new premium custom visuals
+- Use modern illustrations, gradients, mockups, icons, and high-quality graphics
+- Create unique feature images for posts/pages
+- Optimize all images for web performance
+- Maintain visual consistency across the site
+
+BRANDING:
+Create a stronger modern brand identity:
+- Modern logo refinement
+- Consistent color palette
+- Typography system
+- UI design system
+- Reusable components
+
+FUNCTIONALITY:
+Implement:
+- Global search
+- Category filters
+- Related posts
+- Breadcrumbs
+- Newsletter section
+- Contact form
+- Social sharing
+- Table of contents
+- Reading progress bar
+- Pagination
+- Fast loading
+- Security best practices
+
+WORDPRESS MIGRATION:
+The current site is likely WordPress-based.
+
+You must:
+- Extract all usable content from WordPress
+- Rebuild into modern architecture
+- Remove unnecessary bloat/plugins
+- Create clean reusable data structures
+- Maintain redirects if URLs change
+
+OUTPUT REQUIREMENTS:
+Generate:
+1. Full project structure
+2. All pages/components
+3. SEO architecture
+4. Optimized assets
+5. Responsive layouts
+6. Deployment-ready application
+7. Documentation
+8. Migration notes
+9. Sitemap
+10. Robots.txt
+11. Redirect mapping
+
+WORKFLOW:
+Proceed in phases:
+Phase 1:
+- Analyze existing website
+- Build sitemap
+- Identify content structure
+
+Phase 2:
+- Create design system and branding
+
+Phase 3:
+- Build reusable components
+
+Phase 4:
+- Rebuild all pages
+
+Phase 5:
+- SEO optimization
+
+Phase 6:
+- Performance optimization
+
+Phase 7:
+- Final QA and deployment preparation
+
+IMPORTANT:
+- Do NOT create an exact visual clone
+- Use the old site only for content and structure inspiration
+- The final result should feel like a completely redesigned premium modern platform
+- Improve UX, speed, readability, and aesthetics dramatically
+- Ensure production-quality code
+- Ensure maintainability and scalability
+
+Start by analyzing the current website structure and generating a complete migration + redesign plan before coding.
