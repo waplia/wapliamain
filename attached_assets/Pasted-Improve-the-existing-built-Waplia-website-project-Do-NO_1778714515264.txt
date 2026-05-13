@@ -1,0 +1,223 @@
+Improve the existing built Waplia website project. Do NOT rebuild from scratch. Keep the current codebase, but upgrade the design, import missing data/pages from waplia.com, improve SEO, and make the website look premium and modern.
+
+Current problem:
+The website is already built, but:
+
+* Design is too basic and not attractive enough
+* Not all data from waplia.com was imported
+* Some pages are missing
+* Some content/sections are incomplete
+* Current images look basic
+* SEO structure may not be fully preserved
+* Overall website does not feel like a premium IT company website
+
+Your task:
+Audit the existing project and upgrade it completely.
+
+1. FULL CONTENT & PAGE AUDIT
+
+Compare the current project with https://waplia.com.
+
+Find and import all missing:
+
+* Pages
+* Service pages
+* Blog pages
+* Portfolio pages
+* Contact/about content
+* Header menu links
+* Footer links
+* Images
+* Meta titles
+* Meta descriptions
+* Internal links
+* Forms
+* Important sections
+* Existing page slugs/URLs
+
+Do not assume only homepage is needed. The final site must include all public pages available on waplia.com.
+
+2. PRESERVE EXISTING CODEBASE
+
+Do not delete the existing project unnecessarily.
+Improve the current structure.
+Only refactor where needed for quality, design, SEO, and maintainability.
+
+3. REDESIGN THE UI TO LOOK PREMIUM
+
+The current design is too basic. Upgrade the entire UI to look like a modern premium IT/software agency website.
+
+Design direction:
+
+* Modern SaaS + digital agency look
+* Premium corporate style
+* Clean but visually rich
+* Attractive hero sections
+* Better spacing
+* Better typography
+* Better gradients
+* Better cards
+* Better service sections
+* Better CTA sections
+* Better portfolio/case study sections
+* Better footer
+* Better mobile UI
+* Smooth animations
+* High-quality visual hierarchy
+
+Use inspiration from:
+
+* Stripe
+* Vercel
+* Linear
+* Framer
+* Webflow
+* Modern software agency websites
+
+4. IMPROVE HOMEPAGE
+
+Upgrade homepage with:
+
+* Strong premium hero section
+* Better headline and subheadline
+* Clear CTA buttons
+* Service highlights
+* Trust indicators
+* Animated statistics
+* Technology stack section
+* Industries served
+* Portfolio preview
+* Process section
+* Why choose Waplia section
+* Testimonials section if available
+* Strong final CTA
+* Modern footer
+
+5. IMPROVE ALL SERVICE PAGES
+
+Each service page should have:
+
+* Unique hero section
+* SEO-friendly heading
+* Clear service explanation
+* Features
+* Benefits
+* Process
+* Technologies used
+* Use cases
+* FAQ section
+* CTA section
+* Related services
+* Modern custom visuals
+
+Do not leave service pages with copied/basic layout.
+
+6. CONTENT IMPROVEMENT
+
+Use existing waplia.com content as base, but improve writing where needed.
+
+Rewrite weak/basic sections into professional conversion-focused copy.
+
+Tone:
+
+* Professional
+* Clear
+* Modern
+* Trustworthy
+* Business-focused
+* Suitable for an IT company
+
+Do not change the business identity.
+
+7. IMAGE & VISUAL UPGRADE
+
+Current images are basic. Replace or upgrade them with:
+
+* Custom modern illustrations
+* Gradient backgrounds
+* Abstract 3D visuals
+* Device mockups
+* Dashboard mockups
+* Service icons
+* Technology icons
+* Premium agency-style graphics
+
+Avoid cheap stock-photo look.
+
+Images should match Waplia branding and look modern.
+
+8. SEO FIXES
+
+Preserve and improve SEO:
+
+* Same page URLs/slugs where possible
+* Meta title for every page
+* Meta description for every page
+* One proper H1 per page
+* Proper H2/H3 structure
+* Image alt tags
+* OpenGraph tags
+* Sitemap.xml
+* Robots.txt
+* Canonical URLs
+* Internal linking
+* Schema markup for organization, services, blog posts, and FAQs
+* 301 redirects if any URL changes are needed
+
+Do not break existing SEO.
+
+9. BLOG/DYNAMIC CONTENT
+
+If waplia.com has blogs or articles, import them fully.
+
+Blog pages should include:
+
+* Blog listing page
+* Individual article pages
+* SEO metadata
+* Clean reading layout
+* Related posts
+* Category/tag support if available
+
+10. RESPONSIVE & PERFORMANCE
+
+Fix mobile and tablet views carefully.
+
+Target:
+
+* Modern desktop layout
+* Excellent mobile layout
+* Fast load time
+* Optimized images
+* Lazy loading
+* Clean animations
+* 90+ Lighthouse performance if possible
+* 90+ SEO score if possible
+
+11. FINAL VERIFICATION
+
+Before finishing, verify:
+
+* All waplia.com pages are imported
+* All menu links work
+* All footer links work
+* All pages are responsive
+* No placeholder text remains
+* No broken images
+* No broken routes
+* Contact forms are present
+* SEO metadata exists on every page
+* Design looks premium, not basic
+* Homepage and service pages look attractive enough for a professional IT company
+
+Important:
+This is an improvement task for the existing Replit project, not a new project.
+
+Focus on:
+
+1. Missing data/pages import
+2. Premium redesign
+3. Better images/visuals
+4. SEO preservation
+5. Professional content upgrade
+6. Final polish
