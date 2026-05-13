@@ -7,10 +7,12 @@ import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { Counter } from "@/components/primitives/Counter";
 import { stats } from "@/data/stats";
 import heroImg from "@/assets/images/home-hero.webp";
+import { CustomCursor } from "@/components/primitives/CustomCursor";
 
 export function HomeHero() {
   return (
     <section className="relative min-h-[100dvh] flex items-center pt-24 pb-32 overflow-hidden bg-background">
+      <CustomCursor />
       <img
         src={heroImg}
         alt=""

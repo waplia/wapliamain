@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { HelmetProvider } from "react-helmet-async";
-import { CustomCursor } from "@/components/primitives/CustomCursor";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 const Home = lazy(() => import("@/pages/Home"));
@@ -47,7 +46,6 @@ function App() {
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <CustomCursor />
               <Router />
             </WouterRouter>
             <Toaster />
