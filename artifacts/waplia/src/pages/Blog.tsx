@@ -157,6 +157,21 @@ export default function Blog() {
                 </div>
               </div>
 
+              <div>
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2"><Tag className="w-4 h-4" /> Trending tags</h3>
+                <div className="flex flex-wrap gap-2">
+                  {["AI/ML", "Cloud", "DevOps", "Mobile", "FinTech", "Security", "SaaS", "React", "Kubernetes", "Edge"].map(tag => (
+                    <button
+                      key={tag}
+                      onClick={() => { setSearch(tag); setPage(1); }}
+                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-card border hover:border-primary/50 hover:text-primary transition-colors text-muted-foreground"
+                    >
+                      #{tag}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="p-8 rounded-[2rem] bg-primary/5 border border-primary/20">
                 <h3 className="font-bold text-xl mb-4">Newsletter</h3>
                 <p className="text-muted-foreground mb-6">Get our latest engineering insights delivered to your inbox.</p>

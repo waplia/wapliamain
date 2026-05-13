@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import "./styles/tokens.css";
 import "./index.css";
 import heroUrl from "./assets/images/home-hero.webp";
 

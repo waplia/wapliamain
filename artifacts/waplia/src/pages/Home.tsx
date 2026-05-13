@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
+import { NewsletterForm } from "@/components/primitives/NewsletterForm";
 
 export default function Home() {
   return (
@@ -109,6 +110,25 @@ export default function Home() {
                 </Link>
               </RevealOnScroll>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-card border-t">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto p-12 md:p-16 rounded-[2.5rem] border bg-background relative overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
+            <div className="grid md:grid-cols-2 gap-10 items-center relative">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4">Engineering Dispatch</div>
+                <h3 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">One sharp engineering email. Twice a month.</h3>
+                <p className="text-muted-foreground text-lg">Architectural deep-dives, AI launch postmortems, and lessons from our active client work — written by the engineers, not marketing.</p>
+              </div>
+              <div>
+                <NewsletterForm inputId="home-newsletter-email" />
+                <p className="text-xs text-muted-foreground mt-4">No spam, unsubscribe in one click. Read by 28,000+ engineering leaders.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

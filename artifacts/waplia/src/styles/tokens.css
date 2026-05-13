@@ -1,0 +1,43 @@
+/* Waplia design system tokens
+ * Centralized design language: motion presets, gradient and shadow tokens.
+ * Color tokens (HSL CSS vars) live in `src/index.css` so Tailwind v3's
+ * `@layer base` can scope them per .dark; this file extends with the
+ * non-color portion of the system.
+ */
+
+:root {
+  /* Brand gradients */
+  --gradient-brand: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(260, 83%, 60%));
+  --gradient-brand-soft: linear-gradient(135deg, hsl(221, 83%, 53%, 0.08), hsl(260, 83%, 60%, 0.08));
+  --gradient-radial-spot: radial-gradient(circle at 30% 0%, hsl(221, 83%, 53%, 0.15), transparent 60%);
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.04), 0 8px 24px hsl(0 0% 0% / 0.06);
+  --shadow-glow: 0 0 0 1px hsl(221 83% 53% / 0.15), 0 20px 60px hsl(221 83% 53% / 0.18);
+
+  /* Motion presets */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+
+  /* Typography rhythm */
+  --tracking-display: -0.03em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Layout rhythm */
+  --section-py: 8rem;
+  --radius-pill: 9999px;
+  --radius-card: 1.5rem;
+  --radius-hero: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
