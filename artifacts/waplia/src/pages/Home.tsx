@@ -21,6 +21,7 @@ import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { NewsletterForm } from "@/components/primitives/NewsletterForm";
+import heroPreload from "@/assets/images/home-hero.webp";
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
       <SEO
         title="World-Class Software Engineering"
         description="Waplia Digital Solutions builds mobile apps, AI solutions, custom software, and scalable web platforms for ambitious startups and enterprises."
+        preloadImage={heroPreload}
         jsonLd={[
           {
             "@context": "https://schema.org",

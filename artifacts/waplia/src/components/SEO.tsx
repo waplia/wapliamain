@@ -5,6 +5,7 @@ interface SEOProps {
   description: string;
   image?: string;
   url?: string;
+  preloadImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -30,7 +31,7 @@ const SITE_JSON_LD = {
   url: "https://waplia.com",
 };
 
-export function SEO({ title, description, image, url, jsonLd }: SEOProps) {
+export function SEO({ title, description, image, url, preloadImage, jsonLd }: SEOProps) {
   const fullTitle = /waplia/i.test(title) ? title : `${title} | Waplia Digital Solutions`;
   const canonicalUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://waplia.com');
   const imageUrl = image || '/opengraph.jpg';
@@ -58,7 +59,8 @@ export function SEO({ title, description, image, url, jsonLd }: SEOProps) {
       <meta name="twitter:image" content={imageUrl} />
       
       <link rel="canonical" href={canonicalUrl} />
-      
+      {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
+
       {blocks.map((block, i) => (
         <script type="application/ld+json" key={i}>
           {JSON.stringify(block)}
