@@ -183,6 +183,53 @@ export default function Contact() {
         </div>
       </section>
 
+      <section className="py-32 border-t">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <RevealOnScroll>
+              <Globe2 className="w-16 h-16 text-primary mx-auto mb-6" />
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Five studios. One team.</h2>
+              <p className="text-xl text-muted-foreground">Drop a pin on any of our offices — every studio is staffed with engineers, designers, and a partner-level architect.</p>
+            </RevealOnScroll>
+          </div>
+          <RevealOnScroll delay={0.1}>
+            <div className="relative aspect-[16/8] rounded-[2rem] border bg-card overflow-hidden">
+              <svg viewBox="0 0 1600 800" className="absolute inset-0 w-full h-full text-muted-foreground/15" fill="currentColor" aria-hidden="true">
+                <rect width="1600" height="800" fill="transparent" />
+                {Array.from({ length: 60 }).map((_, r) => (
+                  Array.from({ length: 120 }).map((_, c) => {
+                    const x = c * 13 + 8;
+                    const y = r * 13 + 8;
+                    const inLand = (
+                      (x > 180 && x < 480 && y > 140 && y < 380) ||
+                      (x > 520 && x < 760 && y > 120 && y < 340) ||
+                      (x > 800 && x < 1180 && y > 140 && y < 360) ||
+                      (x > 360 && x < 560 && y > 420 && y < 600) ||
+                      (x > 1100 && x < 1320 && y > 380 && y < 600) ||
+                      (x > 1240 && x < 1380 && y > 540 && y < 700)
+                    );
+                    return inLand ? <circle key={`${r}-${c}`} cx={x} cy={y} r="2.4" /> : null;
+                  })
+                ))}
+              </svg>
+              {[
+                { x: "22%", y: "38%", label: "New York" },
+                { x: "47%", y: "33%", label: "London" },
+                { x: "60%", y: "44%", label: "Dubai" },
+                { x: "70%", y: "50%", label: "Bengaluru" },
+                { x: "82%", y: "62%", label: "Singapore" },
+              ].map((p) => (
+                <div key={p.label} className="absolute -translate-x-1/2 -translate-y-1/2 group" style={{ left: p.x, top: p.y }}>
+                  <span className="absolute inset-0 w-5 h-5 rounded-full bg-primary/40 animate-ping" />
+                  <span className="relative block w-5 h-5 rounded-full bg-primary border-4 border-background shadow-xl" />
+                  <div className="absolute left-1/2 -translate-x-1/2 top-7 px-3 py-1 rounded-full bg-background border text-xs font-bold whitespace-nowrap shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-transform">{p.label}</div>
+                </div>
+              ))}
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
       <section className="py-32 bg-card border-t">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-16">

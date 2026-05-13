@@ -5,7 +5,7 @@ import { stats } from "@/data/stats";
 import { milestones } from "@/data/milestones";
 import { leadership } from "@/data/leadership";
 import aboutImg from "@/assets/images/about-hero.webp";
-import { CheckCircle2, Globe2 } from "lucide-react";
+import { CheckCircle2, Globe2, Award, Users, Coffee, Heart, Trophy, Star } from "lucide-react";
 import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
 import { MagneticButton } from "@/components/primitives/MagneticButton";
 import { Link } from "wouter";
@@ -220,6 +220,67 @@ export default function About() {
                 <MagneticButton size="lg" className="h-14 px-8">View Open Positions</MagneticButton>
               </Link>
             </RevealOnScroll>
+          </div>
+        </div>
+      </section>
+      <section className="py-32 bg-card border-t">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <RevealOnScroll>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold uppercase tracking-wider mb-6">
+                <Heart className="w-4 h-4" /> Life at Waplia
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">A craft-first culture.</h2>
+              <p className="text-xl text-muted-foreground">Hackathons, deep-work Fridays, and a serious commitment to mentorship across every studio.</p>
+            </RevealOnScroll>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+            {[
+              { icon: Coffee, label: "Deep-work Fridays", desc: "No meetings, all build." },
+              { icon: Users, label: "Engineer-led squads", desc: "Architects on every project." },
+              { icon: Trophy, label: "Quarterly hackathons", desc: "Internal R&D ships externally." },
+              { icon: Star, label: "Learning stipend", desc: "$2k/year per engineer." },
+            ].map((c, i) => (
+              <RevealOnScroll key={c.label} delay={i * 0.05}>
+                <div className="p-8 rounded-3xl border bg-background h-full hover:border-primary/50 transition-colors">
+                  <c.icon className="w-10 h-10 text-primary mb-6" />
+                  <h3 className="font-bold text-lg mb-2">{c.label}</h3>
+                  <p className="text-sm text-muted-foreground">{c.desc}</p>
+                </div>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-32 border-t">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <RevealOnScroll>
+              <Award className="w-16 h-16 text-primary mx-auto mb-6" />
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Recognition & Awards</h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">A decade of recognition from analysts, partners, and the engineering community.</p>
+            </RevealOnScroll>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {[
+              { year: "2025", title: "Top Custom Software Developer", body: "Clutch Global Leaders" },
+              { year: "2025", title: "Best AI Implementation", body: "Stevie® Awards for Tech Excellence" },
+              { year: "2024", title: "Great Place to Work® Certified", body: "Across 4 of our 5 studios" },
+              { year: "2024", title: "Cloud Partner of the Year, EMEA", body: "AWS Partner Network" },
+              { year: "2023", title: "FinTech Engineering Partner", body: "Forrester Wave™ Strong Performer" },
+              { year: "2023", title: "Inc. 5000 Honoree", body: "Three years running" },
+            ].map((a, i) => (
+              <RevealOnScroll key={i} delay={i * 0.05}>
+                <div className="p-8 rounded-3xl border bg-card h-full hover:border-primary/50 hover:-translate-y-1 transition-all">
+                  <div className="text-sm font-bold text-primary uppercase tracking-wider mb-3">{a.year}</div>
+                  <h3 className="font-bold text-xl mb-3 leading-snug">{a.title}</h3>
+                  <p className="text-sm text-muted-foreground">{a.body}</p>
+                </div>
+              </RevealOnScroll>
+            ))}
           </div>
         </div>
       </section>

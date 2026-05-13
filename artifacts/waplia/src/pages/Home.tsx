@@ -11,6 +11,7 @@ import { ProcessTimeline } from "@/components/sections/home/ProcessTimeline";
 import { TechStack } from "@/components/sections/home/TechStack";
 import { Testimonials } from "@/components/sections/home/Testimonials";
 import { AwardsStrip } from "@/components/sections/home/AwardsStrip";
+import { CaseStudiesCarousel } from "@/components/sections/home/CaseStudiesCarousel";
 import { FAQSection } from "@/components/sections/home/FAQSection";
 import { asset } from "@/lib/assets";
 import { faqs } from "@/data/faqs";
@@ -58,36 +59,8 @@ export default function Home() {
       <ClientMarquee />
       <WhatWeBuild />
       
-      <section className="py-32 bg-card border-b">
-        <div className="container mx-auto px-4">
-          <div className="mb-16">
-            <RevealOnScroll>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Work that speaks for itself.</h2>
-              <p className="text-xl text-muted-foreground">Recent products engineered for our enterprise partners.</p>
-            </RevealOnScroll>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {[
-              { img: "case-study-1.webp", title: "Global FinTech Platform", tag: "Finance" },
-              { img: "case-study-2.webp", title: "Next-Gen Telehealth EHR", tag: "Healthcare" },
-              { img: "case-study-3.webp", title: "AI Supply Chain Routing", tag: "Logistics" }
-            ].map((cs, i) => (
-              <RevealOnScroll key={i} delay={i * 0.1} className="group cursor-pointer">
-                <div className="overflow-hidden rounded-3xl border bg-background mb-4 aspect-[4/3] relative">
-                  <img src={asset(cs.img)} alt={cs.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
-                    <span className="text-white font-bold flex items-center gap-2">View Case Study <ArrowRight className="w-4 h-4" /></span>
-                  </div>
-                </div>
-                <div className="px-2">
-                  <div className="text-sm font-bold text-primary uppercase tracking-wider mb-2">{cs.tag}</div>
-                  <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">{cs.title}</h3>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CaseStudiesCarousel />
+      
 
       <ServicesBento />
       <IndustriesMarquee />
