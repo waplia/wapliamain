@@ -38,18 +38,19 @@ interface MegaMenuProps {
 
 function MegaMenu({ label, href, isActive, featured, children }: MegaMenuProps) {
   return (
-    <div className="relative group">
+    <div className="relative group" aria-haspopup="true">
       <Link
         href={href}
-        className={`flex items-center gap-1.5 text-sm font-semibold transition-colors py-6 ${
+        aria-expanded="false"
+        className={`flex items-center gap-1.5 text-sm font-semibold transition-colors py-6 group-hover:text-foreground group-focus-within:text-foreground ${
           isActive ? "text-primary" : "text-foreground/80 hover:text-foreground"
         }`}
       >
         {label}
-        <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform duration-300" />
+        <ChevronDown className="w-4 h-4 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform duration-300" />
       </Link>
       
-      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[800px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pt-2 z-50">
+      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[800px] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 pt-2 z-50" role="menu">
         <div className="bg-card border border-border/50 rounded-2xl shadow-2xl shadow-black/5 overflow-hidden flex">
           <div className="flex-1 p-6 grid grid-cols-2 gap-x-4 gap-y-2">
             {children}
