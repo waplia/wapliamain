@@ -11,6 +11,7 @@ import { ProcessTimeline } from "@/components/sections/home/ProcessTimeline";
 import { TechStack } from "@/components/sections/home/TechStack";
 import { Testimonials } from "@/components/sections/home/Testimonials";
 import { AwardsStrip } from "@/components/sections/home/AwardsStrip";
+import { Parallax } from "@/components/primitives/Parallax";
 import { CaseStudiesCarousel } from "@/components/sections/home/CaseStudiesCarousel";
 import { FAQSection } from "@/components/sections/home/FAQSection";
 import { faqs } from "@/data/faqs";
@@ -71,7 +72,7 @@ export default function Home() {
       <ProcessTimeline />
       <TechStack />
       <Testimonials />
-      <AwardsStrip />
+      <Parallax offset={40}><AwardsStrip /></Parallax>
       <FAQSection />
 
       {/* Blog Highlights */}

@@ -37,11 +37,19 @@ interface MegaMenuProps {
 }
 
 function MegaMenu({ label, href, isActive, featured, children }: MegaMenuProps) {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="relative group" aria-haspopup="true">
+    <div
+      className="relative group"
+      aria-haspopup="true"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}
+    >
       <Link
         href={href}
-        aria-expanded="false"
+        aria-expanded={open}
         className={`flex items-center gap-1.5 text-sm font-semibold transition-colors py-6 group-hover:text-foreground group-focus-within:text-foreground ${
           isActive ? "text-primary" : "text-foreground/80 hover:text-foreground"
         }`}
