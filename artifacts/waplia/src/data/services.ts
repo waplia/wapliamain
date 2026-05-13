@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 export type HeroVariant = "split" | "fullbleed" | "diagonal" | "cardstack";
+export type ProcessVariant = "timeline" | "grid" | "alternating" | "checklist";
 
 const HERO_VARIANT_BY_SLUG: Record<string, HeroVariant> = {
   "mobile-app-development": "split",
@@ -22,8 +23,23 @@ const HERO_VARIANT_BY_SLUG: Record<string, HeroVariant> = {
   "cybersecurity": "cardstack",
 };
 
+const PROCESS_VARIANT_BY_SLUG: Record<string, ProcessVariant> = {
+  "mobile-app-development": "alternating",
+  "ai-development": "timeline",
+  "software-product-development": "checklist",
+  "full-stack-development": "grid",
+  "ui-ux-design": "alternating",
+  "ecommerce-development": "checklist",
+  "cloud-services": "timeline",
+  "cybersecurity": "grid",
+};
+
 export function heroVariantForSlug(slug: string): HeroVariant {
   return HERO_VARIANT_BY_SLUG[slug] ?? "split";
+}
+
+export function processVariantForSlug(slug: string): ProcessVariant {
+  return PROCESS_VARIANT_BY_SLUG[slug] ?? "timeline";
 }
 
 export const services = [

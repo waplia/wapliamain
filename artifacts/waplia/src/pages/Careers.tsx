@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
 import { ArrowRight, MapPin, Briefcase, Sparkles } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";

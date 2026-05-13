@@ -1,6 +1,6 @@
 import { SEO } from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
-import { services, heroVariantForSlug } from "@/data/services";
+import { services, heroVariantForSlug, processVariantForSlug } from "@/data/services";
 import { faqs } from "@/data/faqs";
 import { Link, useParams } from "wouter";
 import { CheckCircle2, Code2, ShieldCheck, Award, Sparkles } from "lucide-react";
@@ -112,6 +112,7 @@ export default function ServiceDetail() {
   }
 
   const heroVariant = heroVariantForSlug(service.slug);
+  const processVariant = processVariantForSlug(service.slug);
 
   const jsonLdBlocks = [
     {
@@ -423,23 +424,69 @@ export default function ServiceDetail() {
                 </RevealOnScroll>
               )}
 
-              {/* Process */}
+              {/* Process — variant per service slug */}
               <RevealOnScroll>
                 <h2 className="text-3xl md:text-4xl font-bold mb-10">Our {service.name} Process</h2>
-                <div className="space-y-6">
-                  {service.processSteps.map((step, i) => (
-                    <div key={i} className="flex gap-8 p-8 rounded-3xl border bg-background relative overflow-hidden group">
-                      <div className="absolute left-0 top-0 bottom-0 w-2 bg-muted group-hover:bg-primary transition-colors" />
-                      <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center shrink-0 font-bold text-2xl group-hover:text-primary transition-colors">
-                        0{i + 1}
-                      </div>
-                      <div>
-                        <h4 className="text-2xl font-bold mb-3">{step.title}</h4>
+                {processVariant === "timeline" && (
+                  <ol className="relative border-l-2 border-primary/30 ml-4 space-y-10">
+                    {service.processSteps.map((step, i) => (
+                      <li key={i} className="pl-10 relative">
+                        <span className="absolute -left-[1.05rem] top-1 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold shadow-lg shadow-primary/30">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <h4 className="text-2xl font-bold mb-2">{step.title}</h4>
                         <p className="text-muted-foreground text-lg leading-relaxed">{step.description}</p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {processVariant === "grid" && (
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    {service.processSteps.map((step, i) => (
+                      <div key={i} className="p-7 rounded-3xl border bg-background hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/40 transition-all duration-300">
+                        <div className={`w-12 h-12 rounded-2xl ${service.color} flex items-center justify-center font-bold mb-5`}>
+                          {String(i + 1).padStart(2, "0")}
+                        </div>
+                        <h4 className="text-xl font-bold mb-2">{step.title}</h4>
+                        <p className="text-muted-foreground leading-relaxed">{step.description}</p>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
+                {processVariant === "alternating" && (
+                  <div className="space-y-6">
+                    {service.processSteps.map((step, i) => (
+                      <div
+                        key={i}
+                        className={`flex flex-col md:flex-row gap-6 p-8 rounded-3xl border bg-background ${i % 2 === 1 ? "md:flex-row-reverse md:text-right" : ""}`}
+                      >
+                        <div className={`shrink-0 w-24 h-24 rounded-3xl ${service.color} flex items-center justify-center text-3xl font-bold`}>
+                          {String(i + 1).padStart(2, "0")}
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="text-2xl font-bold mb-3">{step.title}</h4>
+                          <p className="text-muted-foreground text-lg leading-relaxed">{step.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {processVariant === "checklist" && (
+                  <div className="rounded-3xl border bg-background divide-y">
+                    {service.processSteps.map((step, i) => (
+                      <div key={i} className="flex items-start gap-5 p-6 md:p-7 hover:bg-muted/40 transition-colors">
+                        <div className="shrink-0 w-10 h-10 rounded-full border-2 border-primary text-primary flex items-center justify-center font-bold text-sm">
+                          {String(i + 1).padStart(2, "0")}
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="text-xl font-bold mb-1.5">{step.title}</h4>
+                          <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                        </div>
+                        <CheckCircle2 className="w-5 h-5 text-primary/40 shrink-0 mt-1.5" />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </RevealOnScroll>
               
               {/* FAQ */}
