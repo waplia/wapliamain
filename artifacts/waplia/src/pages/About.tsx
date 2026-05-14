@@ -4,6 +4,7 @@ import { SEO } from "@/components/SEO";
 import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
 
 export default function About() {
   const { page } = useImportedPage("static", "about-us");
@@ -21,7 +22,8 @@ export default function About() {
         image={page?.hero}
       />
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2">
           <div>
             <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
               About Us
@@ -99,7 +101,8 @@ export default function About() {
       </section>
 
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Work with us</span>
             <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">

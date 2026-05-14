@@ -4,6 +4,7 @@ import { SEO } from "@/components/SEO";
 import { PORTFOLIO } from "@/data/canonical";
 import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
 import { COMPANY } from "@/data/companyInfo";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
 
 export default function Portfolio() {
   return (
@@ -12,8 +13,9 @@ export default function Portfolio() {
         title="Portfolio"
         description={`Portfolio of ${COMPANY.legalName}, sourced from waplia.com.`}
       />
-      <section className="bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-900 py-24 text-white">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-900 py-24 text-white">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-fuchsia-300">
             Portfolio
           </span>
@@ -41,7 +43,7 @@ export default function Portfolio() {
               >
                 <Link
                   href={`/portfolio/${p.slug}`}
-                  className="group block overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-fuchsia-500/15 dark:border-slate-800 dark:bg-slate-900 gradient-border"
                 >
                   {data?.hero ? (
                     <div className="aspect-[4/3] overflow-hidden bg-slate-200 dark:bg-slate-800">

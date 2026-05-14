@@ -1,0 +1,447 @@
+Use Plan Mode first.
+
+Review the current live Waplia website design carefully before making changes.
+
+Website URL:
+https://29267ffc-8934-4ffc-8c5d-b4533a63799a-00-3o0w1ggmb3vs9.sisko.replit.dev/
+
+Current issue:
+The design looks a little modern now, but it is still not premium enough. It still does not feel like a top international software development / IT company website.
+
+I want the next update to focus only on visual design improvement.
+
+Do NOT change:
+
+* Content
+* URLs
+* SEO metadata
+* Admin panel
+* Database
+* Forms backend
+* Page routes
+* Menu links
+* Existing page data
+
+Only improve:
+
+* UI design
+* Visual elements
+* Images
+* Icons
+* Animations
+* Backgrounds
+* Section layouts
+* Creative presentation
+* Modern premium look
+
+FIRST: DESIGN AUDIT PLAN
+
+Before editing code, inspect the website and give me a detailed visual improvement plan.
+
+In the plan, check:
+
+1. Hero section
+
+* Is it powerful enough?
+* Does it have a strong modern tech-company feel?
+* Are there enough animated/floating visuals?
+* Is the CTA visually strong?
+
+2. Header
+
+* Does it look premium?
+* Is the menu modern?
+* Is the mega menu visually attractive?
+* Is the sticky header smooth?
+
+3. Homepage sections
+   Review:
+
+* Services section
+* Industries section
+* Trending solutions section
+* Technology stack section
+* Process section
+* Why choose Waplia section
+* Blog preview
+* Contact CTA section
+* Footer
+
+Tell me which sections still look basic.
+
+4. Inner pages
+   Review:
+
+* Service pages
+* Industry pages
+* Trending solution pages
+* Blog pages
+* Contact page
+* About page
+
+Tell me where visual consistency is weak.
+
+5. Visual assets
+   Check if there are enough:
+
+* Icons
+* Mockups
+* App screens
+* Dashboard visuals
+* Abstract shapes
+* Animated elements
+* Background patterns
+* Gradient effects
+
+6. Mobile design
+   Check:
+
+* Hero mobile design
+* Cards on mobile
+* Menu on mobile
+* Form on mobile
+* Floating elements on mobile
+
+7. Performance risk
+   Tell me how you will add animations and images without slowing the website.
+
+After giving this design audit plan, wait for approval before coding.
+
+DESIGN TARGET
+
+The website should look like a premium futuristic software company website.
+
+Visual quality should feel closer to:
+
+* Stripe
+* Linear
+* Vercel
+* Framer
+* Webflow
+* Supabase
+* Awwwards-style agency websites
+* Premium AI SaaS landing pages
+
+Do not copy those websites, but match their quality level.
+
+The site should feel:
+
+* Premium
+* Futuristic
+* Colorful
+* Creative
+* Powerful
+* High-tech
+* Client-impressive
+* International
+* Conversion-focused
+
+NEXT DESIGN UPGRADE DIRECTION
+
+When approved, upgrade the website with these design improvements:
+
+1. HERO SECTION UPGRADE
+
+Make the hero much stronger.
+
+Add:
+
+* Animated gradient mesh background
+* Floating dashboard mockup
+* Floating mobile app mockup
+* Floating service cards
+* Animated code/AI cards
+* Subtle particles/grid
+* Glowing gradient blobs
+* Stronger CTA buttons
+* Gradient text highlights
+* Trust badges
+* Premium spacing
+* Better visual balance
+
+Hero should look like a world-class technology company homepage, not a simple heading section.
+
+2. ADD MORE CREATIVE VISUAL ELEMENTS
+
+Across the website, add:
+
+* Floating gradient shapes
+* Abstract 3D-style objects
+* Animated SVG lines
+* Grid patterns
+* Aurora backgrounds
+* Glowing dots
+* Section dividers
+* Curved gradient backgrounds
+* Decorative code blocks
+* Mini dashboard widgets
+* Tech orbit visuals
+* Animated connection lines
+* Modern icon clusters
+
+These should make the site feel alive and advanced.
+
+3. IMAGE / MOCKUP UPGRADE
+
+Replace basic visuals with better modern creatives.
+
+Use:
+
+* SaaS dashboard mockups
+* Mobile app mockups
+* Website mockups
+* Software workflow visuals
+* AI automation visuals
+* Cloud/server visuals
+* CRM dashboard visuals
+* App development illustrations
+* UI/UX wireframe visuals
+* Digital marketing visuals
+* Global delivery visuals
+
+Avoid:
+
+* Cheap stock photos
+* Random people images
+* Basic flat illustrations
+* Empty placeholder boxes
+* Low-quality images
+
+All images must be optimized and responsive.
+
+4. ICON SYSTEM UPGRADE
+
+Upgrade icons across:
+
+* Services
+* Industries
+* Process
+* Benefits
+* Technology stack
+* Contact details
+* Locations
+* Blog cards
+
+Icons should be:
+
+* Colorful
+* Gradient-based
+* Consistent
+* Modern
+* Premium
+* Tech-style
+
+Add hover effects:
+
+* Glow
+* Scale
+* Rotation
+* Gradient background
+* Soft shadow
+
+5. SERVICES SECTION UPGRADE
+
+Make service cards much more premium.
+
+Each service card should have:
+
+* Gradient icon box
+* Small creative visual
+* Hover glow
+* Lift animation
+* Gradient border
+* Better CTA arrow
+* Better spacing
+* Stronger visual hierarchy
+
+The services section should not look like a basic card grid.
+
+6. INDUSTRIES SECTION UPGRADE
+
+Make industry cards more attractive.
+
+Add:
+
+* Industry-specific icons
+* Colorful background accents
+* Hover animations
+* Pattern overlays
+* Better card layout
+* Better CTA
+
+7. TRENDING SOLUTIONS SECTION UPGRADE
+
+Make trending solutions look like app/product cards.
+
+Add:
+
+* App-style card visuals
+* Category badges
+* Device mockup feel
+* Gradient backgrounds
+* Animated hover
+* Better “View solution” CTA
+
+8. TECH STACK SECTION UPGRADE
+
+Make tech stack more dynamic.
+
+Add:
+
+* Category tabs
+* Tech logo chips
+* Animated marquee
+* Dark glass panel
+* Floating tech icons
+* Orbit effect if suitable
+* Subtle code background
+
+9. PROCESS SECTION UPGRADE
+
+Make process section more creative.
+
+Add:
+
+* Animated timeline
+* Glowing step numbers
+* Connecting lines
+* Step icons
+* Alternating layout
+* Motion effects
+
+10. CTA / CONTACT SECTION UPGRADE
+
+Make CTA and contact form visually stronger.
+
+Add:
+
+* Gradient CTA panel
+* Floating icons
+* Modern form card
+* Glow submit button
+* Trust points
+* Background blobs
+* Animated arrow or direction element
+
+11. HEADER UPGRADE
+
+Improve only visual style of header.
+
+Make it:
+
+* Glassmorphism
+* Sticky
+* Premium
+* Better hover effects
+* Better CTA button
+* Smooth dropdown animation
+* More modern mega menu
+
+Do not change menu links.
+
+12. FOOTER UPGRADE
+
+Keep footer compact but make it more premium.
+
+Add:
+
+* Dark gradient background
+* Glow top border
+* Better social icons
+* Better location layout
+* Clean legal row
+* Compact CTA
+* Subtle animated background element
+
+Do not list every service or industry in footer.
+
+13. INNER PAGE VISUAL CONSISTENCY
+
+Apply the same premium visual system to:
+
+* About page
+* Service pages
+* Industry pages
+* Trending solution pages
+* Hire developer pages
+* Blog pages
+* Contact page
+
+Every inner page should have:
+
+* Better page hero
+* Background elements
+* Better cards
+* Better section dividers
+* Better CTA
+* Better contact form visuals
+* Better mobile layout
+
+14. ANIMATION RULES
+
+Use:
+
+* Framer Motion
+* CSS animations
+* SVG animations
+* Lottie only if lightweight
+* Looping micro animations
+* Scroll reveal
+* Hover animations
+
+Avoid:
+
+* Heavy GIF files
+* Slow animations
+* Too many moving objects
+* Layout shift
+* Animation jank
+
+15. MOBILE RULES
+
+Make mobile design premium too.
+
+Check:
+
+* No horizontal scroll
+* Floating objects do not overlap
+* Cards stack beautifully
+* Hero looks attractive
+* Buttons are easy to tap
+* Forms are clean
+* Menu is smooth
+* Animations are lightweight
+
+QUALITY CHECK BEFORE FINISHING
+
+Verify:
+
+* Homepage looks clearly more premium
+* Hero section is visually powerful
+* Website feels more futuristic
+* Website feels more colorful
+* More icons and images are visible
+* More creative elements are added
+* Background animations are visible
+* Service cards look premium
+* Industry cards look premium
+* Trending solution cards look modern
+* Tech stack section looks dynamic
+* Contact section looks conversion-focused
+* Footer looks compact and premium
+* Inner pages match the same design system
+* Mobile design works properly
+* No content changed
+* No URLs changed
+* No SEO damaged
+* No forms broken
+* No admin broken
+* No broken images
+* Performance remains good
+
+FINAL RESULT
+
+The final result should feel like a high-end modern technology company website with strong creative visuals, premium UI, colorful elements, animations, mockups, icons, and futuristic background effects.
+
+First provide the design audit plan only.
+Wait for approval before implementing.

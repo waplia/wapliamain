@@ -26,27 +26,141 @@
   100% { background-position: 1000px 0; }
 }
 
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.15); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50% { transform: translate3d(-6%, 4%, 0) scale(0.95); }
+}
+@keyframes aurora-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -8%, 0) scale(1.1); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 121, 249, 0.45), 0 12px 40px rgba(34, 211, 238, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(232, 121, 249, 0), 0 18px 60px rgba(34, 211, 238, 0.35); }
+}
+@keyframes orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes draw-line {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
 @layer utilities {
   .animate-marquee {
-    animation: marquee 40s linear infinite;
+    animation: marquee var(--duration-marquee, 40s) linear infinite;
   }
   .animate-gradient-shift {
     animation: gradient-shift 15s ease infinite;
     background-size: 200% 200%;
   }
   .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float var(--duration-float, 6s) ease-in-out infinite;
   }
   .animate-shimmer {
     animation: shimmer 2s infinite linear;
     background: linear-gradient(to right, transparent 4%, rgba(255,255,255,0.1) 25%, transparent 36%);
     background-size: 1000px 100%;
   }
+  .animate-orbit {
+    animation: orbit-slow var(--duration-orbit, 28s) linear infinite;
+  }
+  .animate-orbit-rev {
+    animation: orbit-slow var(--duration-orbit-rev, 36s) linear infinite reverse;
+  }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { scrollbar-width: none; }
   
   .glass {
     @apply bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-lg;
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(120deg, #f0abfc 0%, #ffffff 35%, #67e8f9 70%, #c4b5fd 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-shift 12s ease infinite;
+  }
+
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--gradient-border-a, rgba(232,121,249,0.55)), var(--gradient-border-b, rgba(34,211,238,0.55)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.65;
+    transition: opacity 250ms ease;
+  }
+  .gradient-border:hover::before { opacity: 1; }
+
+  .glow-shadow {
+    box-shadow: var(--glow-shadow, 0 10px 30px -10px rgba(232, 121, 249, 0.35), 0 18px 60px -20px rgba(34, 211, 238, 0.3));
+  }
+  .glow-shadow-soft {
+    box-shadow: var(--glow-shadow-soft, 0 6px 20px -8px rgba(99, 102, 241, 0.25));
+  }
+
+  .glow-btn__halo {
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 60%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .glow-btn:hover .glow-btn__halo { opacity: 1; }
+
+  .aurora-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .aurora-blob {
+    filter: blur(80px);
+    will-change: transform;
+  }
+  .aurora-blob--a {
+    background: radial-gradient(circle, var(--aurora-fuchsia, rgba(232,121,249,0.55)), transparent 60%);
+    animation: aurora-drift-a var(--duration-aurora-a, 18s) ease-in-out infinite;
+  }
+  .aurora-blob--b {
+    background: radial-gradient(circle, var(--aurora-cyan, rgba(34,211,238,0.5)), transparent 60%);
+    animation: aurora-drift-b var(--duration-aurora-b, 22s) ease-in-out infinite;
+  }
+  .aurora-blob--c {
+    background: radial-gradient(circle, var(--aurora-orange, rgba(251,146,60,0.4)), transparent 60%);
+    animation: aurora-drift-c var(--duration-aurora-c, 26s) ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-gradient-shift,
+  .animate-float,
+  .animate-shimmer,
+  .animate-orbit,
+  .animate-orbit-rev,
+  .aurora-blob--a,
+  .aurora-blob--b,
+  .aurora-blob--c,
+  .text-gradient-brand {
+    animation: none !important;
   }
 }
 

@@ -3,6 +3,21 @@ import { Briefcase, Heart, Rocket, Globe2, Users, Coffee, GraduationCap, Trophy 
 import { SEO } from "@/components/SEO";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 import { COMPANY } from "@/data/companyInfo";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { GradientIconTile } from "@/components/visuals/GradientIconTile";
+
+const VALUE_GRADIENTS = [
+  "from-fuchsia-500 to-orange-400",
+  "from-emerald-500 to-cyan-500",
+  "from-violet-500 to-fuchsia-500",
+  "from-amber-500 to-rose-500",
+];
+const PERK_GRADIENTS = [
+  "from-cyan-500 to-blue-500",
+  "from-pink-500 to-violet-500",
+  "from-emerald-500 to-teal-500",
+  "from-orange-500 to-fuchsia-500",
+];
 
 const VALUES = [
   { icon: Rocket, title: "Move fast, learn faster", desc: "Bias for action with weekly retros — we ship, measure, iterate." },
@@ -33,10 +48,7 @@ export default function Career() {
       />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-950 py-28 text-white md:py-36">
-        <div className="absolute inset-0 -z-0 opacity-30">
-          <div className="absolute -top-32 left-10 h-96 w-96 rounded-full bg-fuchsia-500/40 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-400/30 blur-3xl" />
-        </div>
+        <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
             We're hiring
@@ -62,7 +74,7 @@ export default function Career() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v, i) => {
-              const Icon = v.icon;
+              const grad = VALUE_GRADIENTS[i % VALUE_GRADIENTS.length];
               return (
                 <motion.div
                   key={v.title}
@@ -70,12 +82,11 @@ export default function Career() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
-                  className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-2xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 gradient-border"
                 >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 text-white">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{v.title}</h3>
+                  <div className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${grad} opacity-10 blur-2xl transition group-hover:opacity-25`} />
+                  <GradientIconTile icon={v.icon} gradient={grad} size="md" />
+                  <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">{v.title}</h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{v.desc}</p>
                 </motion.div>
               );
@@ -122,17 +133,16 @@ export default function Career() {
             </h2>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {PERKS.map((p) => {
-              const Icon = p.icon;
+            {PERKS.map((p, i) => {
+              const grad = PERK_GRADIENTS[i % PERK_GRADIENTS.length];
               return (
                 <div
                   key={p.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900 gradient-border"
                 >
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500/10 to-cyan-500/10 text-fuchsia-600 dark:text-cyan-300">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                  <div className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${grad} opacity-10 blur-2xl transition group-hover:opacity-25`} />
+                  <GradientIconTile icon={p.icon} gradient={grad} size="sm" />
+                  <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{p.title}</h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{p.desc}</p>
                 </div>
               );
@@ -142,8 +152,9 @@ export default function Career() {
       </section>
 
       {/* Apply form */}
-      <section className="bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Apply</span>
             <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-4xl font-bold text-transparent md:text-5xl">

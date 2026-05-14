@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -106,10 +107,12 @@ function App() {
       <ThemeProvider>
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <RootRouter />
-            </WouterRouter>
-            <Toaster />
+            <MotionConfig reducedMotion="user">
+              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                <RootRouter />
+              </WouterRouter>
+              <Toaster />
+            </MotionConfig>
           </TooltipProvider>
         </QueryClientProvider>
       </ThemeProvider>

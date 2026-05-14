@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import { SEO } from "@/components/SEO";
 import { TRENDING_SOLUTIONS } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
 
 export default function TrendingSolutions() {
   const [q, setQ] = useState("");
@@ -16,8 +17,9 @@ export default function TrendingSolutions() {
         title="Trending Solutions"
         description={`Trending app and software solutions offered by ${COMPANY.legalName}. ${COMPANY.description}`}
       />
-      <section className="bg-gradient-to-br from-orange-600 via-fuchsia-600 to-indigo-700 py-24 text-white">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-fuchsia-600 to-indigo-700 py-24 text-white">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-white">
             Trending Solutions
           </span>

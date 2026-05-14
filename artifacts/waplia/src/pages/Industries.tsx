@@ -3,6 +3,16 @@ import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { INDUSTRIES } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+
+const INDUSTRY_GRADIENTS = [
+  "from-cyan-500 to-blue-500",
+  "from-fuchsia-500 to-violet-500",
+  "from-emerald-500 to-cyan-500",
+  "from-amber-500 to-rose-500",
+  "from-pink-500 to-violet-500",
+  "from-orange-500 to-fuchsia-500",
+];
 
 export default function Industries() {
   return (
@@ -11,8 +21,9 @@ export default function Industries() {
         title="Industries"
         description={`Industries served by ${COMPANY.legalName}: ${INDUSTRIES.map((i) => i.name).slice(0, 8).join(", ")} and more.`}
       />
-      <section className="bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-950 py-24 text-white">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-950 py-24 text-white">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-fuchsia-300">
             Industries
           </span>
@@ -38,12 +49,16 @@ export default function Industries() {
             >
               <Link
                 href={`/industries/${it.slug}`}
-                className="group block h-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                className="group relative block h-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-fuchsia-500/10 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 gradient-border"
               >
-                <h3 className="text-xl font-semibold text-slate-900 group-hover:text-fuchsia-600 dark:text-white">
+                <span className={`pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br ${INDUSTRY_GRADIENTS[i % INDUSTRY_GRADIENTS.length]} opacity-10 blur-2xl transition group-hover:opacity-25`} />
+                <div className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${INDUSTRY_GRADIENTS[i % INDUSTRY_GRADIENTS.length]} text-sm font-bold text-white shadow-lg shadow-fuchsia-500/20 transition group-hover:scale-110 group-hover:rotate-[-3deg]`}>
+                  {it.name.charAt(0)}
+                </div>
+                <h3 className="relative text-xl font-semibold text-slate-900 group-hover:text-fuchsia-600 dark:text-white">
                   {it.name}
                 </h3>
-                <p className="mt-3 text-sm text-slate-500">Explore →</p>
+                <p className="relative mt-3 text-sm text-slate-500">Explore →</p>
               </Link>
             </motion.div>
           ))}

@@ -16,6 +16,18 @@ import {
 import type { ImportedPage } from "@/lib/importedContent";
 import { COMPANY } from "@/data/companyInfo";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { GradientIconTile } from "@/components/visuals/GradientIconTile";
+import { FloatingShape } from "@/components/visuals/FloatingShape";
+
+const BENEFIT_GRADIENTS = [
+  "from-fuchsia-500 to-orange-400",
+  "from-emerald-500 to-cyan-500",
+  "from-violet-500 to-fuchsia-500",
+  "from-amber-500 to-rose-500",
+  "from-cyan-500 to-blue-500",
+  "from-pink-500 to-violet-500",
+];
 
 export interface RelatedItem {
   slug: string;
@@ -253,10 +265,7 @@ export function DetailPageTemplate({
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
-        <div className="absolute inset-0 -z-0 opacity-30">
-          <div className="absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/30 blur-3xl" />
-          <div className="absolute top-20 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-3xl" />
-        </div>
+        <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[1.2fr_1fr]">
           <div>
             <Link
@@ -349,10 +358,10 @@ export function DetailPageTemplate({
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {benefitItems.length >= 3
               ? benefitItems.slice(0, 6).map((b, i) => (
-                  <BenefitCard key={i} title={b.split(/[:\-–]/)[0].trim().slice(0, 40) || `Benefit ${i + 1}`} desc={b} icon={DEFAULT_BENEFITS[i % DEFAULT_BENEFITS.length].icon} />
+                  <BenefitCard key={i} index={i} title={b.split(/[:\-–]/)[0].trim().slice(0, 40) || `Benefit ${i + 1}`} desc={b} icon={DEFAULT_BENEFITS[i % DEFAULT_BENEFITS.length].icon} />
                 ))
               : DEFAULT_BENEFITS.map((b, i) => (
-                  <BenefitCard key={i} title={b.title} desc={b.desc} icon={b.icon} />
+                  <BenefitCard key={i} index={i} title={b.title} desc={b.desc} icon={b.icon} />
                 ))}
           </div>
         </div>
@@ -511,10 +520,7 @@ export function DetailPageTemplate({
         id="quote-form"
         className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white scroll-mt-24"
       >
-        <div className="absolute inset-0 -z-0 opacity-30">
-          <div className="absolute -top-32 left-0 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
-        </div>
+        <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <SectionKicker label="Get a free quote" tone="dark" />
@@ -568,23 +574,25 @@ function BenefitCard({
   title,
   desc,
   icon: Icon,
+  index = 0,
 }: {
   title: string;
   desc: string;
   icon: React.ComponentType<{ className?: string }>;
+  index?: number;
 }) {
+  const grad = BENEFIT_GRADIENTS[index % BENEFIT_GRADIENTS.length];
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.35 }}
-      className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+      className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 gradient-border"
     >
-      <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-fuchsia-500/30">
-        <Icon className="h-5 w-5" />
-      </div>
-      <h3 className="text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+      <div className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${grad} opacity-10 blur-2xl transition group-hover:opacity-25`} />
+      <GradientIconTile icon={Icon} gradient={grad} size="sm" />
+      <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{title}</h3>
       <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
     </motion.div>
   );

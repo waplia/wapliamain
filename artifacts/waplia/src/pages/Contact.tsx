@@ -3,6 +3,14 @@ import { SEO } from "@/components/SEO";
 import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
+import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+
+const ROW_GRADIENTS: Record<string, string> = {
+  Office: "from-fuchsia-500 to-orange-400",
+  "Phone / WhatsApp": "from-emerald-500 to-cyan-500",
+  Email: "from-cyan-500 to-blue-500",
+  Hours: "from-violet-500 to-fuchsia-500",
+};
 
 export default function Contact() {
   const { page } = useImportedPage("static", "contact");
@@ -37,8 +45,9 @@ export default function Contact() {
           },
         }}
       />
-      <section className="bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-24 text-white">
-        <div className="mx-auto max-w-5xl px-6 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-24 text-white">
+        <AuroraBackground variant="section" />
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
             Contact Us
           </span>
@@ -59,10 +68,10 @@ export default function Contact() {
               </p>
             </div>
             <div className="space-y-4">
-              <ContactRow icon={<MapPin />} label="Office">
+              <ContactRow icon={<MapPin className="h-5 w-5" />} label="Office">
                 {COMPANY.address.full}
               </ContactRow>
-              <ContactRow icon={<Phone />} label="Phone / WhatsApp">
+              <ContactRow icon={<Phone className="h-5 w-5" />} label="Phone / WhatsApp">
                 <div className="flex flex-col">
                   {COMPANY.phones.map((p) => (
                     <a
@@ -75,12 +84,12 @@ export default function Contact() {
                   ))}
                 </div>
               </ContactRow>
-              <ContactRow icon={<Mail />} label="Email">
+              <ContactRow icon={<Mail className="h-5 w-5" />} label="Email">
                 <a href={`mailto:${COMPANY.email}`} className="text-cyan-600 hover:underline dark:text-cyan-400">
                   {COMPANY.email}
                 </a>
               </ContactRow>
-              <ContactRow icon={<Clock />} label="Hours">
+              <ContactRow icon={<Clock className="h-5 w-5" />} label="Hours">
                 Monday – Saturday, 10:00 – 19:00 IST
               </ContactRow>
             </div>
@@ -120,12 +129,14 @@ export default function Contact() {
 }
 
 function ContactRow({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
+  const grad = ROW_GRADIENTS[label] || "from-fuchsia-500 to-cyan-500";
   return (
-    <div className="flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-white">
+    <div className="group relative flex items-start gap-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-fuchsia-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-fuchsia-500/40">
+      <span className={`pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-gradient-to-br ${grad} opacity-10 blur-2xl transition group-hover:opacity-25`} />
+      <div className={`relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${grad} text-white shadow-md transition group-hover:scale-110 group-hover:rotate-[-3deg]`}>
         {icon}
       </div>
-      <div>
+      <div className="relative">
         <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{label}</div>
         <div className="text-base text-slate-800 dark:text-slate-100">{children}</div>
       </div>

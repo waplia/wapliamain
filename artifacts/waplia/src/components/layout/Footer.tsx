@@ -1,7 +1,14 @@
 import { Link } from "wouter";
-import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, Facebook, Instagram, Globe2 } from "lucide-react";
 import { COMPANY, OFFICES } from "@/data/companyInfo";
 import { useSiteConfig, settingString } from "@/lib/siteConfig";
+import { FloatingShape } from "@/components/visuals/FloatingShape";
+
+const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  Facebook,
+  Instagram,
+  Pinterest: Globe2,
+};
 
 const CORE_SERVICES = [
   { slug: "web-development-services", name: "Web Development" },
@@ -36,12 +43,17 @@ export function Footer() {
     `© ${new Date().getFullYear()} ${COMPANY.legalName}. All rights reserved.`,
   );
   return (
-    <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-950 to-[#0a0a1f] text-slate-300">
+      {/* Glowing top border accent */}
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-500/70 to-transparent" />
+      <span aria-hidden className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-fuchsia-500/10 to-transparent blur-xl" />
+      <FloatingShape className="left-0 top-40 h-72 w-72 opacity-30" gradient="from-fuchsia-500/30 to-transparent" />
+      <FloatingShape className="right-10 bottom-20 h-80 w-80 opacity-20" gradient="from-cyan-500/30 to-transparent" />
       {/* CTA band */}
-      <div className="relative bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-14 text-white">
+      <div className="relative overflow-hidden bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-14 text-white">
         <div className="absolute inset-0 -z-0 opacity-30">
-          <div className="absolute -top-20 -left-20 h-80 w-80 rounded-full bg-white/20 blur-3xl" />
-          <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-cyan-300/30 blur-3xl" />
+          <div className="absolute -top-20 -left-20 h-80 w-80 animate-float rounded-full bg-white/20 blur-3xl" />
+          <div className="absolute -bottom-20 -right-20 h-80 w-80 animate-float rounded-full bg-cyan-300/30 blur-3xl" style={{ animationDelay: "2s" }} />
         </div>
         <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-center md:flex-row md:text-left">
           <div>
@@ -190,14 +202,18 @@ export function Footer() {
 }
 
 function SocialLink({ href, label }: { href: string; label: string }) {
+  const Icon = SOCIAL_ICONS[label] || Globe2;
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="rounded-full border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-cyan-400 hover:text-white"
+      aria-label={label}
+      className="group relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 transition hover:scale-110 hover:border-transparent hover:text-white"
     >
-      {label}
+      <span className="absolute inset-0 -z-0 bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 opacity-0 transition group-hover:opacity-100" />
+      <span aria-hidden className="absolute inset-0 -z-0 bg-fuchsia-500/40 opacity-0 blur-xl transition group-hover:opacity-100" />
+      <Icon className="relative h-4 w-4" />
     </a>
   );
 }

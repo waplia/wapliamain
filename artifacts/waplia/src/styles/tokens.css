@@ -32,6 +32,25 @@
   --radius-pill: 9999px;
   --radius-card: 1.5rem;
   --radius-hero: 2.5rem;
+
+  /* Aurora / glow visual tokens (used by visual primitives) */
+  --aurora-fuchsia: rgba(232, 121, 249, 0.55);
+  --aurora-cyan: rgba(34, 211, 238, 0.5);
+  --aurora-orange: rgba(251, 146, 60, 0.4);
+  --gradient-border-a: rgba(232, 121, 249, 0.55);
+  --gradient-border-b: rgba(34, 211, 238, 0.55);
+  --glow-shadow: 0 10px 30px -10px rgba(232, 121, 249, 0.35), 0 18px 60px -20px rgba(34, 211, 238, 0.3);
+  --glow-shadow-soft: 0 6px 20px -8px rgba(99, 102, 241, 0.25);
+
+  /* Motion durations for ambient visuals */
+  --duration-aurora-a: 18s;
+  --duration-aurora-b: 22s;
+  --duration-aurora-c: 26s;
+  --duration-orbit: 28s;
+  --duration-orbit-rev: 36s;
+  --duration-float: 6s;
+  --duration-marquee: 40s;
+  --duration-gradient-shift: 12s;
 }
 
 @media (prefers-reduced-motion: reduce) {

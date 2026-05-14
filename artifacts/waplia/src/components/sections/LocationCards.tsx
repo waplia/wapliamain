@@ -1,6 +1,51 @@
 import { MapPin } from "lucide-react";
 import { OFFICES } from "@/data/companyInfo";
 
+function WorldMapBackdrop() {
+  const pins = [
+    { x: 720, y: 240, label: "London" },
+    { x: 1010, y: 320, label: "Jaipur" },
+    { x: 1180, y: 360, label: "Hong Kong" },
+    { x: 320, y: 290, label: "Wyoming" },
+  ];
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 1440 600"
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18] dark:opacity-25"
+    >
+      <defs>
+        <radialGradient id="wmpin" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#22d3ee" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#a855f7" stopOpacity="0" />
+        </radialGradient>
+        <pattern id="wmdots" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.1" fill="currentColor" />
+        </pattern>
+        <mask id="wmmask">
+          <rect width="1440" height="600" fill="black" />
+          <g fill="white">
+            <path d="M180 230 q40 -60 130 -55 q70 5 110 55 q40 50 0 90 q-30 30 -90 25 q-90 -8 -150 -50 z" />
+            <path d="M380 360 q60 -25 110 -10 q40 12 30 60 q-15 70 -90 90 q-60 12 -90 -25 q-30 -45 40 -115 z" />
+            <path d="M640 200 q90 -50 200 -25 q120 25 150 90 q20 50 -40 80 q-90 45 -210 25 q-150 -25 -100 -170 z" />
+            <path d="M700 360 q40 -10 80 0 q40 12 30 50 q-15 55 -75 60 q-50 4 -60 -45 q-10 -45 25 -65 z" />
+            <path d="M900 280 q90 -40 200 -10 q90 25 130 90 q15 40 -40 70 q-90 45 -200 25 q-150 -25 -90 -175 z" />
+            <path d="M1180 420 q40 -10 70 5 q30 15 15 50 q-20 40 -65 35 q-40 -5 -45 -40 q-5 -30 25 -50 z" />
+          </g>
+        </mask>
+      </defs>
+      <rect width="1440" height="600" fill="url(#wmdots)" className="text-cyan-500 dark:text-fuchsia-400" mask="url(#wmmask)" />
+      {pins.map((p) => (
+        <g key={p.label}>
+          <circle cx={p.x} cy={p.y} r="36" fill="url(#wmpin)" />
+          <circle cx={p.x} cy={p.y} r="4" fill="#22d3ee" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 interface Props {
   variant?: "section" | "compact";
   className?: string;
@@ -34,8 +79,9 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
     );
   }
   return (
-    <section className={`bg-white py-20 dark:bg-slate-950 ${className}`}>
-      <div className="mx-auto max-w-7xl px-6">
+    <section className={`relative overflow-hidden bg-white py-20 dark:bg-slate-950 ${className}`}>
+      <WorldMapBackdrop />
+      <div className="relative mx-auto max-w-7xl px-6">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Global Offices</span>
           <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">

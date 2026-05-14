@@ -119,8 +119,8 @@ export function ContactQuoteForm({
 
   const wrapper =
     variant === "panel"
-      ? "rounded-3xl border border-white/10 bg-white/5 p-8 text-white backdrop-blur"
-      : "rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none";
+      ? "relative rounded-3xl border border-white/15 bg-white/5 p-8 text-white shadow-2xl shadow-fuchsia-500/10 backdrop-blur-xl gradient-border"
+      : "relative rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none gradient-border";
 
   if (status === "success") {
     return (
@@ -267,8 +267,9 @@ export function ContactQuoteForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:shadow-xl disabled:opacity-60"
+          className="glow-btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-fuchsia-500/40 disabled:opacity-60 disabled:hover:translate-y-0"
         >
+          <span className="glow-btn__halo pointer-events-none absolute inset-0 rounded-full" aria-hidden />
           {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
           {status === "submitting" ? "Sending…" : "Send enquiry"}
         </button>
