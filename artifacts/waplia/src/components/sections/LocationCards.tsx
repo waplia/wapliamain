@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 import { OFFICES } from "@/data/companyInfo";
 
 function WorldMapBackdrop() {
@@ -93,10 +94,13 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {OFFICES.map((o, i) => (
-            <div
+            <motion.div
               key={o.key}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
               className="shine-on-hover group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:hover:border-cyan-400/60 gradient-border"
-              style={{ animationDelay: `${i * 60}ms` }}
             >
               <div
                 aria-hidden
@@ -119,7 +123,7 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
                   {o.phone}
                 </a>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

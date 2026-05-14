@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from "react";
 import { motion } from "framer-motion";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 import {
   SiReact, SiNextdotjs, SiVuedotjs, SiAngular, SiNodedotjs, SiPython,
   SiDjango, SiLaravel, SiTypescript, SiTailwindcss, SiFlutter, SiSwift,
@@ -60,6 +61,7 @@ export function TechStackTabs() {
           backgroundSize: "22px 22px",
         }}
       />
+      <MeshGradient />
       <FloatingShape className="-left-32 top-32 h-96 w-96" gradient="from-fuchsia-500/30 to-transparent" />
       <FloatingShape className="-right-20 bottom-0 h-[28rem] w-[28rem]" gradient="from-cyan-500/30 to-transparent" />
 
@@ -69,9 +71,9 @@ export function TechStackTabs() {
           {[...MARQUEE, ...MARQUEE].map(({ name, grad, Icon }, i) => (
             <span
               key={`${name}-${i}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white backdrop-blur"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white backdrop-blur transition hover:border-cyan-300/40"
             >
-              <span className={`flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br ${grad} text-white`}>
+              <span className={`animate-hue-cycle flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br ${grad} text-white shadow-sm shadow-fuchsia-500/30 ring-1 ring-white/10`}>
                 <Icon className="h-3 w-3" />
               </span>
               {name}

@@ -119,8 +119,19 @@ export function ContactQuoteForm({
 
   const wrapper =
     variant === "panel"
-      ? "relative rounded-3xl border border-white/15 bg-white/5 p-8 text-white shadow-2xl shadow-fuchsia-500/10 backdrop-blur-xl gradient-border"
-      : "relative rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none gradient-border";
+      ? "relative overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-8 text-white shadow-2xl shadow-fuchsia-500/10 backdrop-blur-xl gradient-border"
+      : "relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none gradient-border";
+
+  const ornament =
+    variant === "panel" ? (
+      <>
+        <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br from-fuchsia-500/30 to-transparent blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute -left-12 bottom-0 h-40 w-40 rounded-full bg-gradient-to-tr from-cyan-500/25 to-transparent blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px animate-line-shimmer" />
+      </>
+    ) : (
+      <span aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gradient-to-br from-fuchsia-500/15 to-cyan-500/15 opacity-70 blur-3xl" />
+    );
 
   if (status === "success") {
     return (
@@ -131,7 +142,8 @@ export function ContactQuoteForm({
         role="status"
         aria-live="polite"
       >
-        <div className="flex flex-col items-center gap-4 py-8 text-center">
+        {ornament}
+        <div className="relative flex flex-col items-center gap-4 py-8 text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 text-white">
             <CheckCircle2 className="h-7 w-7" />
           </div>
@@ -170,7 +182,8 @@ export function ContactQuoteForm({
       noValidate
       aria-describedby={`${uid}-status`}
     >
-      <div className="mb-6">
+      {ornament}
+      <div className="relative mb-6">
         <h3 className={`text-2xl font-bold ${variant === "panel" ? "text-white" : "text-slate-900 dark:text-white"}`}>
           {heading}
         </h3>
