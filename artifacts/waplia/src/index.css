@@ -50,6 +50,14 @@
   from { stroke-dashoffset: 1000; }
   to { stroke-dashoffset: 0; }
 }
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes tilt-hover {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
 
 @layer utilities {
   .animate-marquee {
@@ -73,8 +81,51 @@
   .animate-orbit-rev {
     animation: orbit-slow var(--duration-orbit-rev, 36s) linear infinite reverse;
   }
+  .animate-pulse-soft {
+    animation: pulse-soft 4s ease-in-out infinite;
+  }
+  .animate-tilt {
+    animation: tilt-hover 6s ease-in-out infinite;
+  }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { scrollbar-width: none; }
+
+  /* Premium focus ring for inputs/textareas/selects. */
+  .focus-glow:focus,
+  .focus-glow:focus-visible {
+    outline: none;
+    border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 8px 24px -10px rgba(232, 121, 249, 0.35);
+  }
+
+  /* Subtle dotted/gridded backdrop usable inside any dark section. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+  }
+
+  /* Sweeping highlight on hover — pair with overflow-hidden on the parent. */
+  .shine-on-hover { position: relative; overflow: hidden; }
+  .shine-on-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 700ms ease;
+    pointer-events: none;
+  }
+  .shine-on-hover:hover::after { transform: translateX(120%); }
+
+  /* Soft halo behind any element. Apply via `group-hover:halo-glow`
+     and Tailwind's group-hover variant will toggle it on parent hover. */
+  .halo-glow {
+    box-shadow: 0 0 0 6px rgba(232, 121, 249, 0.18), 0 18px 50px -8px rgba(34, 211, 238, 0.35);
+  }
   
   .glass {
     @apply bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-lg;

@@ -47,10 +47,11 @@ export function Footer() {
       {/* Glowing top border accent */}
       <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-500/70 to-transparent" />
       <span aria-hidden className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-fuchsia-500/10 to-transparent blur-xl" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid-backdrop opacity-50" />
       <FloatingShape className="left-0 top-40 h-72 w-72 opacity-30" gradient="from-fuchsia-500/30 to-transparent" />
       <FloatingShape className="right-10 bottom-20 h-80 w-80 opacity-20" gradient="from-cyan-500/30 to-transparent" />
       {/* CTA band */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-14 text-white">
+      <div className="relative overflow-hidden bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-12 text-white">
         <div className="absolute inset-0 -z-0 opacity-30">
           <div className="absolute -top-20 -left-20 h-80 w-80 animate-float rounded-full bg-white/20 blur-3xl" />
           <div className="absolute -bottom-20 -right-20 h-80 w-80 animate-float rounded-full bg-cyan-300/30 blur-3xl" style={{ animationDelay: "2s" }} />
@@ -62,9 +63,10 @@ export function Footer() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-slate-900 shadow-xl transition hover:scale-105"
+            className="shine-on-hover group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-slate-900 shadow-xl transition hover:scale-105 hover:shadow-2xl hover:shadow-fuchsia-500/30"
           >
-            Get Free Consultation <ArrowRight className="h-4 w-4" />
+            Get Free Consultation
+            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </Link>
         </div>
       </div>
@@ -172,14 +174,22 @@ export function Footer() {
         {/* Global offices row */}
         <div className="mt-12 border-t border-slate-800 pt-8">
           <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Global Offices</h4>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {OFFICES.map((o) => (
-              <div key={o.key} className="text-xs">
+              <div
+                key={o.key}
+                className="group relative rounded-2xl border border-slate-800/80 bg-slate-900/40 p-4 text-xs transition hover:border-cyan-400/40 hover:bg-slate-900/70 hover:shadow-lg hover:shadow-cyan-500/10"
+              >
                 <div className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 text-cyan-300">
+                    <MapPin className="h-3 w-3" />
+                  </span>
                   <span className="font-semibold text-white">{o.city}</span>
-                  <span className="text-[10px] uppercase tracking-wider text-cyan-400">{o.type}</span>
+                  <span className="ml-auto rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-cyan-300">
+                    {o.type}
+                  </span>
                 </div>
-                <p className="mt-1 leading-snug text-slate-400">{o.full}</p>
+                <p className="mt-2 leading-snug text-slate-400">{o.full}</p>
               </div>
             ))}
           </div>
@@ -209,7 +219,7 @@ function SocialLink({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="group relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 transition hover:scale-110 hover:border-transparent hover:text-white"
+      className="shine-on-hover group relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/60 text-slate-300 transition hover:scale-110 hover:border-transparent hover:text-white"
     >
       <span className="absolute inset-0 -z-0 bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 opacity-0 transition group-hover:opacity-100" />
       <span aria-hidden className="absolute inset-0 -z-0 bg-fuchsia-500/40 opacity-0 blur-xl transition group-hover:opacity-100" />

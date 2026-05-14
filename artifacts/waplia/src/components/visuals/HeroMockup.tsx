@@ -111,6 +111,35 @@ export function HeroMockup({ compact = false }: { compact?: boolean }) {
         </div>
       </motion.div>
 
+      {/* Floating "deploy success" notification — top right */}
+      <motion.div
+        initial={fade ?? { opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={T({ duration: 0.55, delay: 0.9 })}
+        className={`absolute right-1 top-1 flex items-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-500/15 px-3 py-1.5 text-[10px] font-medium text-emerald-100 shadow-lg shadow-emerald-500/20 backdrop-blur ${reduce ? "" : "animate-float"}`}
+        style={reduce ? undefined : { animationDuration: "7s", animationDelay: "1.5s" }}
+      >
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" />
+        </span>
+        Deploy succeeded
+      </motion.div>
+
+      {/* Floating "+128 users" pill — middle right */}
+      <motion.div
+        initial={fade ?? { opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={T({ duration: 0.6, delay: 1.05 })}
+        className={`absolute right-0 top-[42%] rounded-2xl border border-white/15 bg-gradient-to-br from-fuchsia-500/30 to-cyan-500/30 px-3 py-2 shadow-lg shadow-fuchsia-500/30 backdrop-blur ${reduce ? "" : "animate-float"}`}
+        style={reduce ? undefined : { animationDuration: "9s", animationDelay: "0.8s" }}
+      >
+        <div className="text-[9px] uppercase tracking-wider text-white/70">New users</div>
+        <div className="bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-base font-bold text-transparent">
+          +128 today
+        </div>
+      </motion.div>
+
       {/* AI workflow card */}
       <motion.div
         initial={fade ?? { opacity: 0, scale: 0.9 }}

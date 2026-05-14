@@ -23,9 +23,14 @@ export function GradientIconTile({
 }: Props) {
   return (
     <div
-      className={`relative inline-flex items-center justify-center bg-gradient-to-br ${gradient} text-white shadow-lg shadow-fuchsia-500/25 transition group-hover:scale-105 group-hover:rotate-[-3deg] ${SIZES[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center bg-gradient-to-br ${gradient} text-white shadow-lg shadow-fuchsia-500/25 transition duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:halo-glow ${SIZES[size]} ${className}`}
     >
       <span className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-tr from-white/30 to-transparent opacity-60" />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -inset-2 rounded-[inherit] bg-gradient-to-br opacity-0 blur-xl transition group-hover:opacity-50"
+        style={{ backgroundImage: `linear-gradient(135deg, currentColor, transparent)` }}
+      />
       <Icon className={`relative ${ICON_SIZE[size]}`} />
     </div>
   );

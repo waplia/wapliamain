@@ -156,8 +156,8 @@ export function ContactQuoteForm({
       : "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300";
   const inputCls =
     variant === "panel"
-      ? "w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-white placeholder-white/40 focus:border-cyan-300 focus:outline-none"
-      : "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white";
+      ? "focus-glow w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-white placeholder-white/40 transition"
+      : "focus-glow w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 transition dark:border-slate-700 dark:bg-slate-950 dark:text-white";
 
   return (
     <motion.form
