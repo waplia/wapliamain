@@ -206,23 +206,25 @@ export function Footer() {
         {/* Global offices row */}
         <div className="mt-10 border-t border-slate-800 pt-6 sm:mt-12 sm:pt-8">
           <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Global Offices</h4>
-          <ul className="divide-y divide-slate-800/70 overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/40">
-            {OFFICES.map((o) => (
-              <li
-                key={o.key}
-                className="group flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-xs transition hover:bg-slate-900/70 sm:flex-nowrap"
-              >
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 text-cyan-300">
-                  <MapPin className="h-3 w-3" />
-                </span>
-                <span className="w-16 flex-shrink-0 font-semibold text-white sm:w-20">{o.city}</span>
-                <span className="flex-shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-cyan-300">
-                  {o.type}
-                </span>
-                <span className="min-w-0 basis-full text-slate-400 sm:basis-0 sm:flex-1">{o.full}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin]">
+            <ul className="flex gap-3">
+              {OFFICES.map((o) => (
+                <li
+                  key={o.key}
+                  className="group flex flex-shrink-0 items-center gap-3 whitespace-nowrap rounded-2xl border border-slate-800/80 bg-slate-900/40 px-4 py-2.5 text-xs transition hover:border-cyan-400/40 hover:bg-slate-900/70"
+                >
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 text-cyan-300">
+                    <MapPin className="h-3 w-3" />
+                  </span>
+                  <span className="font-semibold text-white">{o.city}</span>
+                  <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-cyan-300">
+                    {o.type}
+                  </span>
+                  <span className="text-slate-400">{o.full}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Legal row */}
