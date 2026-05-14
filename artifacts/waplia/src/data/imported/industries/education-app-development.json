@@ -1,0 +1,104 @@
+{
+  "requestedSlug": "education-app-development",
+  "title": "Education App Development",
+  "description": "Wapila is an education app development company building scalable eLearning platforms, LMS solutions, virtual classrooms.",
+  "h1": "Education App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/02/Education-App-Development-333-1024x1024.png",
+  "intro": [
+    "Build scalable, engaging education app solutions designed for modern learners and institutions.We help edtech startups, schools, universities, and training platforms launch secure, high-performance apps.From learning management to AI-powered personalization, Wapila delivers education platforms built to scale.",
+    "The education industry is rapidly shifting toward digital-first learning experiences.\nStudents expect interactive, mobile-friendly, and personalized learning journeys.\nInstitutions need scalable systems to manage content, users, and performance.\nEducators require tools for assessment, engagement, and real-time insights.\nWapila builds education app solutions that connect learners, educators, and data seamlessly.",
+    "Turn your vision into a high-impact education app built for engagement, scale, and outcomes.\nFrom MVPs to enterprise edtech platforms, we engineer solutions that deliver measurable learning results.",
+    "Custom eLearning app development for interactive and self-paced learning.\nSupport videos, quizzes, certifications, and progress tracking.\nBuilt for web and mobile with scalable architecture."
+  ],
+  "sections": [
+    {
+      "heading": "Learning Management Platforms",
+      "paragraphs": [
+        "Scalable learning management systems built for institutions and enterprises.\nCentralize courses, users, assessments, and reporting in one platform.\nDesigned for high adoption and long-term scalability.\n."
+      ],
+      "items": [
+        "Course control",
+        "User roles",
+        "Performance tracking\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "eLearning & Course Marketplaces",
+      "paragraphs": [
+        "Custom eLearning platforms for selling and delivering digital courses.\nSupport subscriptions, certifications, and content monetization.\nBuilt for creators, institutes, and edtech businesses."
+      ],
+      "items": [
+        "Course catalogs",
+        "Secure payments",
+        "Content access\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "Virtual Classroom Solutions",
+      "paragraphs": [
+        "Interactive virtual classroom software for live and hybrid learning.\nEnable real-time classes, collaboration, and recordings.\nOptimized for stability and large-scale usage."
+      ],
+      "items": [
+        "Live sessions",
+        "Screen sharing",
+        "Session recordings\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "Mobile Learning Applications",
+      "paragraphs": [
+        "High-performance education mobile apps for iOS and Android.\nDeliver learning on-the-go with offline and sync support.\nDesigned for engagement and retention."
+      ],
+      "items": [
+        "Offline access",
+        "Push alerts",
+        "In-app learning\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "Assessment & Examination Systems",
+      "paragraphs": [
+        "Secure online examination platforms with smart evaluation tools.\nSupport quizzes, tests, grading, and analytics.\nBuilt to maintain integrity and accuracy."
+      ],
+      "items": [
+        "Auto grading",
+        "Exam security",
+        "Result analytics\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "AI-Powered Learning Intelligence",
+      "paragraphs": [
+        "Advanced AI education solutions for personalized learning paths.\nAdapt content based on learner behavior and performance.\nTurn data into measurable learning outcomes."
+      ],
+      "items": [
+        "Adaptive learning",
+        "Skill insights",
+        "Progress prediction\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "Education CRM & Admin Tools",
+      "paragraphs": [
+        "Integrated education CRM solutions for admissions and operations.\nManage leads, enrollments, and communications efficiently.\nImprove visibility across the education lifecycle."
+      ],
+      "items": [
+        "Lead management",
+        "Enrollment tracking",
+        "Automated follow-ups\nExplore Solution"
+      ]
+    },
+    {
+      "heading": "Analytics & Reporting Dashboards",
+      "paragraphs": [
+        "Actionable education analytics platforms for data-driven decisions.\nTrack learner engagement, completion, and performance.\nEnable continuous improvement at scale."
+      ],
+      "items": [
+        "Learning metrics",
+        "Custom reports",
+        "Data visualization\nExplore Solution"
+      ]
+    }
+  ],
+  "faqs": []
+}

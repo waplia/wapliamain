@@ -1,0 +1,15 @@
+{
+  "requestedSlug": "natural-language-processing-services",
+  "title": "Natural Language Processing",
+  "description": "Transform text, voice and data into business intelligence with Waplia’s Natural Language Processing services. Automate chat, analyse sentiment & extract insights",
+  "h1": "Natural Language Processing",
+  "hero": "https://waplia.com/wp-content/uploads/2026/02/hp1-2-1024x1024.png",
+  "intro": [
+    "Transform text and language data into intelligent, actionable insights with advanced natural language processing services.We build NLP solutions that understand, analyze, and generate human language at scale.From chatbots to sentiment analysis, our systems are designed for accuracy and real-world impact.",
+    "Our NLP solutions are built to understand, interpret, and generate human language with precision.\nWe work with structured and unstructured text across multiple languages and domains.\nFrom automation to deep text analytics, our models deliver actionable insights.\nEvery solution is optimized for accuracy, context, and scalability.\nYou get production-ready NLP systems aligned with real business use cases.",
+    "Our natural language processing services help you extract insights, automate workflows, and improve interactions.\nLeverage text and speech data to drive smarter, faster decisions.",
+    "We build NLP models that automatically classify and tag large volumes of text with high accuracy. These systems streamline document management, content moderation, and information routing across business workflows."
+  ],
+  "sections": [],
+  "faqs": []
+}

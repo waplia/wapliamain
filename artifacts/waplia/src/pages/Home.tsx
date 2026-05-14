@@ -1,165 +1,299 @@
-import { SEO } from "@/components/SEO";
-import { Layout } from "@/components/layout/Layout";
-import { HomeHero } from "@/components/sections/home/HomeHero";
-import { ClientMarquee } from "@/components/sections/home/ClientMarquee";
-import { WhatWeBuild } from "@/components/sections/home/WhatWeBuild";
-import { ServicesBento } from "@/components/sections/home/ServicesBento";
-import { IndustriesMarquee } from "@/components/sections/home/IndustriesMarquee";
-import { TrendingSnapScroll } from "@/components/sections/home/TrendingSnapScroll";
-import { EngagementModels } from "@/components/sections/home/EngagementModels";
-import { ProcessTimeline } from "@/components/sections/home/ProcessTimeline";
-import { TechStack } from "@/components/sections/home/TechStack";
-import { Testimonials } from "@/components/sections/home/Testimonials";
-import { AwardsStrip } from "@/components/sections/home/AwardsStrip";
-import { Parallax } from "@/components/primitives/Parallax";
-import { CaseStudiesCarousel } from "@/components/sections/home/CaseStudiesCarousel";
-import { FAQSection } from "@/components/sections/home/FAQSection";
-import { faqs } from "@/data/faqs";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { blogPosts } from "@/data/blogPosts";
-import { RevealOnScroll } from "@/components/primitives/RevealOnScroll";
-import { NewsletterForm } from "@/components/primitives/NewsletterForm";
-import heroPreload from "@/assets/images/home-hero.webp";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { SEO } from "@/components/SEO";
+import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
+import { BLOG_POSTS } from "@/data/blogIndex";
+import { PORTFOLIO } from "@/data/canonical";
+import { COMPANY } from "@/data/companyInfo";
+import { getImportedPage } from "@/lib/importedContent";
+
+const FEATURED_SERVICES = [
+  "ai-development",
+  "mobile-application-development",
+  "web-development-services",
+  "blockchain-development", // not in list -> falls back gracefully
+  "custom-software-development",
+  "ecommerce-development-services",
+  "saas-application-development",
+  "digital-marketing-services",
+];
 
 export default function Home() {
+  const featured = FEATURED_SERVICES.map((slug) =>
+    SERVICE_GROUPS.flatMap((g) => g.items).find((it) => it.slug === slug),
+  ).filter(Boolean) as { slug: string; name: string }[];
+
   return (
-    <Layout>
+    <>
       <SEO
-        title="World-Class Software Engineering"
-        description="Waplia Digital Solutions builds mobile apps, AI solutions, custom software, and scalable web platforms for ambitious startups and enterprises."
-        preloadImage={heroPreload}
-        jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://waplia.com/" },
-            ],
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            name: "Waplia Digital Solutions",
-            url: "https://waplia.com/",
-            areaServed: "Worldwide",
-            serviceType: ["Software Engineering", "Mobile App Development", "AI Development", "Cloud Architecture"],
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: f.answer },
-            })),
-          },
-        ]}
+        title="Waplia Digital Solutions — Mobile, AI, Web, Cloud & Blockchain Engineering"
+        description={`${COMPANY.legalName} builds mobile apps, AI products, custom software, eCommerce platforms and cloud solutions for ambitious teams in ${COMPANY.countriesServed}+ countries.`}
       />
 
-      <HomeHero />
-      <ClientMarquee />
-      <WhatWeBuild />
-      
-      <CaseStudiesCarousel />
-      
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 pt-32 pb-24 text-white md:pt-40 md:pb-32">
+        <div className="absolute inset-0 -z-0 opacity-40">
+          <div className="absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/30 blur-3xl" />
+          <div className="absolute top-20 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] rounded-full bg-orange-500/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-6 text-center">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300"
+          >
+            {COMPANY.regions.join(" · ")} — {COMPANY.countriesServed}+ countries
+          </motion.span>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mt-6 bg-gradient-to-br from-white via-white to-cyan-200 bg-clip-text text-5xl font-bold leading-tight text-transparent md:text-7xl"
+          >
+            {COMPANY.tagline}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mx-auto mt-7 max-w-3xl text-lg text-slate-300 md:text-xl"
+          >
+            {COMPANY.description}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-10 flex flex-wrap justify-center gap-4"
+          >
+            <Link
+              href="/contact"
+              className="rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:shadow-xl"
+            >
+              Start a project
+            </Link>
+            <Link
+              href="/services"
+              className="rounded-full border border-white/30 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              Explore services
+            </Link>
+          </motion.div>
+        </div>
+      </section>
 
-      <ServicesBento />
-      <IndustriesMarquee />
-      <TrendingSnapScroll />
-      <EngagementModels />
-      <ProcessTimeline />
-      <TechStack />
-      <Testimonials />
-      <Parallax offset={40}><AwardsStrip /></Parallax>
-      <FAQSection />
-
-      {/* Blog Highlights */}
-      <section className="py-32 bg-card border-y">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-end mb-16">
-            <RevealOnScroll>
-              <h2 className="text-4xl font-bold tracking-tight mb-4">Engineering Insights</h2>
-              <p className="text-xl text-muted-foreground">Latest from our technical blog.</p>
-            </RevealOnScroll>
-            <RevealOnScroll delay={0.2}>
-              <Link href="/blog" className="hidden md:flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all">
-                View all articles <ArrowRight className="w-5 h-5" />
-              </Link>
-            </RevealOnScroll>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogPosts.slice(0, 3).map((post, i) => (
-              <RevealOnScroll key={post.slug} delay={i * 0.1}>
-                <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full">
-                  <div className="aspect-[16/9] w-full rounded-3xl overflow-hidden bg-muted mb-6 relative">
-                    <img src={post.coverImageUrl} alt={post.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute top-4 left-4">
-                      <span className="bg-background/90 backdrop-blur-sm px-3 py-1 text-xs font-bold rounded-full border">
-                        {post.category}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground mb-4">
-                    <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {post.date}</span>
-                    <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" /> {post.readTime}</span>
-                  </div>
-                  <h3 className="font-bold text-2xl mb-3 leading-snug group-hover:text-primary transition-colors">
-                    {post.title}
+      {/* FEATURED SERVICES */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader kicker="What we do" title="End-to-end digital engineering" link={{ href: "/services", label: "All services" }} />
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {featured.map((s, i) => (
+              <motion.div
+                key={s.slug}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: i * 0.04 }}
+              >
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group block h-full rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                >
+                  <h3 className="text-lg font-semibold text-slate-900 group-hover:text-cyan-600 dark:text-white">
+                    {s.name}
                   </h3>
+                  <p className="mt-3 line-clamp-3 text-sm text-slate-600 dark:text-slate-400">
+                    {getImportedPage(s.slug)?.description?.slice(0, 140) || "Production-grade engineering for ambitious teams."}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-600">
+                    Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </span>
                 </Link>
-              </RevealOnScroll>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-card border-t">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto p-12 md:p-16 rounded-[2.5rem] border bg-background relative overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
-            <div className="grid md:grid-cols-2 gap-10 items-center relative">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4">Engineering Dispatch</div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">One sharp engineering email. Twice a month.</h3>
-                <p className="text-muted-foreground text-lg">Architectural deep-dives, AI launch postmortems, and lessons from our active client work — written by the engineers, not marketing.</p>
-              </div>
-              <div>
-                <NewsletterForm inputId="home-newsletter-email" />
-                <p className="text-xs text-muted-foreground mt-4">No spam, unsubscribe in one click. Read by 28,000+ engineering leaders.</p>
-              </div>
-            </div>
+      {/* INDUSTRIES STRIP */}
+      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader kicker="Industries" title="Domain expertise that compounds" link={{ href: "/industries", label: "All industries" }} />
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {INDUSTRIES.slice(0, 12).map((it) => (
+              <Link
+                key={it.slug}
+                href={`/industries/${it.slug}`}
+                className="rounded-xl border border-slate-200 bg-white p-4 text-center text-sm font-medium text-slate-700 transition hover:border-fuchsia-400 hover:text-fuchsia-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
+              >
+                {it.name}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Massive CTA */}
-      <section className="py-32 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary/80 animate-shimmer" style={{ background: "var(--accent-gradient)" }}></div>
-        <div className="absolute -top-1/2 -right-1/2 w-full h-full bg-white/10 blur-[100px] rounded-full"></div>
-        <div className="container mx-auto px-4 text-center max-w-4xl relative z-10">
-          <RevealOnScroll>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 text-white">Ready to build?</h2>
-            <p className="text-xl md:text-2xl text-white/80 mb-12">
-              Let's discuss your product vision and how our engineering teams can bring it to life.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact">
-                <Button size="lg" className="h-16 px-10 text-lg w-full sm:w-auto bg-white text-primary hover:bg-white/90">
-                  Contact Sales
-                </Button>
+      {/* TRENDING SOLUTIONS */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader
+            kicker="Trending Solutions"
+            title={`${TRENDING_SOLUTIONS.length}+ proven app blueprints`}
+            link={{ href: "/trending-solutions", label: "Browse all" }}
+          />
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {TRENDING_SOLUTIONS.slice(0, 15).map((it) => (
+              <Link
+                key={it.slug}
+                href={`/trending-solutions/${it.slug}`}
+                className="rounded-lg bg-gradient-to-br from-orange-50 to-fuchsia-50 px-4 py-3 text-sm font-medium text-slate-800 transition hover:from-orange-100 hover:to-fuchsia-100 dark:from-slate-900 dark:to-slate-900 dark:text-slate-200"
+              >
+                {it.name}
               </Link>
-              <Link href="/hire-developers">
-                <Button size="lg" variant="outline" className="h-16 px-10 text-lg w-full sm:w-auto border-white/30 text-white hover:bg-white/10 glass">
-                  Hire Dedicated Team
-                </Button>
-              </Link>
-            </div>
-          </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
-    </Layout>
+
+      {/* PORTFOLIO PREVIEW */}
+      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader kicker="Portfolio" title="Selected work" link={{ href: "/portfolio", label: "Full portfolio" }} />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {PORTFOLIO.slice(0, 6).map((p) => {
+              const data = getImportedPage(p.importedSlug);
+              return (
+                <Link
+                  key={p.slug}
+                  href={`/portfolio/${p.slug}`}
+                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950"
+                >
+                  {data?.hero ? (
+                    <img
+                      src={data.hero}
+                      alt={p.name}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover transition group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-fuchsia-500/10 to-cyan-500/10 text-2xl font-bold text-slate-400">
+                      {p.name}
+                    </div>
+                  )}
+                  <div className="p-5">
+                    <h3 className="text-base font-semibold group-hover:text-fuchsia-600">{p.name}</h3>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* HIRE STRIP */}
+      <section className="bg-gradient-to-br from-cyan-600 via-indigo-700 to-fuchsia-700 py-20 text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[1fr_2fr]">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] text-cyan-200">Hire Developers</span>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Hire developers across our full stack of services</h2>
+            <Link
+              href="/hire-developers"
+              className="mt-6 inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+            >
+              See engagement models
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+            {HIRE_DEVELOPERS.slice(0, 9).map((it) => (
+              <Link
+                key={it.slug}
+                href={`/hire/${it.slug}`}
+                className="rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium backdrop-blur transition hover:bg-white/20"
+              >
+                {it.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BLOG PREVIEW */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader kicker="Insights" title="From the Waplia blog" link={{ href: "/blog", label: "All articles" }} />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+              >
+                {post.hero && (
+                  <img
+                    src={post.hero}
+                    alt={post.title}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                )}
+                <div className="p-6">
+                  <h3 className="line-clamp-2 text-base font-semibold group-hover:text-cyan-600">{post.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{post.excerpt}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-gradient-to-br from-slate-950 via-fuchsia-950 to-cyan-900 py-20 text-white">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 text-center">
+          <h2 className="text-3xl font-bold md:text-5xl">Ready to build with us?</h2>
+          <p className="max-w-2xl text-lg text-slate-300">
+            Email <a href={`mailto:${COMPANY.email}`} className="text-cyan-300 underline">{COMPANY.email}</a> or call{" "}
+            <a href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`} className="text-cyan-300 underline">
+              {COMPANY.phones[0]}
+            </a>{" "}
+            to start the conversation.
+          </p>
+          <Link
+            href="/contact"
+            className="rounded-full bg-white px-8 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+          >
+            Get in touch
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SectionHeader({
+  kicker,
+  title,
+  link,
+}: {
+  kicker: string;
+  title: string;
+  link?: { href: string; label: string };
+}) {
+  return (
+    <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">{kicker}</span>
+        <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">{title}</h2>
+      </div>
+      {link && (
+        <Link href={link.href} className="text-sm font-semibold text-fuchsia-600 hover:text-fuchsia-500">
+          {link.label} →
+        </Link>
+      )}
+    </div>
   );
 }

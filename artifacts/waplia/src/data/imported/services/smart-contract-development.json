@@ -1,0 +1,23 @@
+{
+  "requestedSlug": "smart-contract-development",
+  "title": "Smart Contract Development",
+  "description": "Waplia provides secure blockchain contracts, token logic, DeFi protocols, and contract audits for smart contract development.",
+  "h1": "Smart Contract Development",
+  "hero": "https://ittech.ditsolution.net//srv/htdocs/wp-content/uploads/2024/11/ai1.png",
+  "intro": [
+    "Waplia Digital Solutions develops and distributes high-performing and fully functional smart contracts that are the core of all decentralized applications, digital assets, token economies, and Web3 platforms.\nOur smart contract development services are focused on security, transparency, immutability, and enterprise performance—ensuring that your blockchain solution autonomously includes and executes trusted logic.\nFrom token contracts, NFT minting and DeFi games, DAOs, payment automation, game logic, and cross-chain workflows, we are able to deliver fully optimized and audited smart contracts ready for deployment on the mainnet.\n  \nWe build ecosystems, not just applications to enhance, perform, optimize operational costs, and render great user experience. We ensure that your SaaS remains operational and performs optimally on the cloud from the time we deploy and throughout the support cycle.",
+    "Our smart contracts, built in Rust, Solidity, Vyper, and Go, are tailored to your needs, be they tokens, NFTs, DAOs, DeFi, Marketplaces, or enterprise workflows.",
+    "Deploy across Ethereum, Polygon, BSC, Tron, Arbitrum, Optimism, and other leading chains like Avalanche, Solana, and Arbitrum.",
+    "Our services cater to all token development needs, including utility, governance, reward tokens, and other multi-functional tokens across ERC20, ERC721, ERC1155, and BEP20 standards."
+  ],
+  "sections": [
+    {
+      "heading": "smart contract development Service | Waplia Digital Solution",
+      "paragraphs": [],
+      "items": [
+        "Smart Contract Development"
+      ]
+    }
+  ],
+  "faqs": []
+}

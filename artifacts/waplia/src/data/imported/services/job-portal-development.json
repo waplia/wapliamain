@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "job-portal-development",
+  "title": "Job Portal Development",
+  "description": "Wapila builds scalable job portals with web & mobile apps, applicant tracking, recruiter dashboards, and custom hiring platforms.",
+  "h1": "Job Portal Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-1024x1024.png",
+  "intro": [
+    "Wapila delivers enterprise-ready Job Portal Development solutions for startups, recruiters, enterprises, and staffing platforms. We build high-performance job portals that streamline hiring, improve candidate matching, and scale with demand.",
+    "At Wapila, we specialize in Job Portal Development that connects employers and candidates through intuitive, data-driven platforms.\n Our solutions handle high traffic, large job databases, and real-time applications with ease.\n We focus on conversion-focused UX, intelligent search, and robust admin controls.\n Each job portal is custom-built to match your hiring model, industry focus, and long-term growth strategy.",
+    "Launch a high-performance hiring platform designed to handle large job volumes, candidate traffic, and enterprise hiring workflows. Wapila’s Job Portal Development helps you go live faster with a secure, scalable, and future-ready foundation.",
+    "We build fully customized job portal platforms tailored to your hiring model, industry focus, and business workflows, ensuring flexible job posting, candidate management, and scalability. Each solution is designed to support high traffic, complex hiring logic, and long-term growth."
+  ],
+  "sections": [
+    {
+      "heading": "General Job Portals",
+      "paragraphs": [
+        "Multi-industry platforms that connect employers and candidates across a wide range of roles. These portals support advanced search, filters, and application workflows for mass hiring and broad reach."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Niche Job Portals",
+      "paragraphs": [
+        "Industry-specific platforms focused on targeted hiring such as IT, healthcare, education, or finance. Designed with tailored categories, skill filters, and employer branding to attract qualified candidates."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Corporate Hiring Portals",
+      "paragraphs": [
+        "Dedicated recruitment platforms for enterprises managing internal hiring at scale. Includes applicant tracking, role approvals, team collaboration, and integration with HR systems."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Recruitment Agency Portals",
+      "paragraphs": [
+        "Built for staffing and recruitment agencies managing multiple clients and job pipelines. Supports candidate pooling, client dashboards, commission tracking, and recruiter workflows."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Freelance & Gig Job Portals",
+      "paragraphs": [
+        "Platforms connecting freelancers with short-term projects and gigs. Includes profile portfolios, proposal management, ratings, and milestone-based workflows."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Campus Placement Portals",
+      "paragraphs": [
+        "Designed for universities and institutions to manage student placements. Supports employer listings, student profiles, eligibility rules, and placement analytics."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Government & Public Sector Job Portals",
+      "paragraphs": [
+        "Secure platforms for public sector hiring with compliance-ready workflows. Includes eligibility checks, document uploads, exam stages, and transparent application tracking."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based Job Portals",
+      "paragraphs": [
+        "Portals built around paid job postings, featured listings, and recruiter subscriptions. Supports recurring billing, access controls, and premium visibility for employers."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

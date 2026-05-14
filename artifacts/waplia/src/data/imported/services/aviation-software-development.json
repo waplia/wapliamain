@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "aviation-software-development",
+  "title": "Aviation Software Development",
+  "description": "Wapila offers aviation software with airline reservations, flight operations, crew management, and compliance solutions.",
+  "h1": "Aviation Software Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/Aviation-Software-Development-for-Modern-Airlines-Aviation-Businesses-1024x1024.png",
+  "intro": [
+    "Wapila delivers enterprise-grade Aviation Software Development solutions for airlines, airports, travel platforms, and aviation service providers. We build robust systems that streamline operations, enhance passenger experience, and ensure regulatory compliance. From booking engines to operations, analytics, and integrations, our platforms are built for scale and reliability. Launch secure, future-ready aviation software across web and mobile with Wapila.",
+    "At Wapila, we specialize in Aviation Software Development that simplifies complex aviation workflows and mission-critical systems.\n Our solutions support high-volume transactions, real-time data processing, and multi-system integrations.\n We focus on performance, security, and compliance with global aviation standards.\n Each solution is custom-built to match your operational model, regulatory needs, and long-term growth strategy.",
+    "Digitize aviation operations with secure, high-performance systems built for real-time data, compliance, and scale. Wapila’s Aviation Software Development delivers reliability, integration readiness, and enterprise-grade performance from day one.",
+    "We build tailor-made aviation software aligned with airline, airport, and aviation service workflows. Each solution is designed to handle complex operations, real-time data, and strict compliance requirements while remaining scalable and secure."
+  ],
+  "sections": [
+    {
+      "heading": "Airline Management Systems",
+      "paragraphs": [
+        "Comprehensive platforms to manage reservations, ticketing, pricing, ancillaries, and customer data. Built to handle high transaction volumes with seamless multi-channel distribution and integrations."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Airport Management Software",
+      "paragraphs": [
+        "Systems designed to manage airport operations including ground handling, gate allocation, resource planning, and operational coordination. Improves efficiency, visibility, and on-time performance."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Flight Operations & Dispatch Systems",
+      "paragraphs": [
+        "Software focused on flight planning, dispatch, route optimization, and operational monitoring. Built for real-time decision-making and regulatory compliance."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Crew Management & Scheduling Software",
+      "paragraphs": [
+        "Platforms to manage crew rosters, duty hours, certifications, and compliance rules. Designed to reduce operational risks and improve workforce efficiency."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Aviation ERP & Back-Office Systems",
+      "paragraphs": [
+        "Enterprise solutions covering finance, accounting, procurement, maintenance, and reporting. Provides centralized control and data-driven operational insights."
+      ],
+      "items": []
+    },
+    {
+      "heading": "MRO Management Software",
+      "paragraphs": [
+        "Systems built for maintenance, repair, and overhaul operations. Includes asset tracking, maintenance scheduling, compliance logs, and inventory control."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Aviation Analytics & BI Platforms",
+      "paragraphs": [
+        "Data-driven platforms providing insights into operations, revenue, performance, and compliance. Designed to support strategic planning and operational optimization."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Aviation Marketplace & B2B Platforms",
+      "paragraphs": [
+        "Digital platforms connecting airlines, suppliers, service providers, and partners. Supports contracts, transactions, integrations, and scalable B2B operations."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

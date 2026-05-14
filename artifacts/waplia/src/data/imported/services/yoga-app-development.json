@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "yoga-app-development",
+  "title": "Yoga App Development",
+  "description": "Wapila offers yoga app development with live classes, on-demand sessions, progress tracking, gamification, and secure wellness platforms.",
+  "h1": "Yoga App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-15-1024x1024.png",
+  "intro": [
+    "Wapila delivers scalable Yoga App Development solutions for yoga studios, wellness centers, and fitness startups. We build apps that offer guided sessions, live classes, progress tracking, and personalized wellness plans. From beginners to advanced practitioners, our platforms are designed for engagement, habit-building, and scalability. Launch a modern, responsive yoga app across iOS, Android, and web with Wapila.",
+    "At Wapila, we specialize in Yoga App Development that combines instructional content, interactive features, and performance tracking.\n Our apps provide live and on-demand sessions, personalized plans, and community engagement features.\n We focus on secure streaming, intuitive UX, and habit-building tools.\n Each solution is custom-built to match your wellness programs, audience, and long-term growth strategy.",
+    "We build fully customized yoga apps aligned with your studio programs, wellness plans, and user engagement goals.\nEach solution supports live classes, on-demand sessions, progress tracking, and habit-building features.\nDesigned for scalability, personalization, and interactive user experiences.",
+    "Our Android yoga apps provide smooth streaming, offline access, and interactive session tracking.\nOptimized for performance, usability, and high user engagement.\nIdeal for reaching a wide audience of wellness enthusiasts."
+  ],
+  "sections": [
+    {
+      "heading": "Beginner Yoga Apps",
+      "paragraphs": [
+        "Interactive apps focused on foundational poses, breathing exercises, and basic routines. Ideal for new practitioners to learn safely and build habits."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Intermediate & Advanced Yoga Apps",
+      "paragraphs": [
+        "Apps with challenging sequences, advanced techniques, and customized routines for experienced users looking to deepen practice."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Live Class Yoga Apps",
+      "paragraphs": [
+        "Platforms supporting real-time streaming of yoga sessions, live Q&A, and interactive instructor feedback for immersive experiences."
+      ],
+      "items": []
+    },
+    {
+      "heading": "On-Demand Yoga Apps",
+      "paragraphs": [
+        "Apps providing pre-recorded sessions, tutorials, and guided routines accessible anytime for flexible practice schedules."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Yoga for Kids Apps",
+      "paragraphs": [
+        "Child-friendly apps with gamified learning, easy poses, and interactive animations designed for younger audiences."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Meditation & Mindfulness Integrated Apps",
+      "paragraphs": [
+        "Apps combining yoga routines with meditation sessions, breathing exercises, and stress management modules."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based Yoga Apps",
+      "paragraphs": [
+        "Apps offering premium memberships, exclusive content, and personalized plans for recurring revenue and engagement."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Community & Social Yoga Apps",
+      "paragraphs": [
+        "Platforms enabling users to join groups, share progress, participate in challenges, and engage with instructors and peers."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "dog-walking-app-development",
+  "title": "Dog Walking App Development",
+  "description": "Expert dog walking app development for US businesses. Build secure, reliable dog walking apps with tracking & scheduling.",
+  "h1": "Dog Walking App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-21-1024x1024.png",
+  "intro": [
+    "Build reliable dog walking platforms that connect pet owners with verified walkers in real time. As a trusted dog walking app development company, Wapila creates on-demand pet care apps focused on safety, scheduling, and seamless payments.",
+    "Wapila delivers on-demand dog walking app development solutions that manage walker verification, live GPS tracking, and flexible scheduling with scalable cloud architecture. Our platforms support recurring walks, instant bookings, and secure payments—designed to grow from local neighborhoods to multi-city operations.",
+    "We offer complete dog walking app development services covering mobile platforms, backend systems, safety features, and long-term scalability.",
+    "We build high-performance Android apps for dog walking platforms with instant booking, walker discovery, live GPS tracking, and secure in-app payments. Optimized for smooth performance across devices and high daily usage."
+  ],
+  "sections": [
+    {
+      "heading": "On-Demand Dog Walking Apps",
+      "paragraphs": [
+        "Apps focused on instant walk requests with nearby walker matching. Ideal for busy pet owners needing quick, reliable walks."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Scheduled Dog Walking Apps",
+      "paragraphs": [
+        "Platforms that allow advance booking with preferred time slots and walkers. Supports predictable routines and recurring schedules."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based Dog Walking Apps",
+      "paragraphs": [
+        "Recurring walk plans with weekly or monthly billing. Improves customer retention and stable revenue for platforms."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Multi-Pet Household Apps",
+      "paragraphs": [
+        "Apps designed for households with multiple dogs. Includes pet profiles, special instructions, and bundled pricing logic."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Professional Walker Marketplace Apps",
+      "paragraphs": [
+        "Open marketplaces where verified walkers list services, set availability, and receive bookings. Includes ratings and reviews."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Pet Care Super Apps",
+      "paragraphs": [
+        "Dog walking apps combined with pet sitting, grooming, and vet visits under one platform for broader service coverage."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Luxury & Premium Dog Walking Apps",
+      "paragraphs": [
+        "Apps focused on premium services like long walks, training add-ons, and personalized care with higher pricing tiers."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Community-Based Dog Walking Apps",
+      "paragraphs": [
+        "Local community apps connecting nearby walkers and pet owners. Emphasizes trust, proximity, and neighborhood engagement."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

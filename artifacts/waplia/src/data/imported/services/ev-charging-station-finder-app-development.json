@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "ev-charging-station-finder-app-development",
+  "title": "Ev-Charging Station Finder App Development",
+  "description": "Find EV charging stations instantly with our EV charging station finder app. Real-time locations, availability & easy navigation. Download now & charge smarter!",
+  "h1": "Ev-Charging Station Finder App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/hp1-4-1024x1024.png",
+  "intro": [
+    "Wapila is a trusted EV charging station finder app development company helping mobility startups, energy providers, and enterprises build an EV charging app that delivers real-time availability, smart navigation, and seamless user experiences. Our EV charging station finder app development solutions are designed for accuracy, scalability, and faster EV adoption across iOS, Android, and cross-platform ecosystems.",
+    "As a specialized EV charging station finder app development company, Wapila builds intelligent solutions that help EV drivers locate, navigate, and access charging stations in real time. Our EV charging station finder app development services focus on live availability, charger type filtering, route-based discovery, and accurate mapping. Whether you’re launching a consumer-facing locator or an enterprise-grade EV charging app development platform, we deliver scalable solutions built for the future of electric mobility.",
+    "Whether you’re targeting individual drivers, fleets, or charging networks, our EV charging app development expertise helps you launch confidently and grow sustainably.",
+    "As a full-cycle EV charging station finder app development company, Wapila delivers robust and scalable EV charging app development solutions for EV users, charging network operators, and mobility platforms. Our services are built to support real-time data, seamless navigation, and growing EV infrastructure."
+  ],
+  "sections": [
+    {
+      "heading": "Public EV Charging Finder Apps",
+      "paragraphs": [
+        "Apps designed for everyday EV drivers to find nearby public charging stations. Includes real-time availability, pricing, and charger type details."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Private & Enterprise EV Charging Apps",
+      "paragraphs": [
+        "Internal apps for offices, campuses, and fleets to manage private charging stations. Focused on access control, usage tracking, and reporting."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Highway & Long-Distance Charging Apps",
+      "paragraphs": [
+        "Apps optimized for route-based charging discovery on highways. Helps drivers plan long journeys with charging stops in advance."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Fleet EV Charging Apps",
+      "paragraphs": [
+        "EV charging solutions built for commercial and delivery fleets. Supports vehicle scheduling, charger allocation, and usage analytics."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Smart City EV Charging Apps",
+      "paragraphs": [
+        "Integrated EV mobility app development solutions for smart cities. Combines public infrastructure data, maps, and sustainability insights."
+      ],
+      "items": []
+    },
+    {
+      "heading": "EV Charging Network Apps",
+      "paragraphs": [
+        "Apps built for charging network providers to showcase stations and onboard users. Includes branding, loyalty, and subscription features."
+      ],
+      "items": []
+    },
+    {
+      "heading": "EV Charging + Payment Apps",
+      "paragraphs": [
+        "Charging finder apps with in-app payments and wallets. Enables seamless charging, billing, and transaction history."
+      ],
+      "items": []
+    },
+    {
+      "heading": "EV Super App Charging Modules",
+      "paragraphs": [
+        "Charging station finder modules embedded into super apps. Designed for scale, high concurrency, and multi-service ecosystems."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

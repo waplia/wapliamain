@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "classified-app-development",
+  "title": "Classified App Development",
+  "description": "Wapila builds scalable classified apps with web & mobile platforms, listing management, moderation, and monetization features.",
+  "h1": "Classified App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/02/classified-app-development1-1024x1024.png",
+  "intro": [
+    "Wapila delivers high-performance Classified App Development solutions for businesses looking to build buying, selling, and listing platforms at scale.From local classifieds to multi-category marketplaces, we design systems that drive user engagement and monetization.Our platforms are built for speed, security, and seamless user experiences across web and mobile.Launch a future-ready classified app that grows with your audience and listings.",
+    "At Wapila, we specialize in Classified App Development that simplifies listing management, search, and user interactions.\nOur solutions are designed to handle high traffic, large data volumes, and real-time updates effortlessly.\nWe focus on conversion-driven UX, robust admin controls, and scalable architectures.\nWhether niche-based or multi-category, we tailor the platform to your business goals and growth roadmap.",
+    "Wapila builds scalable Classified App Development solutions for businesses launching buying, selling, and listing platforms.",
+    "We build tailor-made classified app platforms aligned with your niche, categories, and monetization goals, ensuring flexible listing flows and scalable architecture. Each solution is designed to support high traffic, advanced moderation, and future feature expansion."
+  ],
+  "sections": [
+    {
+      "heading": "General Classified Apps",
+      "paragraphs": [
+        "Multi-category platforms that allow users to buy, sell, and discover products or services across diverse listings. These apps support location-based search, filters, and user messaging, making them ideal for broad consumer marketplaces."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Real Estate Classified Apps",
+      "paragraphs": [
+        "Built for property listings including rentals, sales, and commercial spaces with advanced filters, maps, and inquiry management. Designed to handle large inventories, verified listings, and agent dashboards."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Automobile Classified Apps",
+      "paragraphs": [
+        "Focused on buying and selling cars, bikes, and commercial vehicles with rich listings, comparisons, and dealer management. These platforms support media-heavy posts, lead capture, and location-based discovery."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Job Classified Apps",
+      "paragraphs": [
+        "Designed for employers and job seekers with resume uploads, applicant tracking, and category-based search. Built to support high engagement, notifications, and recruiter tools."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Service-Based Classified Apps",
+      "paragraphs": [
+        "Platforms for local services such as repairs, tutoring, cleaning, and freelancers with inquiry flows and contact management. Optimized for lead generation and trust-based interactions."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Ecommerce-Style Classified Apps",
+      "paragraphs": [
+        "Hybrid platforms combining classifieds with direct selling and checkout features. Ideal for businesses blending listings with transactional commerce."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Niche Classified Apps",
+      "paragraphs": [
+        "Custom-built platforms targeting specific industries or communities with tailored categories and workflows. Designed to stand out with focused UX and targeted monetization."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based Classified Apps",
+      "paragraphs": [
+        "Built for premium listings, featured ads, and membership-based access. These apps support recurring payments, visibility boosts, and long-term user retention."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

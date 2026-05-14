@@ -1,0 +1,35 @@
+{
+  "requestedSlug": "government-it-solutions",
+  "title": "Government IT Solutions",
+  "description": "At Waplia Digital Solutions, we deliver advanced Government IT and GovTech solutions—including custom public-sector software, e-governance portals, citizen service platforms, automated workflow systems, and secure data management solutions. We empower government departments to go digital, improve service delivery, enhance transparency, and drive modern governance through technology.",
+  "h1": "Government IT Solutions",
+  "hero": "https://waplia.com/wp-content/uploads/2025/11/govt-it-1024x1024.png",
+  "intro": [
+    "At Waplia Digital Solutions, we assist governments in transforming their IT into innovative, secure, and citizen-oriented systems. Our focus as to Government IT Solutions is to streamline administrative tasks, increase visibility, enhance citizen participation, and facilitate interdepartmental coordination.  \n\nWe provide councils with the most advanced and pioneering systems in service delivery. Our systems include e-governance systems, smart data systems, and secure digital identity management systems. Waplia helps modernize governance by digitizing citizen records, streamlining workflows, and using automation to enable data-driven decision-making.",
+    "Eliminate bureaucracy and iron-fist administrative controls to promote the availability of services 24/7 with full accountability and accessibility.",
+    "Create digital channels for communication, service applications, and feedback for citizens and administrative departments.",
+    "Monitor and evaluate the outcomes of public policies using real-time data to streamline public resources and facilitate policy formulation."
+  ],
+  "sections": [
+    {
+      "heading": "Govermnet IT Solution and Services | Waplia Digital Solution",
+      "paragraphs": [],
+      "items": [
+        "Government IT Solutions"
+      ]
+    },
+    {
+      "heading": "FAQs on Goverment IT Solutions",
+      "paragraphs": [
+        "At Waplia Digital Solutions, we assist governments in transforming their IT into innovative, secure, and citizen-oriented systems. Our focus as to Government IT Solutions is to streamline administrative tasks, increase visibility, enhance citizen participation, and facilitate interdepartmental coordination.  \n\nWe provide councils with the most advanced and pioneering systems in service delivery. Our systems include e-governance systems, smart data systems, and secure digital identity management systems. Waplia helps modernize governance by digitizing citizen records, streamlining workflows, and using automation to enable data-driven decision-making.",
+        "Eliminate bureaucracy and iron-fist administrative controls to promote the availability of services 24/7 with full accountability and accessibility.",
+        "Create digital channels for communication, service applications, and feedback for citizens and administrative departments.",
+        "Monitor and evaluate the outcomes of public policies using real-time data to streamline public resources and facilitate policy formulation.",
+        "Create secure automated systems for identity verification, authentication, and controlled public interaction with services and programs.",
+        "Implement scalable, government-grade tailored cloud solutions for hosting, safeguarding, and storing data and protecting against cyber threats."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

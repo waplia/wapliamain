@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "loyalty-app-development",
+  "title": "Loyalty App development",
+  "description": "Waplia is a leading loyalty app development company building scalable loyalty apps with points, tiers, rewards, POS integrations .",
+  "h1": "Loyalty App development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-26-1024x1024.png",
+  "intro": [
+    "Build powerful loyalty platforms that turn customers into long-term brand advocates. As a trusted loyalty app development company, Wapila creates scalable loyalty apps for points, rewards, cashback, referrals, and tier-based programs.",
+    "Wapila delivers loyalty app development solutions that manage points, rewards, tiers, and omnichannel engagement seamlessly. Our platforms integrate with POS, ecommerce, and CRM systems to track user behavior and trigger personalized rewards. From MVP to enterprise rollout, we build loyalty apps that drive measurable business outcomes.",
+    "Build a scalable loyalty app development solution designed to boost retention, repeat purchases, and customer lifetime value.",
+    "We deliver complete loyalty app development services covering mobile platforms, backend systems, integrations, and long-term scalability."
+  ],
+  "sections": [
+    {
+      "heading": "Points-Based Loyalty Apps",
+      "paragraphs": [
+        "Customers earn points for purchases and actions, which can be redeemed for rewards. Simple logic and clear value drive high adoption and repeat usage."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Tier-Based Loyalty Apps",
+      "paragraphs": [
+        "Users move across tiers based on spending or engagement. Higher tiers unlock exclusive rewards, benefits, and experiences to increase lifetime value."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Cashback & Wallet-Based Loyalty Apps",
+      "paragraphs": [
+        "Apps that offer instant or delayed cashback credited to in-app wallets. Encourages frequent transactions and faster repeat purchases."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Referral & Gamified Loyalty Apps",
+      "paragraphs": [
+        "Reward users for referrals, challenges, and achievements. Gamification mechanics increase engagement and organic user acquisition."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Retail & POS-Integrated Loyalty Apps",
+      "paragraphs": [
+        "Loyalty platforms tightly integrated with POS and offline systems. Enables seamless reward tracking across in-store and digital purchases."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based Loyalty Apps",
+      "paragraphs": [
+        "Premium loyalty programs with paid memberships offering exclusive perks, discounts, and priority access. Generates predictable recurring revenue."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Enterprise & Franchise Loyalty Apps",
+      "paragraphs": [
+        "Apps designed for multi-brand or franchise networks. Centralized rules with location-level flexibility support large-scale operations."
+      ],
+      "items": []
+    },
+    {
+      "heading": "AI-Powered Loyalty Apps",
+      "paragraphs": [
+        "Advanced loyalty platforms using AI for personalized rewards, predictive offers, and customer behavior insights to maximize retention."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

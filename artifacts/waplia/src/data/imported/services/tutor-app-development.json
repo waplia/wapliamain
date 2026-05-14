@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "tutor-app-development",
+  "title": "Tutor App Development",
+  "description": "Wapila builds scalable tutor apps with live classes, scheduling, secure payments, and analytics-driven learning.",
+  "h1": "Tutor App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-1-1024x1024.png",
+  "intro": [
+    "Build a smart, scalable tutoring platform that connects students with qualified tutors through seamless scheduling, live sessions, and secure payments. Wapila delivers high-performance Tutor App Development solutions for edtech startups, institutes, and learning marketplaces. From tutor discovery to class management and progress tracking, we engineer every flow for clarity, engagement, and learning outcomes. Launch a modern tutor app designed to scale students, subjects, and sessions across web and mobile.",
+    "Wapila builds tutor apps that simplify learning management while keeping students engaged and tutors productive. Our platforms support live classes, flexible scheduling, and performance insights with rock-solid reliability.\nWhether you’re launching a 1:1 tutoring app, group learning platform, or subject-specific marketplace, we focus on UX, retention, and measurable results.\nEvery solution is engineered to scale users, sessions, and content while maintaining speed, security, and learning quality.",
+    "Turn learning into a scalable digital platform with our expert Tutor App Development services built for live classes, flexible scheduling, and retention.",
+    "Build a tailored tutoring platform aligned with your subjects, learning models, and monetization. We develop custom flows for tutor onboarding, student matching, class scheduling, and progress tracking with a scalable backend."
+  ],
+  "sections": [
+    {
+      "heading": "Tutor Booking App",
+      "paragraphs": [
+        "Enable students to book personalized one-on-one sessions with tutors based on subject, availability, and budget."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Group Tutoring & Live Class App",
+      "paragraphs": [
+        "Support batch classes, live lectures, and interactive group learning with attendance and recordings."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subject-Specific Tutor App",
+      "paragraphs": [
+        "Build focused apps for math, science, coding, languages, or exam prep with tailored learning flows."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Marketplace Tutor App",
+      "paragraphs": [
+        "Connect multiple tutors and students on one platform with ratings, reviews, and commission models."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Kids & School Tutor App",
+      "paragraphs": [
+        "Design parent-friendly apps with child profiles, safety controls, progress reports, and reminders."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Test Prep & Exam Tutor App",
+      "paragraphs": [
+        "Support competitive exam preparation with mock tests, analytics, and performance tracking."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Corporate & Professional Tutor App",
+      "paragraphs": [
+        "Enable skill development, certifications, and enterprise learning with reporting and admin controls."
+      ],
+      "items": []
+    },
+    {
+      "heading": "AI-Assisted Tutor App",
+      "paragraphs": [
+        "Enhance learning with AI recommendations, adaptive content, and smart progress insights."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

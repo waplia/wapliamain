@@ -1,0 +1,104 @@
+{
+  "requestedSlug": "automotive-app-development",
+  "title": "Automotive App Development Company",
+  "description": "Wapila is a leading automotive app development company building connected car, EV, fleet, and AI-powered mobility solutions.",
+  "h1": "Automotive App Development Company",
+  "hero": "https://waplia.com/wp-content/uploads/2026/02/Automotive-App-Development-for-Connected-Intelligent-Mobility-1024x1024.png",
+  "intro": [
+    "We build next-generation automotive apps that power connected vehicles, smart mobility, and digital automotive ecosystems.From vehicle management platforms to AI-driven automotive solutions, our apps are built for performance, scale, and security.Trusted by startups and enterprises to drive innovation across the automotive value chain.",
+    "The automotive industry is rapidly evolving toward connected, intelligent, and software-driven mobility. Our Automotive App Development services help OEMs, startups, and mobility platforms build scalable digital solutions that enhance vehicle intelligence, customer experience, and operational efficiency. From connected car apps to fleet and mobility platforms, we deliver secure, high-performance automotive applications built for the future of transportation.",
+    "Build connected, intelligent, and scalable mobility solutions with a trusted Automotive App Development partner.\nWe help automotive brands innovate faster while ensuring performance, security, and long-term scalability.",
+    "Build intelligent apps that connect vehicles with drivers in real time.\nEnable remote control, diagnostics, and in-car digital experiences."
+  ],
+  "sections": [
+    {
+      "heading": "Connected Vehicle Platforms",
+      "paragraphs": [
+        "Enable real-time connectivity between vehicles, drivers, and cloud systems.\nImprove driving experience with intelligent controls and insights.\nBuilt for performance, security, and scalability."
+      ],
+      "items": [
+        "Vehicle connectivity",
+        "Remote controls",
+        "Live diagnostics\nView Solution"
+      ]
+    },
+    {
+      "heading": "Fleet & Logistics Management Systems",
+      "paragraphs": [
+        "Centralize fleet operations with real-time tracking and analytics.\nOptimize routes, fuel usage, and vehicle utilization.\nDesigned for enterprise-scale mobility operations."
+      ],
+      "items": [
+        "Fleet tracking",
+        "Route optimization",
+        "Cost analytics\nView Solution"
+      ]
+    },
+    {
+      "heading": "EV Management & Charging Apps",
+      "paragraphs": [
+        "Support electric vehicle monitoring and charging workflows.\nEnable charging station discovery, payments, and energy insights.\nOptimized for next-gen EV ecosystems."
+      ],
+      "items": [
+        "EV monitoring",
+        "Charging access",
+        "Energy analytics\nView Solution"
+      ]
+    },
+    {
+      "heading": "Vehicle Telematics & Tracking Solutions",
+      "paragraphs": [
+        "Collect and analyze vehicle data for smarter decisions.\nImprove safety, maintenance, and operational efficiency.\nIntegrated with IoT and telematics hardware."
+      ],
+      "items": [
+        "GPS tracking",
+        "Performance data",
+        "Predictive alerts\nView Solution"
+      ]
+    },
+    {
+      "heading": "Automotive Marketplaces & Platforms",
+      "paragraphs": [
+        "Build digital platforms for vehicle sales, rentals, and subscriptions.\nSupport buyers, sellers, and dealers in one ecosystem.\nScalable architecture for growing automotive businesses."
+      ],
+      "items": [
+        "Vehicle listings",
+        "Secure payments",
+        "User management\nView Solution"
+      ]
+    },
+    {
+      "heading": "Predictive Maintenance Systems",
+      "paragraphs": [
+        "Prevent breakdowns with data-driven maintenance intelligence.\nAnalyze vehicle health to reduce downtime and costs.\nBuilt using AI and real-time analytics."
+      ],
+      "items": [
+        "Failure prediction",
+        "Maintenance alerts",
+        "Cost reduction\nView Solution"
+      ]
+    },
+    {
+      "heading": "In-Car Infotainment Applications",
+      "paragraphs": [
+        "Deliver rich digital experiences inside vehicles.\nIntegrate navigation, media, and smart assistant features.\nDesigned for safety and usability."
+      ],
+      "items": [
+        "Navigation systems",
+        "Media controls",
+        "Voice assistants\nView Solution"
+      ]
+    },
+    {
+      "heading": "AI-Driven Driver Analytics",
+      "paragraphs": [
+        "Connect asset tracking with ERP, CRM, and finance systems.\nEnsure smooth data flow across your digital ecosystem.\nCustom APIs for future expansion."
+      ],
+      "items": [
+        "Driver scoring",
+        "Risk detection",
+        "Behavior insights\nView Solution"
+      ]
+    }
+  ],
+  "faqs": []
+}

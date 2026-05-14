@@ -1,0 +1,35 @@
+{
+  "requestedSlug": "em_portfolios/business-card-design-6",
+  "title": "APITxT",
+  "description": "Portfolio Information Client: APITxT Industry: Communication & SaaS Website: www.apitxt.com Developed By: Waplia Digital Solution",
+  "h1": "APITxT",
+  "hero": "https://waplia.com/wp-content/uploads/2025/01/aptxt-.jpg",
+  "intro": [
+    "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.",
+    "APITxT is an advanced enterprise messaging platform that enables businesses to communicate faster, smarter, and more securely.\n The platform offers SMS, voice, WhatsApp, and virtual number services under one dashboard—empowering organizations to manage all their customer interactions from a single place.",
+    "Waplia Digital Solution designed and developed this project from scratch, ensuring it is powerful, scalable, and user-friendly for both startups and large enterprises.",
+    "Complete Web Platform Development – Built a modern, responsive platform with a clean UX/UI design."
+  ],
+  "sections": [
+    {
+      "heading": "APITxT - Waplia Digital Solution",
+      "paragraphs": [],
+      "items": [
+        "APITxT"
+      ]
+    },
+    {
+      "heading": "APITxT",
+      "paragraphs": [
+        "Industry: Communication & SaaS",
+        "Developed By: Waplia Digital Solution",
+        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.",
+        "APITxT is an advanced enterprise messaging platform that enables businesses to communicate faster, smarter, and more securely.\n The platform offers SMS, voice, WhatsApp, and virtual number services under one dashboard—empowering organizations to manage all their customer interactions from a single place.",
+        "Waplia Digital Solution designed and developed this project from scratch, ensuring it is powerful, scalable, and user-friendly for both startups and large enterprises.",
+        "Complete Web Platform Development – Built a modern, responsive platform with a clean UX/UI design."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

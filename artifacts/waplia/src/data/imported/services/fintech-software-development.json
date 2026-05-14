@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "fintech-software-development",
+  "title": "Fintech Software Development",
+  "description": "Wapila is a leading fintech software development company building secure, scalable financial platforms for payments, banking, lending .",
+  "h1": "Fintech Software Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-33-1024x1024.png",
+  "intro": [
+    "Build advanced financial platforms designed for payments, lending, banking, investments, and digital wallets. As a trusted fintech software development company, Wapila creates secure, scalable, and regulatory-compliant fintech software tailored to your business needs.",
+    "Wapila delivers custom fintech software development solutions that manage transactions, risk, reporting, and integrations with regulatory frameworks. Our platforms support payments, lending, investments, and wallets with high security, scalability, and reliability for startups, enterprises, and financial institutions.",
+    "We offer complete fintech software development services covering mobile platforms, backend systems, security, compliance, and scalable architecture.",
+    "We build high-performance Android fintech apps optimized for payments, digital banking, lending, and investments. Secure authentication, fast processing, and regulatory compliance ensure reliability across devices."
+  ],
+  "sections": [
+    {
+      "heading": "Digital Banking Platforms",
+      "paragraphs": [
+        "Apps for account management, transfers, and statements with high security, compliance, and real-time transaction updates."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Payment & Wallet Platforms",
+      "paragraphs": [
+        "Secure solutions for peer-to-peer, merchant, and online payments with multiple payment options and instant processing."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Lending & Credit Platforms",
+      "paragraphs": [
+        "Software for personal, SME, and enterprise lending including risk assessment, approvals, disbursement, and repayment tracking."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Investment & Trading Platforms",
+      "paragraphs": [
+        "Platforms for stocks, mutual funds, crypto, and other instruments with portfolio tracking, trading engines, and analytics dashboards."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Insurance & Insurtech Platforms",
+      "paragraphs": [
+        "Solutions for policy management, claims processing, and premium payments with compliance and automation features."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Neobanking & Challenger Bank Platforms",
+      "paragraphs": [
+        "Modern digital-only banking solutions with core banking integration, KYC, AML compliance, and seamless user experience."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Fintech for Enterprises",
+      "paragraphs": [
+        "Custom financial software for businesses to manage payroll, invoicing, accounts receivable, and expense management."
+      ],
+      "items": []
+    },
+    {
+      "heading": "AI-Powered Fintech Solutions",
+      "paragraphs": [
+        "Platforms using AI for fraud detection, credit scoring, transaction analytics, and personalized financial recommendations."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

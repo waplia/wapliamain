@@ -1,0 +1,104 @@
+{
+  "requestedSlug": "healthcare-app-development",
+  "title": "Healthcare App Development Company",
+  "description": "Wapila is a leading healthcare app development company delivering secure, compliant, and scalable digital health solutions.",
+  "h1": "Healthcare App Development Company",
+  "hero": "https://waplia.com/wp-content/uploads/2026/02/Healthcare-App-Development-for-Secure-Scalable-Digital-Care-1024x1024.png",
+  "intro": [
+    "We build high-performance healthcare apps that simplify patient care, streamline operations, and ensure compliance.From HIPAA-compliant mobile apps to AI-powered care platforms, our solutions are built for scale and reliability.Trusted by startups and enterprises to deliver secure, future-ready digital health experiences.",
+    "Healthcare is rapidly shifting toward digital-first experiences. Our Healthcare App Development services help providers modernize care delivery, improve patient engagement, and optimize clinical workflows. We build secure, compliant, and scalable applications tailored for hospitals, clinics, healthtech startups, and enterprises. From patient-facing mobile apps to complex backend systems, we design solutions that support better outcomes, operational efficiency, and long-term growth in the digital healthcare ecosystem.",
+    "Launch secure, compliant, and scalable healthcare apps designed for real-world clinical and patient needs.\nOur Healthcare App Development team helps you move faster while meeting industry regulations and growth goals.",
+    "We build intuitive iOS and Android healthcare apps for patients, doctors, and caregivers.\nDesigned for high usability, performance, and regulatory compliance across devices."
+  ],
+  "sections": [
+    {
+      "heading": "Patient Engagement Platforms",
+      "paragraphs": [
+        "Empower patients with seamless access to appointments, records, and care plans.\nDesigned to improve adherence, communication, and satisfaction across devices.\nBuilt for scale, security, and long-term engagement."
+      ],
+      "items": [
+        "Patient portals",
+        "Care reminders",
+        "Health insights\nView Solution"
+      ]
+    },
+    {
+      "heading": "Telemedicine & Virtual Care",
+      "paragraphs": [
+        "Deliver secure video consultations and remote care experiences.\nIntegrated scheduling, payments, and clinical workflows for efficiency.\nOptimized for high availability and compliance."
+      ],
+      "items": [
+        "Video consults",
+        "Remote diagnosis",
+        "Secure messaging\nView Solution"
+      ]
+    },
+    {
+      "heading": "Remote Patient Monitoring",
+      "paragraphs": [
+        "Track patient vitals and health data in real time.\nEnable proactive care with alerts, dashboards, and analytics.\nIntegrated with IoT devices and wearables."
+      ],
+      "items": [
+        "Vital tracking",
+        "Smart alerts",
+        "Device integration\nView Solution"
+      ]
+    },
+    {
+      "heading": "EHR & EMR Systems",
+      "paragraphs": [
+        "Custom-built electronic health record platforms for providers.\nStreamline documentation, data access, and interoperability.\nDesigned to meet strict regulatory standards."
+      ],
+      "items": [
+        "Clinical records",
+        "Data interoperability",
+        "Workflow automation\nView Solution"
+      ]
+    },
+    {
+      "heading": "Healthcare Analytics & Dashboards",
+      "paragraphs": [
+        "Turn healthcare data into actionable insights.\nEnable better decisions with real-time reporting and visualization.\nBuilt for performance and scalability."
+      ],
+      "items": [
+        "Real-time analytics",
+        "Clinical insights",
+        "Performance tracking\nView Solution"
+      ]
+    },
+    {
+      "heading": "AI-Driven Clinical Tools",
+      "paragraphs": [
+        "Leverage AI for diagnostics, predictions, and automation.\nReduce manual workload and improve care accuracy.\nBuilt using secure, explainable AI models."
+      ],
+      "items": [
+        "Predictive analysis",
+        "Clinical automation",
+        "Smart recommendations\nView Solution"
+      ]
+    },
+    {
+      "heading": "Pharmacy & Medicine Delivery Apps",
+      "paragraphs": [
+        "Enable digital prescriptions and medicine ordering workflows.\nIntegrate pharmacies, logistics, and payments seamlessly.\nOptimized for speed, accuracy, and compliance."
+      ],
+      "items": [
+        "ePrescriptions",
+        "Order tracking",
+        "Secure payments\nView Solution"
+      ]
+    },
+    {
+      "heading": "Healthcare Admin & Operations Systems",
+      "paragraphs": [
+        "Centralize hospital and clinic operations in one platform.\nManage staff, resources, and compliance with ease.\nDesigned for enterprise-scale healthcare organizations."
+      ],
+      "items": [
+        "Resource management",
+        "Admin automation",
+        "Compliance control\nView Solution"
+      ]
+    }
+  ],
+  "faqs": []
+}

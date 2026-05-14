@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "salon-app-development",
+  "title": "Salon App Development",
+  "description": "Wapila builds salon apps with booking, staff scheduling, payments, and customer management for salons and spas.",
+  "h1": "Salon App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/Salon-App-Development-for-Modern-Beauty-Wellness-Businesses-1024x1024.png",
+  "intro": [
+    "Wapila delivers scalable Salon App Development solutions for salons, spas, and beauty service providers. We build platforms that simplify appointment booking, staff scheduling, and customer engagement. From single-location salons to multi-branch beauty brands, our systems are designed for growth and automation. Launch a high-performance salon app across web and mobile with Wapila.",
+    "At Wapila, we specialize in Salon App Development that streamlines bookings, payments, and service management.\n Our platforms reduce no-shows, improve staff utilization, and enhance customer experience.\n We focus on conversion-driven UX, real-time availability, and secure transactions.\n Each solution is custom-built to match your service model, brand identity, and long-term expansion plans.",
+    "Create a seamless digital experience for clients while optimizing staff schedules and daily operations. Wapila’s Salon App Development delivers a scalable, conversion-focused solution built for growth.",
+    "We build tailor-made salon apps aligned with your service offerings, pricing models, and operational workflows.\nEach solution supports appointment booking, staff management, and customer engagement in one platform.\nDesigned for scalability, automation, and long-term business growth."
+  ],
+  "sections": [
+    {
+      "heading": "Single Salon Booking Apps",
+      "paragraphs": [
+        "Built for individual salons to manage appointments, services, staff schedules, and payments in one centralized platform. Ideal for independent salons looking to digitize daily operations."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Multi-Branch Salon Apps",
+      "paragraphs": [
+        "Designed for salon chains operating across multiple locations with centralized admin control. Supports branch-wise scheduling, pricing, staff management, and performance tracking."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Salon & Spa Management Apps",
+      "paragraphs": [
+        "Comprehensive platforms for salons offering spa and wellness services. Includes package management, therapist allocation, and service duration handling for complex bookings."
+      ],
+      "items": []
+    },
+    {
+      "heading": "On-Demand Beauty Service Apps",
+      "paragraphs": [
+        "Built for businesses offering home-service beauty appointments. Supports location-based bookings, professional assignment, travel time management, and real-time tracking."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Appointment-Only Salon Apps",
+      "paragraphs": [
+        "Focused on advance booking models to reduce wait times and no-shows. Includes smart scheduling, reminders, and cancellation policies."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based Salon Apps",
+      "paragraphs": [
+        "Designed for salons offering monthly or yearly service packages. Supports recurring billing, usage tracking, and member-exclusive benefits."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Marketplace Salon Apps",
+      "paragraphs": [
+        "Aggregates multiple salons and professionals on one platform. Includes vendor onboarding, commission management, and customer reviews."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Luxury & Premium Salon Apps",
+      "paragraphs": [
+        "Built for high-end salons with premium UX, concierge-style booking, personalized recommendations, and brand-focused experiences."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

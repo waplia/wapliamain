@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "agtech-solution-development",
+  "title": "Agtech Solutions Development",
+  "description": "Wapila offers scalable agtech solutions with farm management, agri marketplaces, AI analytics, and smart platforms for agri businesses.",
+  "h1": "Agtech Solutions Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-16-1024x1024.png",
+  "intro": [
+    "Wapila delivers advanced Agtech Solutions designed to modernize farming, agribusiness operations, and agricultural supply chains. We build digital platforms that improve productivity, optimize resources, and enable data-driven decision-making. From farm management to agri-marketplaces and analytics, our solutions are built for scale and impact. Transform traditional agriculture into a technology-powered ecosystem with Wapila.",
+    "At Wapila, we specialize in Agtech Solutions that connect farmers, suppliers, distributors, and agribusinesses through intelligent systems.\n Our platforms enable better crop planning, resource management, and market access using real-time data and automation.\n We focus on scalability, usability, and integration with modern technologies like AI, IoT, and analytics.\n Each solution is custom-built to match regional farming practices, business goals, and long-term agricultural growth.",
+    "Digitize farming operations, supply chains, and agribusiness workflows with scalable technology solutions.",
+    "We build tailor-made agtech software aligned with your farming model, crop cycles, and operational workflows.\nEach solution is designed to support data-driven decisions, automation, and scalability.\nIdeal for agribusinesses, startups, and enterprise agriculture platforms."
+  ],
+  "sections": [
+    {
+      "heading": "Farm Management Platforms",
+      "paragraphs": [
+        "Comprehensive systems to manage crops, fields, inputs, labor, and yields in one place. These platforms provide real-time insights, planning tools, and reports to optimize farm performance and reduce costs."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Precision Agriculture Solutions",
+      "paragraphs": [
+        "Technology-driven platforms using data, analytics, and sensors to optimize irrigation, fertilization, and crop health. Designed to improve yields, minimize resource waste, and support sustainable farming practices."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Agri Marketplace Platforms",
+      "paragraphs": [
+        "Digital marketplaces connecting farmers with buyers, suppliers, and distributors. These solutions enable price discovery, order management, payments, and logistics to improve market access and transparency."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Supply Chain & Logistics Systems",
+      "paragraphs": [
+        "End-to-end solutions to track produce from farm to market. Includes inventory management, traceability, cold-chain monitoring, and delivery coordination for reduced losses and better quality control."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Livestock Management Systems",
+      "paragraphs": [
+        "Platforms designed to manage animal health, feeding schedules, breeding, and productivity. Supports data tracking, alerts, and analytics to improve livestock outcomes and operational efficiency."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Crop Advisory & Analytics Platforms",
+      "paragraphs": [
+        "Data-driven advisory systems offering crop recommendations, pest alerts, and weather-based insights. Built to help farmers make informed decisions throughout the crop lifecycle."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Agri Finance & Insurance Platforms",
+      "paragraphs": [
+        "Solutions enabling access to credit, insurance, and subsidies for farmers and agribusinesses. Includes eligibility checks, applications, tracking, and integrations with financial institutions."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Sustainability & Compliance Solutions",
+      "paragraphs": [
+        "Platforms focused on sustainability tracking, compliance reporting, and carbon footprint analysis. Designed to support regulatory requirements and responsible agricultural practices."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

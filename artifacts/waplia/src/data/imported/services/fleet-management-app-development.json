@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "fleet-management-app-development",
+  "title": "Fleet Management App Development",
+  "description": "Build a secure fleet management app designed for your operations. Monitor drivers, cut costs & maximize productivity. Get a demo today!",
+  "h1": "Fleet Management App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/02/Fleet-Management-App-Development1-1024x1024.png",
+  "intro": [
+    "Wapila is a reliable fleet management app development company helping logistics providers, transport businesses, and enterprises build a fleet management app that improves visibility, efficiency, and control. From real-time vehicle tracking to AI-powered analytics, we deliver custom fleet management app development solutions designed to reduce costs, optimize routes, and scale operations across mobile platforms.",
+    "As an experienced fleet management app development company, Wapila builds intelligent platforms that centralize vehicle data, driver activity, and operational insights. Our fleet management app development services focus on real-time GPS tracking, telematics integration, maintenance automation, and performance analytics. Whether you need a logistics-focused system or enterprise-grade vehicle fleet management software, we design secure, scalable solutions built for growth.",
+    "Our fleet management mobile app development solutions help businesses improve safety, compliance, and operational efficiency through data-driven decision-making.",
+    "As a full-cycle fleet management app development company, we offer robust fleet management app development services that address real-world operational challenges. Our solutions are built to support growing fleets, complex logistics, and data-heavy environments with reliability and performance."
+  ],
+  "sections": [
+    {
+      "heading": "Logistics & Delivery Fleet Apps",
+      "paragraphs": [
+        "Built for last-mile and long-haul operations with real-time tracking, delivery status, and route optimization. Designed to reduce delays and improve on-time performance."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Taxi & Ride-Hailing Fleet Apps",
+      "paragraphs": [
+        "Fleet-focused platforms for managing drivers, vehicles, and trips in real time. Includes dispatching, tracking, and performance monitoring."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Enterprise Vehicle Fleet Apps",
+      "paragraphs": [
+        "Internal vehicle fleet management software for corporates managing large vehicle pools. Focused on compliance, reporting, and cost optimization."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Construction & Heavy Equipment Fleet Apps",
+      "paragraphs": [
+        "Construction & Heavy Equipment Fleet Apps\n Track heavy machinery, usage hours, and maintenance schedules. Ideal for improving asset utilization and preventing downtime."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Rental & Leasing Fleet Apps",
+      "paragraphs": [
+        "Apps for vehicle rental businesses with booking, availability tracking, and maintenance automation. Built for smooth operations and customer experience."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Cold Chain & Refrigerated Fleet Apps",
+      "paragraphs": [
+        "Monitor temperature, location, and compliance in real time. Designed for food, pharma, and sensitive goods transport."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Public Transport Fleet Apps",
+      "paragraphs": [
+        "Fleet monitoring solutions for buses and public transport systems. Includes live tracking, route adherence, and performance analytics."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Electric Vehicle Fleet Apps",
+      "paragraphs": [
+        "EV-focused fleet management app development with battery monitoring, charging status, and energy optimization features."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "doctor-appointment-app-development",
+  "title": "Doctor Appointment App Development",
+  "description": "Secure doctor appointment app with scheduling, teleconsultation, EHR integration, and payments. Custom healthcare app development services.",
+  "h1": "Doctor Appointment App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/HP1-4-1024x1024.png",
+  "intro": [
+    "At Wapila, we specialize in Doctor Appointment App Development that helps healthcare providers and patients connect seamlessly. As a trusted Doctor Appointment App Development Company, we build secure, user-friendly, and scalable applications for clinics, hospitals, and healthcare startups. Our Doctor Appointment App Development Services enable easy scheduling, real-time availability, and digital patient management. From simple booking apps to full-featured telemedicine platforms, we deliver healthcare solutions built for reliability and compliance.",
+    "Wapila is a leading Doctor Appointment App Development Company delivering secure and scalable healthcare solutions. Our Doctor Appointment App Development Services are designed to simplify appointment scheduling, patient management, and doctor availability tracking. We build custom doctor appointment apps that improve patient experience while optimizing clinical workflows. From private clinics to large hospitals, our solutions support efficient, compliant, and user-friendly healthcare delivery.",
+    "Partner with Wapila for secure and compliant doctor appointment app development.",
+    "We deliver custom doctor appointment app development tailored to your clinic or hospital workflows. Each app is designed for ease of use, scalability, and security. This ensures smooth scheduling and better patient engagement."
+  ],
+  "sections": [
+    {
+      "heading": "Clinic Appointment Booking App",
+      "paragraphs": [
+        "We develop clinic appointment booking apps that allow patients to schedule visits easily. These apps manage doctor availability and patient queues efficiently. Ideal for small and mid-sized clinics."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Hospital Appointment Management App",
+      "paragraphs": [
+        "Our hospital appointment app development solutions support multi-department scheduling. They streamline patient flow and reduce wait times. Built for scalability and complex hospital workflows."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Telemedicine Appointment App",
+      "paragraphs": [
+        "We create telemedicine appointment apps that enable virtual consultations. Features include video calls, chat, and digital prescriptions. Perfect for remote and hybrid healthcare services."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Doctor Marketplace App",
+      "paragraphs": [
+        "Our doctor marketplace app development connects patients with multiple specialists. Includes search, filters, reviews, and instant booking. Ideal for healthcare aggregator platforms."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Specialist Consultation App",
+      "paragraphs": [
+        "We build apps focused on specific specialties like cardiology or dermatology. These specialist appointment apps offer targeted features and workflows. Designed for focused care delivery."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Corporate Healthcare Appointment App",
+      "paragraphs": [
+        "Our corporate healthcare apps manage employee health appointments. Includes reporting and HR integrations. Suitable for enterprise wellness programs."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Home Healthcare Appointment App",
+      "paragraphs": [
+        "We develop home healthcare appointment apps for home visits and nursing services. Features include location tracking and scheduling. Improves service efficiency and patient comfort."
+      ],
+      "items": []
+    },
+    {
+      "heading": "SaaS Doctor Appointment Platform",
+      "paragraphs": [
+        "Our SaaS doctor appointment app development solutions support subscription-based healthcare platforms. Built for multi-tenant use and cloud scalability. Ideal for healthcare startups and providers."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

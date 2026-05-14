@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "utility-app-development",
+  "title": "Utility App Development",
+  "description": "Wapila is a leading utility app development company building scalable, high-performance apps with offline support, automation .",
+  "h1": "Utility App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-24-1024x1024.png",
+  "intro": [
+    "Build high-utility mobile applications designed to simplify tasks, improve productivity, and deliver consistent user value. As a trusted utility app development company, Wapila creates fast, reliable, and scalable utility apps for consumers and enterprises.",
+    "Wapila delivers custom utility app development solutions that focus on lightweight architecture, fast execution, and intuitive workflows. From productivity tools and system utilities to smart automation apps, our platforms are optimized for low resource usage, high stability, and long-term user retention at scale.",
+    "We offer complete utility app development services covering mobile platforms, backend systems, performance optimization, and long-term scalability.",
+    "We offer complete utility app development services covering mobile platforms, backend systems, performance optimization, and long-term scalability."
+  ],
+  "sections": [
+    {
+      "heading": "Productivity Utility Apps",
+      "paragraphs": [
+        "Apps designed for task management, reminders, note-taking, and time tracking. Focused on simplicity, speed, and everyday usability."
+      ],
+      "items": []
+    },
+    {
+      "heading": "System & Device Utility Apps",
+      "paragraphs": [
+        "Utilities for storage management, device monitoring, battery optimization, and system diagnostics. Built for low resource usage and background stability."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Scanner & Converter Utility Apps",
+      "paragraphs": [
+        "Apps for document scanning, QR/barcode scanning, file conversion, and compression. Optimized for accuracy, speed, and offline support."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Security & Privacy Utility Apps",
+      "paragraphs": [
+        "Utilities focused on app locking, data protection, VPN, and permission management. Built with strong encryption and compliance standards."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Smart Automation Utility Apps",
+      "paragraphs": [
+        "Apps that automate repetitive tasks using rules, triggers, and workflows. Includes scheduling, alerts, and system integrations."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Finance & Calculator Utility Apps",
+      "paragraphs": [
+        "Tools like calculators, converters, budget trackers, and financial utilities. Designed for precision and real-time calculations."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Health & Monitoring Utility Apps",
+      "paragraphs": [
+        "Apps for tracking vitals, habits, or device-linked metrics. Built for continuous usage and reliable data sync."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Custom Enterprise Utility Apps",
+      "paragraphs": [
+        "Internal tools for businesses to manage workflows, monitoring, and reporting. Designed for scalability, security, and integration with enterprise systems."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}

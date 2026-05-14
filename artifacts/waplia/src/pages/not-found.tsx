@@ -1,11 +1,10 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 
 export default function NotFound() {
   return (
-    <Layout>
+    <>
       <SEO title="Page not found" description="The page you're looking for doesn't exist." />
       <section className="min-h-[70vh] flex items-center justify-center px-4 py-32">
         <div className="max-w-xl text-center">
@@ -26,6 +25,6 @@ export default function NotFound() {
           </div>
         </div>
       </section>
-    </Layout>
+    </>
   );
 }

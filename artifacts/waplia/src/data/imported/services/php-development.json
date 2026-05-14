@@ -1,0 +1,43 @@
+{
+  "requestedSlug": "php-development",
+  "title": "PHP Development Company",
+  "description": "Wapila provides PHP Development services for secure, scalable, and high-performance web applications. Build dynamic, maintainable, and enterprise-ready platforms with PHP.",
+  "h1": "PHP Development Company",
+  "hero": "https://waplia.com/wp-content/uploads/2026/01/Custom-PHP-Development.png",
+  "intro": [
+    "We offer end-to-end PHP Development solutions to build secure, high-performance web applications.From dynamic websites to enterprise platforms, our PHP expertise ensures robust, maintainable, and scalable systems.Trusted by startups and enterprises to deliver reliable, feature-rich digital products.",
+    "Our PHP Development approach focuses on performance, security, and scalability.\nWe build backend systems, APIs, and dynamic web applications that handle complex workflows and high traffic efficiently.\nOptimized for maintainability, integration, and long-term growth.\nThe result is a robust, production-ready platform built to scale with your business.",
+    "Launch secure, high-performance web applications tailored to your business needs.\nEngineered for speed, reliability, and future growth.",
+    "Tailored PHP Development solutions built to match your business workflows.\nOptimized for performance, scalability, and maintainability.\nIdeal for startups and enterprise web applications."
+  ],
+  "sections": [
+    {
+      "heading": "Our PHP Development Portfolio",
+      "paragraphs": [
+        "We offer end-to-end PHP Development solutions to build secure, high-performance web applications.From dynamic websites to enterprise platforms, our PHP expertise ensures robust, maintainable, and scalable systems.Trusted by startups and enterprises to deliver reliable, feature-rich digital products.",
+        "Our PHP Development approach focuses on performance, security, and scalability.\nWe build backend systems, APIs, and dynamic web applications that handle complex workflows and high traffic efficiently.\nOptimized for maintainability, integration, and long-term growth.\nThe result is a robust, production-ready platform built to scale with your business.",
+        "Launch secure, high-performance web applications tailored to your business needs.\nEngineered for speed, reliability, and future growth.",
+        "Tailored PHP Development solutions built to match your business workflows.\nOptimized for performance, scalability, and maintainability.\nIdeal for startups and enterprise web applications.",
+        "Robust PHP-based backend systems for dynamic web platforms.\nSecure, fast, and scalable architecture.\nSupports high traffic and complex operations.",
+        "RESTful and GraphQL APIs using PHP frameworks.\nSeamless integration with databases and third-party services.\nEnsures reliability, maintainability, and real-time data handling."
+      ],
+      "items": [
+        "Property listings",
+        "Lead management",
+        "Workflow automation",
+        "Learning platforms",
+        "Student management",
+        "Digital classrooms",
+        "Provider onboarding",
+        "Live bookings",
+        "Secure payments",
+        "Inventory tracking",
+        "Vendor management",
+        "Logistics automation",
+        "GPS tracking",
+        "Asset analytics"
+      ]
+    }
+  ],
+  "faqs": []
+}

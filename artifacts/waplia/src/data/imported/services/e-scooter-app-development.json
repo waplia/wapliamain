@@ -1,0 +1,72 @@
+{
+  "requestedSlug": "e-scooter-app-development",
+  "title": "E-Scooter App Development",
+  "description": "Waplia is a leading e-scooter app development company building scalable shared mobility platforms with IoT integration, live tracking .",
+  "h1": "E-Scooter App Development",
+  "hero": "https://waplia.com/wp-content/uploads/2026/03/h1-23-1024x1024.png",
+  "intro": [
+    "Build next-generation e-scooter platforms designed for real-time tracking, secure payments, and city-wide operations. As a trusted e-scooter app development company, Wapila creates shared mobility apps optimized for IoT integration, fleet management, and high-frequency rides.",
+    "Wapila delivers electric scooter app development solutions that manage live scooter availability, IoT-based locking systems, and usage-based billing with scalable cloud architecture. Our platforms support dockless and station-based models, handle peak-hour demand, and scale across cities without performance bottlenecks.",
+    "Build a scalable e-scooter app development solution designed for smart locking, real-time tracking, and secure ride payments.",
+    "We offer complete e-scooter app development services covering mobile platforms, IoT integration, fleet operations, and city-scale scalability."
+  ],
+  "sections": [
+    {
+      "heading": "Dockless E-Scooter Apps",
+      "paragraphs": [
+        "Users can locate, unlock, and park scooters anywhere within allowed zones. Includes geofencing, no-parking zones, and compliance enforcement."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Station-Based E-Scooter Apps",
+      "paragraphs": [
+        "Scooters are picked up and returned to fixed docking stations. Ideal for campuses, transit hubs, and regulated city deployments."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Pay-Per-Ride E-Scooter Apps",
+      "paragraphs": [
+        "Usage-based billing calculated by time or distance. Transparent pricing and automated fare calculation ensure accurate charges."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Subscription-Based E-Scooter Apps",
+      "paragraphs": [
+        "Monthly or weekly ride plans with discounted rates. Improves retention and predictable revenue for operators."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Corporate & Campus E-Scooter Apps",
+      "paragraphs": [
+        "Private fleet apps for offices, universities, and tech parks. Includes access control, internal billing, and usage analytics."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Tourism & City Ride E-Scooter Apps",
+      "paragraphs": [
+        "Scooter apps designed for tourists with route suggestions, passes, and city maps. Supports short-term and day-pass usage."
+      ],
+      "items": []
+    },
+    {
+      "heading": "EV Fleet Management Apps",
+      "paragraphs": [
+        "Admin-focused platforms to monitor battery health, maintenance cycles, and scooter availability across locations."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Government & Smart City E-Scooter Apps",
+      "paragraphs": [
+        "Apps built to meet regulatory requirements with reporting, zone enforcement, and sustainability tracking for public deployments."
+      ],
+      "items": []
+    }
+  ],
+  "faqs": []
+}
