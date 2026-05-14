@@ -12,9 +12,34 @@ export function SeoPage() {
   async function add() { if (!draft.path) return; await api.post("/admin/seo", draft); setDraft({ path: "", title: "", description: "", noindex: false }); load(); }
   async function update(r: SeoRow, patch: Partial<SeoRow>) { await api.patch(`/admin/seo/${r.id}`, patch); load(); }
   async function del(id: number) { if (!confirm("Delete?")) return; await api.del(`/admin/seo/${id}`); load(); }
+  // Compute a lightweight audit of common SEO problems in the current
+  // override set. Surfaced as a panel above the editor so editors see
+  // issues without needing an external tool.
+  const warnings = rows.flatMap((r) => {
+    const ws: string[] = [];
+    if (!r.title) ws.push("missing title");
+    else if (r.title.length < 30) ws.push(`title too short (${r.title.length})`);
+    else if (r.title.length > 60) ws.push(`title too long (${r.title.length})`);
+    if (!r.description) ws.push("missing description");
+    else if (r.description.length < 70) ws.push(`description too short (${r.description.length})`);
+    else if (r.description.length > 160) ws.push(`description too long (${r.description.length})`);
+    if (!r.canonical) ws.push("no canonical");
+    return ws.map((w) => ({ path: r.path, w }));
+  });
   return (
     <AdminLayout>
       <PageHeader title="SEO overrides" />
+      {warnings.length > 0 && (
+        <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-amber-200">
+          <h3 className="text-sm font-semibold mb-2">Audit · {warnings.length} warning{warnings.length === 1 ? "" : "s"}</h3>
+          <ul className="text-xs space-y-1 max-h-40 overflow-auto">
+            {warnings.slice(0, 50).map((w, i) => (
+              <li key={i}><span className="font-mono text-amber-300">{w.path}</span> — {w.w}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[11px] opacity-80">Paths without an override fall back to the static SEO defaults.</p>
+        </div>
+      )}
       <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 mb-6">
         <h3 className="text-sm font-semibold text-white mb-3">Add override</h3>
         <div className="grid md:grid-cols-2 gap-3">

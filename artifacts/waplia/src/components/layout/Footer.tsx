@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { COMPANY, OFFICES } from "@/data/companyInfo";
+import { useSiteConfig, settingString } from "@/lib/siteConfig";
 
 const CORE_SERVICES = [
   { slug: "web-development-services", name: "Web Development" },
@@ -23,6 +24,17 @@ const KEY_INDUSTRIES = [
 ];
 
 export function Footer() {
+  // CMS overrides for the contact info, with the bundled COMPANY data as a
+  // safe static fallback so the footer always has values.
+  const cfg = useSiteConfig();
+  const email = settingString(cfg, "contact.email", COMPANY.email);
+  const phones = COMPANY.phones;
+  const address = settingString(cfg, "contact.address", COMPANY.address.full);
+  const footerText = settingString(
+    cfg,
+    "footer.text",
+    `© ${new Date().getFullYear()} ${COMPANY.legalName}. All rights reserved.`,
+  );
   return (
     <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
       {/* CTA band */}
@@ -65,12 +77,12 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-cyan-400" />
-                <span>{COMPANY.address.full}</span>
+                <span>{address}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-cyan-400" />
                 <div className="flex flex-col">
-                  {COMPANY.phones.map((p) => (
+                  {phones.map((p) => (
                     <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="hover:text-white">
                       {p}
                     </a>
@@ -79,8 +91,8 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 flex-shrink-0 text-cyan-400" />
-                <a href={`mailto:${COMPANY.email}`} className="hover:text-white">
-                  {COMPANY.email}
+                <a href={`mailto:${email}`} className="hover:text-white">
+                  {email}
                 </a>
               </li>
             </ul>
@@ -163,9 +175,7 @@ export function Footer() {
 
         {/* Legal row */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 md:flex-row">
-          <p>
-            © {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
-          </p>
+          <p>{footerText}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-white">Terms &amp; Conditions</Link>
