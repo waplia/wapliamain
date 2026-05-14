@@ -9,19 +9,26 @@ interface SEOProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
+import { COMPANY } from "@/data/companyInfo";
+
 const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Waplia Digital Solutions",
+  name: COMPANY.legalName,
   url: "https://waplia.com",
   logo: "https://waplia.com/favicon.svg",
-  sameAs: [
-    "https://twitter.com/",
-    "https://www.linkedin.com/",
-    "https://github.com/",
-  ],
-  description:
-    "Waplia is a global engineering studio building mobile, AI, cloud, and enterprise software for ambitious companies in 70+ countries.",
+  email: COMPANY.email,
+  telephone: COMPANY.phones,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.address.line1,
+    addressLocality: COMPANY.address.city,
+    addressRegion: COMPANY.address.state,
+    postalCode: COMPANY.address.postal,
+    addressCountry: COMPANY.address.country,
+  },
+  sameAs: [COMPANY.social.facebook, COMPANY.social.instagram, COMPANY.social.pinterest],
+  description: COMPANY.description,
 };
 
 const SITE_JSON_LD = {
