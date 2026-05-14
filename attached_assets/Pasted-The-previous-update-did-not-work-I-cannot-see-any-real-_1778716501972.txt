@@ -1,0 +1,281 @@
+The previous update did not work. I cannot see any real change.
+
+The website still has:
+
+* Dummy content
+* Missing services
+* Missing industries
+* Missing location/contact details
+* Missing menu pages
+* Missing footer pages
+* No real design improvement
+* No full content copied from waplia.com
+* No proper page import
+
+Now fix it properly.
+
+IMPORTANT:
+Do NOT create dummy content.
+Do NOT only improve homepage.
+Do NOT create only a few sample service pages.
+Do NOT say completed until every page is actually created and visible.
+
+Your task is to compare the current Replit project with https://waplia.com and fully sync the real website content and pages.
+
+STEP 1: FULL WEBSITE CRAWL / AUDIT
+
+First crawl or manually inspect waplia.com and create a complete list of all public pages, including:
+
+* Home page
+* About page
+* Contact page
+* All service pages
+* All industry pages
+* All location pages
+* All blog pages if available
+* Portfolio/case study pages if available
+* Career page if available
+* Privacy policy
+* Terms and conditions
+* All header menu pages
+* All dropdown menu pages
+* All footer menu pages
+* Any other public URLs
+
+Create the same pages in this project.
+
+STEP 2: COPY REAL CONTENT FROM WAPLIA.COM
+
+For every page, copy the actual real content from waplia.com.
+
+This includes:
+
+* Page titles
+* Headings
+* Paragraphs
+* Service descriptions
+* Industry content
+* Location content
+* Contact details
+* Phone numbers
+* Email addresses
+* Address
+* Footer content
+* CTA text
+* Button text
+* FAQs
+* Testimonials if available
+* Blog content if available
+* Any other visible text
+
+Do NOT use placeholder/dummy text.
+Do NOT invent fake content.
+Do NOT leave lorem ipsum.
+Do NOT write generic “we provide best services” text unless it exists or improves the copied content.
+
+Use waplia.com content as the source of truth.
+
+STEP 3: FULL MENU REBUILD
+
+Rebuild the header navigation exactly based on waplia.com structure.
+
+If waplia.com has many services in menu, add all of them.
+
+If waplia.com has industries in menu, add all of them.
+
+If waplia.com has locations in menu, add all of them.
+
+Add:
+
+* Proper dropdown menus
+* Services menu
+* Industries menu
+* Company menu
+* Resources/blog menu if available
+* Contact button
+* Mobile menu with all same pages
+
+Every menu item must link to a real working page.
+
+STEP 4: CREATE ALL SERVICE PAGES
+
+There are many services on waplia.com. Create every service page that exists there.
+
+For each service page:
+
+* Use real page slug
+* Use real content from waplia.com
+* Add unique modern layout
+* Add hero section
+* Add service overview
+* Add features section
+* Add benefits section
+* Add process section
+* Add technologies section if relevant
+* Add FAQ if available
+* Add CTA section
+* Add related services
+
+Do not make only 3–4 services.
+Do not hide missing services.
+Do not create empty pages.
+
+STEP 5: CREATE ALL INDUSTRY PAGES
+
+If waplia.com has industry pages, create all of them.
+
+For each industry page:
+
+* Use real content
+* Use real slug
+* Add industry-specific hero
+* Add challenges section
+* Add solutions section
+* Add features
+* Add CTA
+* Add related services
+
+STEP 6: CREATE ALL LOCATION PAGES
+
+If waplia.com has location/city/country pages, create all of them.
+
+Copy all real location content, including:
+
+* City/location name
+* Local service text
+* Address/contact details if shown
+* Local SEO content
+* Local CTA
+* Any contact information
+
+Do not skip location pages.
+
+STEP 7: CONTACT DETAILS MUST BE REAL
+
+Copy real Waplia contact details from waplia.com.
+
+Include correct:
+
+* Company name
+* Email
+* Phone number
+* WhatsApp number if shown
+* Address
+* Social media links
+* Office location
+* Contact form fields
+* Footer contact details
+
+Do NOT use fake phone number, fake email, or dummy address.
+
+STEP 8: DESIGN MUST VISIBLY CHANGE
+
+The current design does not look attractive. Redesign it completely.
+
+Make visible UI changes:
+
+* New premium hero section
+* Better typography
+* Better spacing
+* Better colors
+* Better gradients
+* Modern cards
+* Better icons
+* Better images/illustrations
+* Better service grid
+* Better industry grid
+* Better page banners
+* Better footer
+* Better navigation
+* Smooth animations
+* Modern mobile menu
+* Strong CTA sections
+
+The website should look like a premium modern IT company website, not a basic template.
+
+Use design inspiration from:
+
+* Vercel
+* Stripe
+* Linear
+* Framer
+* Webflow
+* modern software agency websites
+
+STEP 9: IMAGE/VISUAL REPLACEMENT
+
+Replace basic images with better visuals.
+
+Use:
+
+* Modern custom illustrations
+* Gradient graphics
+* Abstract tech visuals
+* Device mockups
+* Service icons
+* Industry icons
+* Dashboard-style visuals
+* AI-style software visuals
+
+Do not leave broken or basic images.
+Every image must have alt text.
+
+STEP 10: SEO PRESERVATION
+
+For every imported page:
+
+* Preserve same URL slug where possible
+* Add meta title
+* Add meta description
+* Add canonical URL
+* Add OpenGraph title/image/description
+* Add proper H1
+* Add H2/H3 hierarchy
+* Add image alt text
+* Add internal links
+* Add sitemap.xml
+* Add robots.txt
+* Add schema markup for organization, services, local business, FAQs, and blog posts where relevant
+
+STEP 11: BUILD A PAGE INVENTORY FILE
+
+Create a file named:
+
+WEBSITE_IMPORT_AUDIT.md
+
+In that file, include:
+
+* List of all pages found on waplia.com
+* List of all pages created in this project
+* URL slug for each page
+* Status: completed / missing / needs review
+* Notes about content imported
+* Notes about SEO metadata added
+
+This is mandatory.
+
+STEP 12: FINAL VERIFICATION
+
+Before marking task completed, verify:
+
+* Homepage visibly redesigned
+* All services from waplia.com are in menu
+* All service pages open correctly
+* All industries from waplia.com are in menu
+* All industry pages open correctly
+* All location pages are created if they exist
+* All contact details are real from waplia.com
+* No dummy content remains
+* No lorem ipsum remains
+* No broken menu links
+* No broken footer links
+* No broken images
+* Mobile menu works
+* SEO metadata exists on every page
+* Sitemap includes all pages
+* WEBSITE_IMPORT_AUDIT.md is created
+
+IMPORTANT FINAL RULE:
+Do not claim complete until you can show that all pages, services, industries, locations, menus, and contact details from waplia.com have been copied and recreated inside this project.
+
+This is a real full website sync and redesign task, not a sample website task.
