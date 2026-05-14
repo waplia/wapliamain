@@ -25,7 +25,7 @@ const createSchema = z.object({
   email: z.string().email(),
   name: z.string().min(1).max(200),
   password: z.string().min(8),
-  role: z.enum(["admin", "editor"]).default("admin"),
+  role: z.enum(["editor", "viewer"]).default("editor"),
 });
 
 router.post("/", requireSuperAdmin, async (req, res) => {
@@ -57,7 +57,7 @@ router.post("/", requireSuperAdmin, async (req, res) => {
 
 const updateSchema = z.object({
   name: z.string().min(1).max(200).optional(),
-  role: z.enum(["admin", "editor", "super-admin"]).optional(),
+  role: z.enum(["editor", "viewer", "super_admin"]).optional(),
   isActive: z.boolean().optional(),
   password: z.string().min(8).optional(),
 });

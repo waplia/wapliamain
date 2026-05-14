@@ -8,9 +8,18 @@ import path from "path";
 const BLOG_SEED_DIR = path.resolve(process.cwd(), "../waplia/src/data/imported/blog");
 
 export async function bootstrap() {
+  await migrateLegacyRoles();
   await ensureSuperAdmin();
   await seedBlogPosts();
   await ensureDefaultSettings();
+}
+
+// One-shot migration for any rows from the previous role naming
+// (`super-admin` / `admin`) to the current model
+// (`super_admin` / `editor`). Idempotent.
+async function migrateLegacyRoles() {
+  await db.update(adminUsers).set({ role: "super_admin" }).where(eq(adminUsers.role, "super-admin"));
+  await db.update(adminUsers).set({ role: "editor" }).where(eq(adminUsers.role, "admin"));
 }
 
 async function ensureSuperAdmin() {
@@ -20,17 +29,25 @@ async function ensureSuperAdmin() {
     logger.warn("ADMIN_BOOTSTRAP_EMAIL/PASSWORD not set — skipping super-admin seed");
     return;
   }
+  // Bootstrap account is fully managed by env vars: we (re)sync the password,
+  // role and active state on every boot so rotating ADMIN_BOOTSTRAP_PASSWORD
+  // immediately takes effect. To stop overriding, unset the env vars after
+  // first boot.
+  const hash = await hashPassword(password);
   const [existing] = await db.select().from(adminUsers).where(eq(adminUsers.email, email)).limit(1);
   if (existing) {
-    logger.info({ email }, "Super admin already exists");
+    await db
+      .update(adminUsers)
+      .set({ passwordHash: hash, role: "super_admin", isActive: true, updatedAt: new Date() })
+      .where(eq(adminUsers.id, existing.id));
+    logger.info({ email }, "Synced bootstrap super-admin from env");
     return;
   }
-  const hash = await hashPassword(password);
   await db.insert(adminUsers).values({
     email,
     passwordHash: hash,
     name: "Super Admin",
-    role: "super-admin",
+    role: "super_admin",
     isActive: true,
   });
   logger.info({ email }, "Seeded super-admin");

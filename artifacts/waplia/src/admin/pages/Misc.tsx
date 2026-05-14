@@ -364,7 +364,7 @@ Content-Type: application/json
 interface UserRow { id: number; email: string; name: string; role: string; isActive: boolean; lastLoginAt: string | null }
 export function UsersPage() {
   const [items, setItems] = useState<UserRow[]>([]);
-  const [draft, setDraft] = useState({ email: "", name: "", password: "", role: "admin" as "admin" | "editor" });
+  const [draft, setDraft] = useState({ email: "", name: "", password: "", role: "editor" as "editor" | "viewer" });
   const [error, setError] = useState("");
   async function load() {
     try { const d = await api.get<{ users: UserRow[] }>("/admin/users"); setItems(d.users); setError(""); }
@@ -373,7 +373,7 @@ export function UsersPage() {
   useEffect(() => { load(); }, []);
   async function add() {
     setError("");
-    try { await api.post("/admin/users", draft); setDraft({ email: "", name: "", password: "", role: "admin" }); load(); }
+    try { await api.post("/admin/users", draft); setDraft({ email: "", name: "", password: "", role: "editor" }); load(); }
     catch (e) { setError(e instanceof Error ? e.message : "Create failed"); }
   }
   async function update(u: UserRow, patch: Partial<UserRow & { password?: string }>) { await api.patch(`/admin/users/${u.id}`, patch); load(); }
@@ -388,8 +388,8 @@ export function UsersPage() {
           <input placeholder="Email" value={draft.email} onChange={(e) => setDraft((p) => ({ ...p, email: e.target.value }))} className={inputCls} />
           <input placeholder="Name" value={draft.name} onChange={(e) => setDraft((p) => ({ ...p, name: e.target.value }))} className={inputCls} />
           <input type="password" placeholder="Password (min 8)" value={draft.password} onChange={(e) => setDraft((p) => ({ ...p, password: e.target.value }))} className={inputCls} />
-          <select value={draft.role} onChange={(e) => setDraft((p) => ({ ...p, role: e.target.value as "admin" | "editor" }))} className={inputCls}>
-            <option value="admin">admin</option><option value="editor">editor</option>
+          <select value={draft.role} onChange={(e) => setDraft((p) => ({ ...p, role: e.target.value as "editor" | "viewer" }))} className={inputCls}>
+            <option value="editor">editor</option><option value="viewer">viewer</option>
           </select>
         </div>
         <div className="mt-3"><button onClick={add} className={btnPrimary}>Add</button></div>
@@ -404,7 +404,7 @@ export function UsersPage() {
               <tr key={u.id} className="border-t border-slate-800">
                 <td className="px-4 py-2 text-slate-200">{u.email}</td>
                 <td className="px-4 py-2"><input defaultValue={u.name} onBlur={(e) => update(u, { name: e.target.value })} className="bg-transparent border border-slate-700 rounded px-2 py-1 text-white text-sm" /></td>
-                <td className="px-4 py-2"><select defaultValue={u.role} onChange={(e) => update(u, { role: e.target.value })} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white text-sm"><option value="super-admin">super-admin</option><option value="admin">admin</option><option value="editor">editor</option></select></td>
+                <td className="px-4 py-2"><select defaultValue={u.role} onChange={(e) => update(u, { role: e.target.value })} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white text-sm"><option value="super_admin">super_admin</option><option value="editor">editor</option><option value="viewer">viewer</option></select></td>
                 <td className="px-4 py-2"><input type="checkbox" defaultChecked={u.isActive} onChange={(e) => update(u, { isActive: e.target.checked })} /></td>
                 <td className="px-4 py-2 text-slate-400 text-xs">{u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : "—"}</td>
                 <td className="px-4 py-2 text-right"><button onClick={() => del(u.id)} className={btnDanger}>×</button></td>

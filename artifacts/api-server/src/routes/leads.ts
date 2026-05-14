@@ -6,6 +6,37 @@ import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
 
+// Tiny in-memory token bucket per client IP. We allow short bursts but cap at
+// MAX_HITS submissions per WINDOW_MS, which is plenty for legitimate users
+// and stops trivial spam without needing Redis. The map self-prunes lazily.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_HITS = 10;
+const rateBuckets = new Map<string, number[]>();
+function rateLimit(req: import("express").Request, res: import("express").Response, next: import("express").NextFunction) {
+  const ip =
+    String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
+    req.socket.remoteAddress ||
+    "unknown";
+  const now = Date.now();
+  const cutoff = now - RATE_WINDOW_MS;
+  const hits = (rateBuckets.get(ip) || []).filter((t) => t > cutoff);
+  if (hits.length >= RATE_MAX_HITS) {
+    res.status(429).json({ error: "rate_limited", retryAfterSec: Math.ceil(RATE_WINDOW_MS / 1000) });
+    return;
+  }
+  hits.push(now);
+  rateBuckets.set(ip, hits);
+  // Opportunistic cleanup so the map doesn't grow without bound.
+  if (rateBuckets.size > 5000) {
+    for (const [k, v] of rateBuckets) {
+      const fresh = v.filter((t) => t > cutoff);
+      if (fresh.length === 0) rateBuckets.delete(k);
+      else rateBuckets.set(k, fresh);
+    }
+  }
+  next();
+}
+
 const publicLeadSchema = z.object({
   name: z.string().min(1).max(200),
   email: z.string().email().max(320),
@@ -22,7 +53,7 @@ const publicLeadSchema = z.object({
   website_url: z.string().max(0).optional(),
 });
 
-router.post("/", async (req, res) => {
+router.post("/", rateLimit, async (req, res) => {
   const parsed = publicLeadSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "invalid_input", details: parsed.error.flatten() });

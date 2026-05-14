@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { requireAdmin } from "../../lib/auth";
+import { requireAdmin, requireWriter } from "../../lib/auth";
 import authRouter from "../auth";
 import leadsRouter from "./leads";
 import pagesRouter from "./pages";
@@ -18,8 +18,9 @@ const router: IRouter = Router();
 
 router.use("/auth", authRouter);
 
-// All other admin routes require auth
+// All other admin routes require auth; viewers are read-only.
 router.use(requireAdmin);
+router.use(requireWriter);
 router.use("/dashboard", dashboardRouter);
 router.use("/leads", leadsRouter);
 router.use("/pages", pagesRouter);

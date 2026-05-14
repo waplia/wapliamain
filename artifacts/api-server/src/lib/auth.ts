@@ -101,9 +101,23 @@ export async function requireAdmin(req: Request, res: Response, next: NextFuncti
   next();
 }
 
+// Allow-list writer authorization: only `editor` and `super_admin` may
+// perform mutating requests. Any other role (viewer, or unknown/legacy
+// values) is read-only.
+const WRITER_ROLES = new Set(["editor", "super_admin"]);
+export function requireWriter(req: Request, res: Response, next: NextFunction) {
+  const admin = (req as Request & { admin?: AdminClaims }).admin;
+  if (req.method === "GET" || req.method === "HEAD" || req.method === "OPTIONS") return next();
+  if (!admin || !WRITER_ROLES.has(admin.role)) {
+    res.status(403).json({ error: "read_only" });
+    return;
+  }
+  next();
+}
+
 export function requireSuperAdmin(req: Request, res: Response, next: NextFunction) {
   const admin = (req as Request & { admin?: AdminClaims }).admin;
-  if (!admin || admin.role !== "super-admin") {
+  if (!admin || admin.role !== "super_admin") {
     res.status(403).json({ error: "forbidden" });
     return;
   }

@@ -1,19 +1,40 @@
 import { useRoute, Link } from "wouter";
+import { useEffect, useState } from "react";
 import { SEO } from "@/components/SEO";
 import { ImportedPageBody } from "@/components/ImportedPageBody";
 import { useImportedPage } from "@/lib/importedContent";
 import { BLOG_POSTS } from "@/data/blogIndex";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
+import { renderMarkdown } from "@/admin/MarkdownEditor";
+
+type LiveBlog = { slug: string; title: string; excerpt: string; content: string; coverImage?: string };
 
 export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
   const slug = params?.slug ?? "";
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const fallback = BLOG_POSTS.find((p) => p.slug === slug);
   const { page, loading } = useImportedPage("blog", slug);
+  const [live, setLive] = useState<LiveBlog | null | undefined>(undefined);
+  // Try the CMS first; if the post exists in the DB we use it, otherwise we
+  // fall back to the bundled imported content so the public site never
+  // regresses if the API is down.
+  useEffect(() => {
+    if (!slug) return;
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}api/blogs/${encodeURIComponent(slug)}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data: { blog: LiveBlog }) => { if (!cancelled) setLive(data.blog || null); })
+      .catch(() => { if (!cancelled) setLive(null); });
+    return () => { cancelled = true; };
+  }, [slug]);
 
+  const post = live
+    ? { slug: live.slug, title: live.title, excerpt: live.excerpt, hero: live.coverImage }
+    : fallback;
+  if (!post && live === undefined) return <RouteSkeleton />;
   if (!post) return <Missing />;
-  if (loading) return <RouteSkeleton />;
-  if (!page) return <Missing />;
+  if (!live && loading) return <RouteSkeleton />;
+  if (!live && !page) return <Missing />;
 
   // Pick 3 related posts based on shared significant words in the title.
   const stop = new Set(["the", "a", "and", "for", "to", "of", "in", "on", "with", "guide", "complete"]);
@@ -36,13 +57,13 @@ export default function BlogPost() {
       <SEO
         title={post.title}
         description={post.excerpt}
-        image={page.hero}
+        image={live?.coverImage ?? page?.hero}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: post.title,
           description: post.excerpt,
-          image: page.hero,
+          image: live?.coverImage ?? page?.hero,
           author: {
             "@type": "Organization",
             name: "Waplia Digital Solutions",
@@ -61,7 +82,20 @@ export default function BlogPost() {
           },
         }}
       />
-      <ImportedPageBody page={page} kicker="Blog" kickerHref="/blog" ctaLabel="Discuss your project" />
+      {live ? (
+        <article className="mx-auto max-w-3xl px-6 py-16 prose prose-slate dark:prose-invert">
+          <p className="text-sm uppercase tracking-wider text-cyan-600">
+            <Link href="/blog">Blog</Link>
+          </p>
+          <h1>{live.title}</h1>
+          {live.coverImage && (
+            <img src={live.coverImage} alt={live.title} className="rounded-2xl" />
+          )}
+          <div dangerouslySetInnerHTML={{ __html: renderMarkdown(live.content || "") }} />
+        </article>
+      ) : (
+        page && <ImportedPageBody page={page} kicker="Blog" kickerHref="/blog" ctaLabel="Discuss your project" />
+      )}
 
       {related.length > 0 && (
         <section className="bg-slate-50 py-16 dark:bg-slate-900">

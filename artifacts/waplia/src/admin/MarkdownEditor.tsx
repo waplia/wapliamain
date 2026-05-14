@@ -66,7 +66,7 @@ function inline(s: string): string {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
 }
 
-function renderMarkdown(src: string): string {
+export function renderMarkdown(src: string): string {
   const lines = src.split(/\r?\n/);
   const out: string[] = [];
   let i = 0;

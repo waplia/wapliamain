@@ -1,8 +1,10 @@
 import { Link } from "wouter";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { BLOG_POSTS } from "@/data/blogIndex";
+
+type BlogSummary = { slug: string; title: string; excerpt: string; hero?: string };
 
 // Derive lightweight tag suggestions from post titles. The imported blog
 // metadata doesn't include explicit tags, so we infer a small canonical
@@ -31,16 +33,38 @@ function categoriesFor(title: string): string[] {
 export default function Blog() {
   const [q, setQ] = useState("");
   const [category, setCategory] = useState<string>("");
+  // Live posts come from the CMS; the bundled BLOG_POSTS act as a static
+  // fallback so the public site keeps working if the API is unreachable.
+  const [livePosts, setLivePosts] = useState<BlogSummary[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}api/blogs`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data: { blogs: Array<{ slug: string; title: string; excerpt: string; coverImage?: string }> }) => {
+        if (cancelled) return;
+        setLivePosts(
+          (data.blogs || []).map((b) => ({ slug: b.slug, title: b.title, excerpt: b.excerpt, hero: b.coverImage })),
+        );
+      })
+      .catch(() => {
+        /* keep static fallback */
+      });
+    return () => { cancelled = true; };
+  }, []);
+  // Fall back to the bundled list both when the API is unreachable and when
+  // the CMS returns zero posts, so the public site always has content.
+  const posts: BlogSummary[] =
+    livePosts && livePosts.length > 0 ? livePosts : BLOG_POSTS;
 
   const filtered = useMemo(
     () =>
-      BLOG_POSTS.filter((p) => {
+      posts.filter((p) => {
         const matchesQ = (p.title + " " + p.excerpt).toLowerCase().includes(q.toLowerCase());
         const matchesCat =
           !category || categoriesFor(p.title).map((c) => c.toLowerCase()).includes(category.toLowerCase());
         return matchesQ && matchesCat;
       }),
-    [q, category],
+    [q, category, posts],
   );
   return (
     <>
@@ -54,7 +78,7 @@ export default function Blog() {
             Insights & Deep Dives
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">
-            {BLOG_POSTS.length}+ in-depth guides on building modern apps, AI products, and digital businesses.
+            {posts.length}+ in-depth guides on building modern apps, AI products, and digital businesses.
           </p>
           <input
             value={q}

@@ -20,7 +20,7 @@ export const adminUsers = pgTable(
     email: varchar("email", { length: 320 }).notNull(),
     passwordHash: text("password_hash").notNull(),
     name: varchar("name", { length: 200 }).notNull().default(""),
-    role: varchar("role", { length: 32 }).notNull().default("admin"),
+    role: varchar("role", { length: 32 }).notNull().default("editor"),
     isActive: boolean("is_active").notNull().default(true),
     lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
