@@ -25,6 +25,53 @@ const SERVICES = [
 ];
 const BUDGETS = ["< $5k", "$5k – $15k", "$15k – $50k", "$50k – $150k", "$150k+"];
 
+// Country dial codes — ordered with our four primary office countries first,
+// then alphabetical. Stored as { code, dial, label } so the visible option
+// shows flag + dial code while the submitted value is just the dial code.
+const COUNTRY_CODES: { code: string; dial: string; flag: string; name: string }[] = [
+  { code: "IN", dial: "+91", flag: "🇮🇳", name: "India" },
+  { code: "US", dial: "+1", flag: "🇺🇸", name: "United States" },
+  { code: "GB", dial: "+44", flag: "🇬🇧", name: "United Kingdom" },
+  { code: "HK", dial: "+852", flag: "🇭🇰", name: "Hong Kong" },
+  { code: "AE", dial: "+971", flag: "🇦🇪", name: "UAE" },
+  { code: "AU", dial: "+61", flag: "🇦🇺", name: "Australia" },
+  { code: "BD", dial: "+880", flag: "🇧🇩", name: "Bangladesh" },
+  { code: "BR", dial: "+55", flag: "🇧🇷", name: "Brazil" },
+  { code: "CA", dial: "+1", flag: "🇨🇦", name: "Canada" },
+  { code: "CH", dial: "+41", flag: "🇨🇭", name: "Switzerland" },
+  { code: "CN", dial: "+86", flag: "🇨🇳", name: "China" },
+  { code: "DE", dial: "+49", flag: "🇩🇪", name: "Germany" },
+  { code: "EG", dial: "+20", flag: "🇪🇬", name: "Egypt" },
+  { code: "ES", dial: "+34", flag: "🇪🇸", name: "Spain" },
+  { code: "FR", dial: "+33", flag: "🇫🇷", name: "France" },
+  { code: "ID", dial: "+62", flag: "🇮🇩", name: "Indonesia" },
+  { code: "IE", dial: "+353", flag: "🇮🇪", name: "Ireland" },
+  { code: "IL", dial: "+972", flag: "🇮🇱", name: "Israel" },
+  { code: "IT", dial: "+39", flag: "🇮🇹", name: "Italy" },
+  { code: "JP", dial: "+81", flag: "🇯🇵", name: "Japan" },
+  { code: "KE", dial: "+254", flag: "🇰🇪", name: "Kenya" },
+  { code: "KR", dial: "+82", flag: "🇰🇷", name: "South Korea" },
+  { code: "LK", dial: "+94", flag: "🇱🇰", name: "Sri Lanka" },
+  { code: "MX", dial: "+52", flag: "🇲🇽", name: "Mexico" },
+  { code: "MY", dial: "+60", flag: "🇲🇾", name: "Malaysia" },
+  { code: "NG", dial: "+234", flag: "🇳🇬", name: "Nigeria" },
+  { code: "NL", dial: "+31", flag: "🇳🇱", name: "Netherlands" },
+  { code: "NP", dial: "+977", flag: "🇳🇵", name: "Nepal" },
+  { code: "NZ", dial: "+64", flag: "🇳🇿", name: "New Zealand" },
+  { code: "PH", dial: "+63", flag: "🇵🇭", name: "Philippines" },
+  { code: "PK", dial: "+92", flag: "🇵🇰", name: "Pakistan" },
+  { code: "PL", dial: "+48", flag: "🇵🇱", name: "Poland" },
+  { code: "PT", dial: "+351", flag: "🇵🇹", name: "Portugal" },
+  { code: "QA", dial: "+974", flag: "🇶🇦", name: "Qatar" },
+  { code: "SA", dial: "+966", flag: "🇸🇦", name: "Saudi Arabia" },
+  { code: "SE", dial: "+46", flag: "🇸🇪", name: "Sweden" },
+  { code: "SG", dial: "+65", flag: "🇸🇬", name: "Singapore" },
+  { code: "TH", dial: "+66", flag: "🇹🇭", name: "Thailand" },
+  { code: "TR", dial: "+90", flag: "🇹🇷", name: "Turkey" },
+  { code: "VN", dial: "+84", flag: "🇻🇳", name: "Vietnam" },
+  { code: "ZA", dial: "+27", flag: "🇿🇦", name: "South Africa" },
+];
+
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function ContactQuoteForm({
@@ -38,6 +85,21 @@ export function ContactQuoteForm({
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [dialCode, setDialCode] = useState<string>("+91");
+
+  // Combine the country dial code with the entered phone number into a
+  // single canonical `phone` field on the FormData. The country_code field
+  // itself is removed from the outgoing payload to keep the API contract
+  // unchanged.
+  function normalizePhone(data: FormData): FormData {
+    const cc = String(data.get("country_code") || "").trim();
+    const ph = String(data.get("phone") || "").trim();
+    if (ph && cc && !ph.startsWith("+")) {
+      data.set("phone", `${cc} ${ph}`);
+    }
+    data.delete("country_code");
+    return data;
+  }
 
   function buildMailto(d: FormData) {
     const subjectField = String(d.get("subject") || "").trim();
@@ -54,7 +116,7 @@ export function ContactQuoteForm({
   }
 
   function validate(form: HTMLFormElement) {
-    const data = new FormData(form);
+    const data = normalizePhone(new FormData(form));
     const e: Record<string, string> = {};
     if (!String(data.get("name") || "").trim()) e.name = "Please enter your name.";
     const email = String(data.get("email") || "").trim();
@@ -114,7 +176,7 @@ export function ContactQuoteForm({
   function openMailtoFromForm() {
     const f = formRef.current;
     if (!f) return;
-    window.location.href = buildMailto(new FormData(f));
+    window.location.href = buildMailto(normalizePhone(new FormData(f)));
   }
 
   const wrapper =
@@ -203,16 +265,44 @@ export function ContactQuoteForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <Field uid={uid} label="Full name" name="name" required inputCls={inputCls} labelCls={labelCls} error={errors.name} />
         <Field uid={uid} label="Email" name="email" type="email" required inputCls={inputCls} labelCls={labelCls} error={errors.email} />
-        <Field
-          uid={uid}
-          label="Phone / WhatsApp"
-          name="phone"
-          type="tel"
-          required
-          inputCls={inputCls}
-          labelCls={labelCls}
-          error={errors.phone}
-        />
+        <div>
+          <label htmlFor={`${uid}-phone`} className={labelCls}>
+            Phone / WhatsApp <span aria-hidden="true">*</span>
+          </label>
+          <div className="flex gap-2">
+            <select
+              id={`${uid}-country_code`}
+              name="country_code"
+              aria-label="Country dial code"
+              value={dialCode}
+              onChange={(e) => setDialCode(e.target.value)}
+              className={`${inputCls} w-28 flex-shrink-0 px-2`}
+            >
+              {COUNTRY_CODES.map((c) => (
+                <option key={c.code} value={c.dial}>
+                  {c.flag} {c.dial}
+                </option>
+              ))}
+            </select>
+            <input
+              id={`${uid}-phone`}
+              name="phone"
+              type="tel"
+              required
+              aria-required="true"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? `${uid}-phone-err` : undefined}
+              className={`${inputCls} flex-1`}
+              placeholder="98765 43210"
+              inputMode="tel"
+            />
+          </div>
+          {errors.phone && (
+            <p id={`${uid}-phone-err`} className="mt-1 text-xs text-red-400">
+              {errors.phone}
+            </p>
+          )}
+        </div>
         <Field uid={uid} label="Company" name="company" inputCls={inputCls} labelCls={labelCls} />
         <Field
           uid={uid}
