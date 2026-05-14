@@ -1,0 +1,328 @@
+import { useState, useId, FormEvent, useRef } from "react";
+import { motion } from "framer-motion";
+import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { COMPANY } from "@/data/companyInfo";
+
+interface Props {
+  variant?: "card" | "panel";
+  defaultService?: string;
+  heading?: string;
+  subheading?: string;
+  className?: string;
+}
+
+const SERVICES = [
+  "Web Development",
+  "Mobile App Development",
+  "Custom Software / SaaS",
+  "AI / Automation",
+  "UI / UX Design",
+  "Digital Marketing & SEO",
+  "eCommerce",
+  "CRM / ERP",
+  "Hire Dedicated Developers",
+  "Other",
+];
+const BUDGETS = ["< $5k", "$5k – $15k", "$15k – $50k", "$50k – $150k", "$150k+"];
+
+type Status = "idle" | "submitting" | "success" | "error";
+
+export function ContactQuoteForm({
+  variant = "card",
+  defaultService,
+  heading = "Tell us about your project",
+  subheading = "Share a few details and our team will get back within one business day.",
+  className = "",
+}: Props) {
+  const uid = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  function buildMailto(d: FormData) {
+    const subject = encodeURIComponent(`Project enquiry — ${d.get("name") || "(no name)"}`);
+    const body = encodeURIComponent(
+      `Name: ${d.get("name") || ""}\nEmail: ${d.get("email") || ""}\nPhone: ${d.get("phone") || ""}\n` +
+        `Company: ${d.get("company") || ""}\nService: ${d.get("service") || ""}\nBudget: ${d.get("budget") || ""}\n\n` +
+        `${d.get("message") || ""}`,
+    );
+    return `mailto:${COMPANY.email}?subject=${subject}&body=${body}`;
+  }
+
+  function validate(form: HTMLFormElement) {
+    const data = new FormData(form);
+    const e: Record<string, string> = {};
+    if (!String(data.get("name") || "").trim()) e.name = "Please enter your name.";
+    const email = String(data.get("email") || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Please enter a valid email.";
+    if (!String(data.get("phone") || "").trim()) e.phone = "Please enter a phone or WhatsApp number.";
+    if (!String(data.get("message") || "").trim()) e.message = "Please describe your project.";
+    return { errors: e, data };
+  }
+
+  async function onSubmit(ev: FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    const form = ev.currentTarget;
+    const { errors: e, data } = validate(form);
+    setErrors(e);
+    if (Object.keys(e).length > 0) return;
+
+    setStatus("submitting");
+
+    // STUB endpoint — the project does not yet have a real contact API.
+    // We attempt POST /api/contact (so a future server-side handler will
+    // automatically pick up submissions); on any failure we fall back to
+    // a prefilled mailto so the visitor's enquiry is never silently lost.
+    try {
+      const payload = Object.fromEntries(data.entries());
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        setStatus("success");
+        form.reset();
+        return;
+      }
+      throw new Error(`HTTP ${res.status}`);
+    } catch {
+      // No real backend yet — open the user's mail client with a prefilled
+      // message and surface an explicit error state with a manual fallback.
+      try {
+        window.location.href = buildMailto(data);
+      } catch {
+        /* noop — user can still click the email button */
+      }
+      setStatus("error");
+    }
+  }
+
+  function openMailtoFromForm() {
+    const f = formRef.current;
+    if (!f) return;
+    window.location.href = buildMailto(new FormData(f));
+  }
+
+  const wrapper =
+    variant === "panel"
+      ? "rounded-3xl border border-white/10 bg-white/5 p-8 text-white backdrop-blur"
+      : "rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none";
+
+  if (status === "success") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className={`${wrapper} ${className}`}
+        role="status"
+        aria-live="polite"
+      >
+        <div className="flex flex-col items-center gap-4 py-8 text-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 text-white">
+            <CheckCircle2 className="h-7 w-7" />
+          </div>
+          <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Thank you!</h3>
+          <p className="max-w-sm text-slate-600 dark:text-slate-300">
+            Your enquiry has been received. Our team will respond within one business day at the email you provided.
+          </p>
+          <button
+            onClick={() => setStatus("idle")}
+            className="mt-2 rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            Send another enquiry
+          </button>
+        </div>
+      </motion.div>
+    );
+  }
+
+  const labelCls =
+    variant === "panel"
+      ? "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-cyan-200"
+      : "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300";
+  const inputCls =
+    variant === "panel"
+      ? "w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2.5 text-white placeholder-white/40 focus:border-cyan-300 focus:outline-none"
+      : "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white";
+
+  return (
+    <motion.form
+      ref={formRef}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      onSubmit={onSubmit}
+      className={`${wrapper} ${className}`}
+      noValidate
+      aria-describedby={`${uid}-status`}
+    >
+      <div className="mb-6">
+        <h3 className={`text-2xl font-bold ${variant === "panel" ? "text-white" : "text-slate-900 dark:text-white"}`}>
+          {heading}
+        </h3>
+        <p className={`mt-1.5 text-sm ${variant === "panel" ? "text-white/80" : "text-slate-600 dark:text-slate-400"}`}>
+          {subheading}
+        </p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field uid={uid} label="Full name" name="name" required inputCls={inputCls} labelCls={labelCls} error={errors.name} />
+        <Field uid={uid} label="Email" name="email" type="email" required inputCls={inputCls} labelCls={labelCls} error={errors.email} />
+        <Field
+          uid={uid}
+          label="Phone / WhatsApp"
+          name="phone"
+          type="tel"
+          required
+          inputCls={inputCls}
+          labelCls={labelCls}
+          error={errors.phone}
+        />
+        <Field uid={uid} label="Company" name="company" inputCls={inputCls} labelCls={labelCls} />
+        <div>
+          <label htmlFor={`${uid}-service`} className={labelCls}>
+            Service interested in
+          </label>
+          <select
+            id={`${uid}-service`}
+            name="service"
+            defaultValue={defaultService || ""}
+            className={inputCls}
+          >
+            <option value="">Select a service</option>
+            {SERVICES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`${uid}-budget`} className={labelCls}>
+            Budget range
+          </label>
+          <select id={`${uid}-budget`} name="budget" className={inputCls}>
+            <option value="">Select budget</option>
+            {BUDGETS.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="mt-4">
+        <label htmlFor={`${uid}-message`} className={labelCls}>
+          Project details <span aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id={`${uid}-message`}
+          name="message"
+          rows={4}
+          required
+          aria-required="true"
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? `${uid}-message-err` : undefined}
+          className={inputCls}
+          placeholder="What are you looking to build?"
+        />
+        {errors.message && (
+          <p id={`${uid}-message-err`} className="mt-1 text-xs text-red-400">
+            {errors.message}
+          </p>
+        )}
+      </div>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:shadow-xl disabled:opacity-60"
+        >
+          {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+          {status === "submitting" ? "Sending…" : "Send enquiry"}
+        </button>
+        <button
+          type="button"
+          onClick={openMailtoFromForm}
+          className={
+            variant === "panel"
+              ? "rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              : "rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          }
+        >
+          Or email us directly
+        </button>
+      </div>
+
+      <div id={`${uid}-status`} role="status" aria-live="polite" className="min-h-[1.25rem]">
+        {status === "error" && (
+          <div
+            className={`mt-4 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
+              variant === "panel"
+                ? "border-amber-300/50 bg-amber-500/10 text-amber-100"
+                : "border-amber-300 bg-amber-50 text-amber-800"
+            }`}
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden />
+            <span>
+              We couldn't auto-send your enquiry. Your email client should have opened — if not, please email us at{" "}
+              <a href={`mailto:${COMPANY.email}`} className="font-semibold underline">
+                {COMPANY.email}
+              </a>
+              .
+            </span>
+          </div>
+        )}
+      </div>
+
+      <p className={`mt-3 text-xs ${variant === "panel" ? "text-white/60" : "text-slate-500 dark:text-slate-400"}`}>
+        We typically respond within one business day. Submissions are sent to {COMPANY.email}.
+      </p>
+    </motion.form>
+  );
+}
+
+function Field({
+  uid,
+  label,
+  name,
+  type = "text",
+  required,
+  inputCls,
+  labelCls,
+  error,
+}: {
+  uid: string;
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  inputCls: string;
+  labelCls: string;
+  error?: string;
+}) {
+  const id = `${uid}-${name}`;
+  const errId = `${id}-err`;
+  return (
+    <div>
+      <label htmlFor={id} className={labelCls}>
+        {label} {required && <span aria-hidden="true">*</span>}
+      </label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        required={required}
+        aria-required={required || undefined}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errId : undefined}
+        className={inputCls}
+      />
+      {error && (
+        <p id={errId} className="mt-1 text-xs text-red-400">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

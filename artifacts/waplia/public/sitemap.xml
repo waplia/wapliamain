@@ -9,6 +9,11 @@
   <url><loc>https://waplia.com/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://waplia.com/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://waplia.com/contact</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://waplia.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://waplia.com/terms-and-conditions</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://waplia.com/refund-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://waplia.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://waplia.com/cookie-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://waplia.com/services/mobile-application-development</loc><priority>0.8</priority></url>
   <url><loc>https://waplia.com/services/iphone-app-development</loc><priority>0.8</priority></url>
   <url><loc>https://waplia.com/services/android-app-development</loc><priority>0.8</priority></url>

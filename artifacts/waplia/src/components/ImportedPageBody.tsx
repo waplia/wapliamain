@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Helmet } from "react-helmet-async";
 import type { ImportedPage } from "@/lib/importedContent";
 import { COMPANY } from "@/data/companyInfo";
+import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 
 interface Props {
   page: ImportedPage;
@@ -152,26 +153,44 @@ export function ImportedPageBody({ page, kicker, kickerHref, ctaLabel = "Discuss
         </section>
       )}
 
-      <section className="bg-gradient-to-br from-fuchsia-600 to-cyan-600 py-16 text-white">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Talk to {COMPANY.shortName}</h2>
-          <p className="max-w-2xl text-white/90">
-            Email{" "}
-            <a href={`mailto:${COMPANY.email}`} className="underline">
-              {COMPANY.email}
-            </a>{" "}
-            or call{" "}
-            <a href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`} className="underline">
-              {COMPANY.phones[0]}
-            </a>
-            .
-          </p>
-          <Link
-            href="/contact"
-            className="mt-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
-          >
-            {ctaLabel}
-          </Link>
+      {/* Inline contact / quote form — appears on every service, industry, trending,
+          hire and portfolio detail page so visitors can convert without leaving. */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+        <div className="absolute inset-0 -z-0 opacity-30">
+          <div className="absolute -top-32 left-0 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
+          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Get a free quote</span>
+            <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
+              Talk to {COMPANY.shortName} about {headline}
+            </h2>
+            <p className="mt-4 text-white/85">
+              Share your requirements and we'll come back with a tailored proposal — scope, timeline and indicative
+              pricing — within one business day.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-white/85">
+              <li>✓ Free 30-minute consultation</li>
+              <li>✓ Transparent pricing &amp; clear milestones</li>
+              <li>✓ NDA available on request</li>
+              <li>✓ Dedicated team across {COMPANY.regions.join(", ")}</li>
+            </ul>
+            <div className="mt-6 space-y-1 text-sm">
+              <a href={`mailto:${COMPANY.email}`} className="block text-cyan-300 hover:underline">
+                {COMPANY.email}
+              </a>
+              <a href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`} className="block text-cyan-300 hover:underline">
+                {COMPANY.phones[0]}
+              </a>
+            </div>
+          </div>
+          <ContactQuoteForm
+            variant="panel"
+            heading={`Request a free quote — ${ctaLabel}`}
+            subheading={`Tell us about your ${kicker?.toLowerCase() || "project"} requirements`}
+            defaultService={kicker || undefined}
+          />
         </div>
       </section>
     </>

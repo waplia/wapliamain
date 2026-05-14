@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
-  { label: "Services", href: "/services", mega: "services" as const },
-  { label: "Industries", href: "/industries", mega: "industries" as const },
-  { label: "Trending Solutions", href: "/trending-solutions", mega: "trending" as const },
-  { label: "Hire Developers", href: "/hire-developers", mega: "hire" as const },
-  { label: "Contact", href: "/contact", mega: undefined },
+const NAV_ITEMS: Array<{ label: string; href: string; mega?: "services" | "industries" | "trending" | "hire" }> = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services", mega: "services" },
+  { label: "Industries", href: "/industries", mega: "industries" },
+  { label: "Trending", href: "/trending-solutions", mega: "trending" },
+  { label: "Hire", href: "/hire-developers", mega: "hire" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -41,14 +45,15 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all",
         scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-sm dark:bg-slate-950/80"
-          : "bg-white/70 dark:bg-slate-950/40 backdrop-blur",
+          ? "bg-white/95 backdrop-blur-md shadow-sm dark:bg-slate-950/90"
+          : "bg-white/80 dark:bg-slate-950/60 backdrop-blur",
       )}
       onMouseLeave={close}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:h-20">
-        <Link href="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-sm font-bold text-white">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 lg:h-20 lg:px-6">
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
+          <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white shadow-lg shadow-fuchsia-500/30">
+            <span className="absolute inset-0 -z-10 animate-pulse bg-gradient-to-tr from-cyan-400/40 to-fuchsia-500/40 blur-md" />
             W
           </div>
           <div className="leading-tight">
@@ -57,17 +62,17 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {NAV_ITEMS.map((item) => (
             <div
               key={item.href}
               className="relative"
               onMouseEnter={() => item.mega && setOpen(item.mega)}
+              onMouseLeave={() => !item.mega && close()}
             >
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium text-slate-700 hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
+                className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
                 onClick={close}
               >
                 {item.label}
@@ -77,9 +82,10 @@ export function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="ml-2 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white shadow-md transition hover:shadow-lg"
+            className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:shadow-xl hover:shadow-fuchsia-500/40"
           >
-            Get in Touch
+            <Sparkles className="h-4 w-4" />
+            Get Quote
           </Link>
         </nav>
 
@@ -92,7 +98,6 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Desktop mega menus — full lists, no truncation */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -129,7 +134,7 @@ export function Navbar() {
                   <button
                     key={it.slug}
                     onClick={() => go(`/industries/${it.slug}`)}
-                    className="rounded-lg border border-slate-200 px-4 py-3 text-left text-sm text-slate-700 hover:border-fuchsia-400 hover:text-fuchsia-600 dark:border-slate-800 dark:text-slate-200"
+                    className="rounded-lg border border-slate-200 px-4 py-3 text-left text-sm text-slate-700 transition hover:border-fuchsia-400 hover:text-fuchsia-600 dark:border-slate-800 dark:text-slate-200"
                   >
                     {it.name}
                   </button>
@@ -155,7 +160,7 @@ export function Navbar() {
                   <button
                     key={it.slug}
                     onClick={() => go(`/hire/${it.slug}`)}
-                    className="rounded-lg border border-slate-200 px-4 py-3 text-left text-sm text-slate-700 hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-800 dark:text-slate-200"
+                    className="rounded-lg border border-slate-200 px-4 py-3 text-left text-sm text-slate-700 transition hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-800 dark:text-slate-200"
                   >
                     {it.name}
                   </button>
@@ -166,7 +171,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile drawer with full nested mega-menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -266,6 +270,14 @@ export function Navbar() {
                   )}
                 </div>
               ))}
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="mt-3 mb-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-lg"
+              >
+                <Sparkles className="h-4 w-4" />
+                Get Free Quote
+              </Link>
             </div>
           </motion.div>
         )}

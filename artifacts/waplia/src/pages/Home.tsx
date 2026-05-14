@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Rocket, Shield, Users, Award, Globe2, Headphones, CheckCircle2 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
 import { BLOG_POSTS } from "@/data/blogIndex";
@@ -8,6 +8,36 @@ import { PORTFOLIO } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
 import { SERVICE_DESCRIPTIONS } from "@/data/serviceDescriptions";
 import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
+import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
+
+const STATS = [
+  { value: "500+", label: "Projects Delivered" },
+  { value: `${COMPANY.countriesServed}+`, label: "Countries Served" },
+  { value: "200+", label: "Expert Engineers" },
+  { value: "10+", label: "Years of Experience" },
+];
+
+const WHY_CHOOSE = [
+  { icon: Rocket, title: "Speed to Market", desc: "Agile sprints and a delivery-first culture get your product live in weeks, not quarters." },
+  { icon: Shield, title: "Enterprise-Grade Security", desc: "Secure-by-design architecture, code reviews and compliance baked into every release." },
+  { icon: Users, title: "Dedicated Senior Team", desc: "Senior engineers, designers and PMs assigned to you — no hand-offs to junior devs." },
+  { icon: Award, title: "Award-Winning Quality", desc: "10+ years of shipping award-winning products for startups and enterprises alike." },
+  { icon: Globe2, title: "Global Delivery", desc: `Teams operating from ${COMPANY.regions.join(", ")} delivering across ${COMPANY.countriesServed}+ countries.` },
+  { icon: Headphones, title: "24/7 Support", desc: "Always-on monitoring and round-the-clock support after launch — at no extra cost." },
+];
+
+const PROCESS = [
+  { step: "01", title: "Discover", desc: "Free consultation, requirements workshop and a clear scope document." },
+  { step: "02", title: "Design", desc: "Wireframes, UX flows and pixel-perfect UI prototypes for sign-off." },
+  { step: "03", title: "Develop", desc: "Agile sprints with weekly demos, transparent timelines and code reviews." },
+  { step: "04", title: "Deploy & Support", desc: "QA, launch, and 24/7 ongoing monitoring, maintenance and growth support." },
+];
+
+const TECH = [
+  "React", "Next.js", "Node.js", "Python", "Django", "Laravel", "Flutter", "React Native",
+  "Swift", "Kotlin", "AWS", "GCP", "Azure", "PostgreSQL", "MongoDB", "Redis",
+  "TensorFlow", "OpenAI", "Solidity", "WordPress", "Shopify", "Magento",
+];
 
 const FEATURED_SERVICES = [
   "ai-development",
@@ -83,6 +113,27 @@ export default function Home() {
               Explore services
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* STATS BAND */}
+      <section className="border-y border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-6 md:grid-cols-4">
+          {STATS.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+              className="text-center"
+            >
+              <div className="bg-gradient-to-br from-fuchsia-600 to-cyan-500 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
+                {s.value}
+              </div>
+              <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{s.label}</div>
+            </motion.div>
+          ))}
         </div>
       </section>
 
@@ -223,6 +274,116 @@ export default function Home() {
         </div>
       </section>
 
+      {/* WHY CHOOSE US */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader kicker="Why Waplia" title="Built for ambitious teams" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {WHY_CHOOSE.map((w, i) => {
+              const Icon = w.icon;
+              return (
+                <motion.div
+                  key={w.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-7 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                >
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-fuchsia-500/30">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{w.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{w.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader kicker="Our Process" title="From idea to launch in 4 steps" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((p, i) => (
+              <motion.div
+                key={p.step}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
+                className="relative rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950"
+              >
+                <div className="bg-gradient-to-br from-fuchsia-500 to-cyan-500 bg-clip-text text-5xl font-bold text-transparent">
+                  {p.step}
+                </div>
+                <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TECH STACK */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl px-6 text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Technology</span>
+          <h2 className="mt-3 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
+            We work with the modern stack
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-400">
+            Production experience across the languages, frameworks and clouds powering today's best products.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+            {TECH.map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INLINE QUOTE FORM */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+        <div className="absolute inset-0 -z-0 opacity-30">
+          <div className="absolute -top-32 left-0 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
+          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Free Consultation</span>
+            <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-4xl font-bold text-transparent md:text-5xl">
+              Let's build something incredible together
+            </h2>
+            <p className="mt-5 text-lg text-white/85">
+              Tell us about your idea and we'll come back with a tailored proposal — scope, timeline and indicative
+              pricing — within one business day.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-white/90">
+              {[
+                "Free 30-minute strategy consultation",
+                "Transparent pricing and clear milestones",
+                "NDA-backed confidentiality on request",
+                `Dedicated team across ${COMPANY.regions.join(", ")}`,
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-400" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ContactQuoteForm variant="panel" />
+        </div>
+      </section>
+
       {/* BLOG PREVIEW */}
       <section className="bg-white py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-6">
@@ -253,25 +414,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-gradient-to-br from-slate-950 via-fuchsia-950 to-cyan-900 py-20 text-white">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 text-center">
-          <h2 className="text-3xl font-bold md:text-5xl">Ready to build with us?</h2>
-          <p className="max-w-2xl text-lg text-slate-300">
-            Email <a href={`mailto:${COMPANY.email}`} className="text-cyan-300 underline">{COMPANY.email}</a> or call{" "}
-            <a href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`} className="text-cyan-300 underline">
-              {COMPANY.phones[0]}
-            </a>{" "}
-            to start the conversation.
-          </p>
-          <Link
-            href="/contact"
-            className="rounded-full bg-white px-8 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
-          >
-            Get in touch
-          </Link>
-        </div>
-      </section>
     </>
   );
 }

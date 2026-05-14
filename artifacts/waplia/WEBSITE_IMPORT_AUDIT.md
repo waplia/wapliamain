@@ -11,6 +11,36 @@ This document describes how the `artifacts/waplia` site was rebuilt as a 1:1 syn
 - **User-Agent**: `Mozilla/5.0 (compatible; WapliaImporter/1.0)`
 - **Date of import**: 2026-05-14
 
+## Premium UI Upgrade (May 2026)
+
+On top of the 1:1 import, the site received a premium UI/conversion upgrade:
+
+- **Header**: now exposes Home, About, Services, Industries, Trending, Hire,
+  Portfolio, Blog, Contact + a gradient **Get Quote** CTA. Mega menus retain
+  the full canonical taxonomy (77 services, 16 industries, 94 trending,
+  16 hire) — nothing was removed from navigation depth.
+- **Footer (compact)**: replaces the previous exhaustive footer with a
+  4-column layout — brand + real contact info, 8 core services + "View All",
+  6 key industries + "View All", a Company column, plus a legal row and a
+  gradient CTA band. Full taxonomy remains accessible via the mega menus
+  and the dedicated index pages.
+- **Reusable `ContactQuoteForm`** (`src/components/sections/ContactQuoteForm.tsx`):
+  validated form with name/email/phone/company/service/budget/message, success
+  state, stub `POST /api/contact` for future CRM wiring, and a fallback
+  "email us directly" mailto button. Mounted on Home, About, Contact, and
+  every detail page (services, industries, trending, hire, portfolio) via
+  `ImportedPageBody`.
+- **Floating WhatsApp**: site-wide floating button using the real first
+  phone number from `companyInfo.ts`.
+- **Home page** gained: animated stats band, "Why Waplia" feature grid,
+  4-step process, technology badge cloud, and an inline quote form with
+  trust bullets.
+- **5 Legal pages** under `src/pages/legal/`: `/privacy-policy`,
+  `/terms-and-conditions`, `/refund-policy`, `/disclaimer`, `/cookie-policy`.
+  All use professional IT-services copy with the real contact info; none
+  were scraped (the live site does not publish these). Routes registered in
+  `App.tsx` and added to `scripts/generate-sitemap.mjs`.
+
 ## Pipeline
 
 Two scripts in `artifacts/waplia/scripts/` are committed and re-runnable:

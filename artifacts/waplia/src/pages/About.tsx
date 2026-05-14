@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { SEO } from "@/components/SEO";
 import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
+import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 
 export default function About() {
   const { page } = useImportedPage("static", "about-us");
@@ -88,18 +89,33 @@ export default function About() {
         </section>
       )}
 
-      <section className="bg-gradient-to-br from-fuchsia-600 to-cyan-600 py-16 text-white">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Operating in {COMPANY.regions.join(" · ")}</h2>
-          <p className="max-w-2xl text-lg text-white/90">
+      <section className="bg-gradient-to-br from-fuchsia-600 to-cyan-600 py-12 text-white">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 text-center">
+          <h2 className="text-2xl font-bold md:text-3xl">Operating in {COMPANY.regions.join(" · ")}</h2>
+          <p className="max-w-2xl text-white/90">
             Trusted by clients in {COMPANY.countriesServed}+ countries to design, build, and scale digital products.
           </p>
-          <Link
-            href="/contact"
-            className="mt-4 rounded-full bg-white px-8 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
-          >
-            Talk to our team
-          </Link>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Work with us</span>
+            <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
+              Tell us about your project
+            </h2>
+            <p className="mt-4 text-white/85">
+              Free consultation, transparent pricing and a dedicated senior team — we'll respond within one business day.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-block rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              See full contact options →
+            </Link>
+          </div>
+          <ContactQuoteForm variant="panel" />
         </div>
       </section>
     </>

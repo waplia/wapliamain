@@ -1,26 +1,26 @@
-import { Mail, Phone, MapPin } from "lucide-react";
-import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
+import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 
 export default function Contact() {
   const { page } = useImportedPage("static", "contact");
-  const headline = page?.h1 || "Contact";
-  const intro = page?.intro?.[0] || "";
+  const headline = page?.h1 || "Let's start your project";
+  const intro = page?.intro?.[0] || "Get in touch with our team — we'd love to hear about what you're building.";
 
   return (
     <>
       <SEO
-        title="Contact"
+        title="Contact Us"
         description={
           page?.description ||
-          `Get in touch with Waplia Digital Solutions. Call ${COMPANY.phones[0]} or email ${COMPANY.email}.`
+          `Get in touch with ${COMPANY.legalName}. Call ${COMPANY.phones[0]} or email ${COMPANY.email}.`
         }
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact Waplia Digital Solutions",
+          name: `Contact ${COMPANY.legalName}`,
           mainEntity: {
             "@type": "Organization",
             name: COMPANY.legalName,
@@ -39,27 +39,30 @@ export default function Contact() {
       />
       <section className="bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-24 text-white">
         <div className="mx-auto max-w-5xl px-6 text-center">
-          <h1 className="bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+          <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
+            Contact Us
+          </span>
+          <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
             {headline}
           </h1>
-          {intro && <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">{intro}</p>}
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">{intro}</p>
         </div>
       </section>
 
       <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="space-y-6">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Contact information</h2>
-            {page?.sections?.[0]?.paragraphs?.map((p, i) => (
-              <p key={i} className="text-slate-600 dark:text-slate-400">
-                {p}
+            <div>
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Get in touch</h2>
+              <p className="mt-2 text-slate-600 dark:text-slate-400">
+                Reach out via the form, email or phone — we typically respond within one business day.
               </p>
-            ))}
+            </div>
             <div className="space-y-4">
               <ContactRow icon={<MapPin />} label="Office">
                 {COMPANY.address.full}
               </ContactRow>
-              <ContactRow icon={<Phone />} label="Phone">
+              <ContactRow icon={<Phone />} label="Phone / WhatsApp">
                 <div className="flex flex-col">
                   {COMPANY.phones.map((p) => (
                     <a
@@ -73,15 +76,15 @@ export default function Contact() {
                 </div>
               </ContactRow>
               <ContactRow icon={<Mail />} label="Email">
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="text-cyan-600 hover:underline dark:text-cyan-400"
-                >
+                <a href={`mailto:${COMPANY.email}`} className="text-cyan-600 hover:underline dark:text-cyan-400">
                   {COMPANY.email}
                 </a>
               </ContactRow>
+              <ContactRow icon={<Clock />} label="Hours">
+                Monday – Saturday, 10:00 – 19:00 IST
+              </ContactRow>
             </div>
-            <div className="flex gap-4 pt-4">
+            <div className="flex gap-3 pt-2">
               <a
                 href={COMPANY.social.facebook}
                 target="_blank"
@@ -109,47 +112,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <motion.form
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const data = new FormData(e.currentTarget);
-              const subject = encodeURIComponent(`Project enquiry — ${data.get("name") || "(no name)"}`);
-              const body = encodeURIComponent(
-                `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\n\n${data.get(
-                  "message",
-                )}`,
-              );
-              window.location.href = `mailto:${COMPANY.email}?subject=${subject}&body=${body}`;
-            }}
-            className="rounded-2xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-900"
-          >
-            <h3 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">Tell us about your project</h3>
-            <div className="space-y-4">
-              <Field name="name" label="Your name" required />
-              <Field name="email" label="Email" type="email" required />
-              <Field name="phone" label="Phone" />
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                  Message <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  name="message"
-                  required
-                  rows={5}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-                />
-              </div>
-              <button className="w-full rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl">
-                Send enquiry
-              </button>
-              <p className="text-center text-xs text-slate-500">
-                Submitting opens your email client to {COMPANY.email}.
-              </p>
-            </div>
-          </motion.form>
+          <ContactQuoteForm />
         </div>
       </section>
     </>
@@ -166,32 +129,6 @@ function ContactRow({ icon, label, children }: { icon: React.ReactNode; label: s
         <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{label}</div>
         <div className="text-base text-slate-800 dark:text-slate-100">{children}</div>
       </div>
-    </div>
-  );
-}
-
-function Field({
-  name,
-  label,
-  type = "text",
-  required,
-}: {
-  name: string;
-  label: string;
-  type?: string;
-  required?: boolean;
-}) {
-  return (
-    <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
-      <input
-        name={name}
-        type={type}
-        required={required}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-      />
     </div>
   );
 }

@@ -23,6 +23,11 @@ const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Portfolio = lazy(() => import("@/pages/Portfolio"));
 const PortfolioDetail = lazy(() => import("@/pages/PortfolioDetail"));
+const PrivacyPolicy = lazy(() => import("@/pages/legal/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("@/pages/legal/TermsAndConditions"));
+const RefundPolicy = lazy(() => import("@/pages/legal/RefundPolicy"));
+const Disclaimer = lazy(() => import("@/pages/legal/Disclaimer"));
+const CookiePolicy = lazy(() => import("@/pages/legal/CookiePolicy"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient();
@@ -46,6 +51,11 @@ function Router() {
         <Route path="/portfolio" component={Portfolio} />
         <Route path="/portfolio/:slug" component={PortfolioDetail} />
         <Route path="/contact" component={Contact} />
+        <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path="/terms-and-conditions" component={TermsAndConditions} />
+        <Route path="/refund-policy" component={RefundPolicy} />
+        <Route path="/disclaimer" component={Disclaimer} />
+        <Route path="/cookie-policy" component={CookiePolicy} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

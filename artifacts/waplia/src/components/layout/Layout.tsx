@@ -1,14 +1,19 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation } from "wouter";
+import { FloatingWhatsApp } from "@/components/primitives/FloatingWhatsApp";
 
 export function Layout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [location]);
+
   return (
-    <div className="min-h-[100dvh] flex flex-col relative overflow-hidden bg-background text-foreground">
+    <div className="min-h-[100dvh] flex flex-col relative bg-background text-foreground">
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.main
@@ -23,6 +28,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
