@@ -10,7 +10,6 @@ import { useSiteConfig } from "@/lib/siteConfig";
 type MegaKey = "services" | "industries" | "trending" | "hire";
 
 const NAV_ITEMS: Array<{ label: string; href: string; mega?: MegaKey }> = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", mega: "services" },
   { label: "Industries", href: "/industries", mega: "industries" },
@@ -19,7 +18,6 @@ const NAV_ITEMS: Array<{ label: string; href: string; mega?: MegaKey }> = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "Career", href: "/career" },
-  { label: "Contact", href: "/contact" },
 ];
 
 // Group industries into thematic clusters for a grouped dropdown.
