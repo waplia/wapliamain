@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { PORTFOLIO } from "@/data/canonical";
-import { getImportedPage } from "@/lib/importedContent";
+import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
 import { COMPANY } from "@/data/companyInfo";
 
 export default function Portfolio() {
@@ -29,7 +29,8 @@ export default function Portfolio() {
       <section className="bg-white py-20 dark:bg-slate-950">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3">
           {PORTFOLIO.map((p, i) => {
-            const data = getImportedPage(p.importedSlug);
+            const fileSlug = "em_portfolios__" + p.importedSlug.replace("em_portfolios/", "");
+            const data = PORTFOLIO_MEDIA[fileSlug];
             return (
               <motion.div
                 key={p.slug}

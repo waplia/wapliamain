@@ -1,25 +1,19 @@
 import { useRoute, Link } from "wouter";
 import { SEO } from "@/components/SEO";
 import { ImportedPageBody } from "@/components/ImportedPageBody";
-import { getImportedPage } from "@/lib/importedContent";
+import { useImportedPage } from "@/lib/importedContent";
 import { BLOG_POSTS } from "@/data/blogIndex";
+import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
   const slug = params?.slug ?? "";
   const post = BLOG_POSTS.find((p) => p.slug === slug);
-  const page = getImportedPage(slug);
+  const { page, loading } = useImportedPage(slug);
 
-  if (!post || !page) {
-    return (
-      <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-        <h1 className="text-3xl font-bold">Post not found</h1>
-        <Link href="/blog" className="mt-6 inline-block text-cyan-600 underline">
-          Back to blog
-        </Link>
-      </div>
-    );
-  }
+  if (!post) return <Missing />;
+  if (loading) return <RouteSkeleton />;
+  if (!page) return <Missing />;
 
   return (
     <>
@@ -38,5 +32,16 @@ export default function BlogPost() {
       />
       <ImportedPageBody page={page} kicker="Blog" ctaLabel="Discuss your project" />
     </>
+  );
+}
+
+function Missing() {
+  return (
+    <div className="mx-auto max-w-3xl px-6 py-32 text-center">
+      <h1 className="text-3xl font-bold">Post not found</h1>
+      <Link href="/blog" className="mt-6 inline-block text-cyan-600 underline">
+        Back to blog
+      </Link>
+    </div>
   );
 }

@@ -6,7 +6,8 @@ import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from 
 import { BLOG_POSTS } from "@/data/blogIndex";
 import { PORTFOLIO } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
-import { getImportedPage } from "@/lib/importedContent";
+import { SERVICE_DESCRIPTIONS } from "@/data/serviceDescriptions";
+import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
 
 const FEATURED_SERVICES = [
   "ai-development",
@@ -106,7 +107,7 @@ export default function Home() {
                     {s.name}
                   </h3>
                   <p className="mt-3 line-clamp-3 text-sm text-slate-600 dark:text-slate-400">
-                    {getImportedPage(s.slug)?.description?.slice(0, 140) || "Production-grade engineering for ambitious teams."}
+                    {SERVICE_DESCRIPTIONS[s.slug] || ""}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-600">
                     Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -164,7 +165,8 @@ export default function Home() {
           <SectionHeader kicker="Portfolio" title="Selected work" link={{ href: "/portfolio", label: "Full portfolio" }} />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PORTFOLIO.slice(0, 6).map((p) => {
-              const data = getImportedPage(p.importedSlug);
+              const fileSlug = "em_portfolios__" + p.importedSlug.replace("em_portfolios/", "");
+              const data = PORTFOLIO_MEDIA[fileSlug];
               return (
                 <Link
                   key={p.slug}

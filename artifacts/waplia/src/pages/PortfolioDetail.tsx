@@ -1,30 +1,35 @@
 import { useRoute, Link } from "wouter";
 import { SEO } from "@/components/SEO";
 import { ImportedPageBody } from "@/components/ImportedPageBody";
+import { useImportedPage } from "@/lib/importedContent";
 import { PORTFOLIO } from "@/data/canonical";
-import { getImportedPage } from "@/lib/importedContent";
+import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 export default function PortfolioDetail() {
   const [, params] = useRoute("/portfolio/:slug");
   const slug = params?.slug ?? "";
   const item = PORTFOLIO.find((p) => p.slug === slug);
-  const page = item ? getImportedPage(item.importedSlug) : undefined;
+  const { page, loading } = useImportedPage(item?.importedSlug ?? "");
 
-  if (!item || !page) {
-    return (
-      <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-        <h1 className="text-3xl font-bold">Project not found</h1>
-        <Link href="/portfolio" className="mt-6 inline-block text-cyan-600 underline">
-          Back to portfolio
-        </Link>
-      </div>
-    );
-  }
+  if (!item) return <Missing />;
+  if (loading) return <RouteSkeleton />;
+  if (!page) return <Missing />;
 
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
       <ImportedPageBody page={page} kicker="Portfolio" />
     </>
+  );
+}
+
+function Missing() {
+  return (
+    <div className="mx-auto max-w-3xl px-6 py-32 text-center">
+      <h1 className="text-3xl font-bold">Project not found</h1>
+      <Link href="/portfolio" className="mt-6 inline-block text-cyan-600 underline">
+        Back to portfolio
+      </Link>
+    </div>
   );
 }

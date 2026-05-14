@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { SEO } from "@/components/SEO";
 import { COMPANY } from "@/data/companyInfo";
-import { getImportedPage } from "@/lib/importedContent";
+import { useImportedPage } from "@/lib/importedContent";
 
 export default function About() {
-  const page = getImportedPage("about-us");
+  const { page } = useImportedPage("about-us");
   const introParagraphs = page?.intro ?? [];
   const sections = page?.sections ?? [];
 
@@ -26,9 +26,9 @@ export default function About() {
               About Us
             </span>
             <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
-              {COMPANY.tagline}
+              {page?.h1 || COMPANY.tagline}
             </h1>
-            <p className="mt-6 text-lg text-slate-300">{COMPANY.description}</p>
+            <p className="mt-6 text-lg text-slate-300">{page?.description || COMPANY.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Stat label="Countries served" value={`${COMPANY.countriesServed}+`} />
               <Stat label="Operating regions" value={`${COMPANY.regions.length}`} />

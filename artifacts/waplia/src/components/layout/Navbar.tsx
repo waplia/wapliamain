@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
@@ -18,6 +18,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [, navigate] = useLocation();
 
   useEffect(() => {
@@ -32,6 +33,7 @@ export function Navbar() {
     navigate(href);
     close();
     setMobileOpen(false);
+    setMobileSection(null);
   };
 
   return (
@@ -45,7 +47,7 @@ export function Navbar() {
       onMouseLeave={close}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:h-20">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-sm font-bold text-white">
             W
           </div>
@@ -81,7 +83,6 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen((v) => !v)}
           className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 dark:text-slate-200"
@@ -91,7 +92,7 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mega menus */}
+      {/* Desktop mega menus — full lists, no truncation */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -99,7 +100,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white shadow-2xl lg:block dark:border-slate-800 dark:bg-slate-950"
+            className="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white shadow-2xl lg:block dark:border-slate-800 dark:bg-slate-950 max-h-[80vh] overflow-y-auto"
           >
             {open === "services" && (
               <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3 lg:grid-cols-4">
@@ -107,7 +108,7 @@ export function Navbar() {
                   <div key={g.group}>
                     <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-cyan-600">{g.group}</h4>
                     <ul className="space-y-1.5">
-                      {g.items.slice(0, 6).map((it) => (
+                      {g.items.map((it) => (
                         <li key={it.slug}>
                           <button
                             onClick={() => go(`/services/${it.slug}`)}
@@ -117,13 +118,6 @@ export function Navbar() {
                           </button>
                         </li>
                       ))}
-                      {g.items.length > 6 && (
-                        <li>
-                          <Link href="/services" onClick={close} className="text-xs font-semibold text-fuchsia-600">
-                            +{g.items.length - 6} more →
-                          </Link>
-                        </li>
-                      )}
                     </ul>
                   </div>
                 ))}
@@ -144,7 +138,7 @@ export function Navbar() {
             )}
             {open === "trending" && (
               <div className="mx-auto grid max-w-7xl gap-2 px-6 py-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-                {TRENDING_SOLUTIONS.slice(0, 30).map((it) => (
+                {TRENDING_SOLUTIONS.map((it) => (
                   <button
                     key={it.slug}
                     onClick={() => go(`/trending-solutions/${it.slug}`)}
@@ -153,13 +147,6 @@ export function Navbar() {
                     {it.name}
                   </button>
                 ))}
-                <Link
-                  href="/trending-solutions"
-                  onClick={close}
-                  className="col-span-full mt-2 text-sm font-semibold text-fuchsia-600"
-                >
-                  View all {TRENDING_SOLUTIONS.length} solutions →
-                </Link>
               </div>
             )}
             {open === "hire" && (
@@ -179,24 +166,105 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer with full nested mega-menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 max-h-[80vh] overflow-y-auto"
+            className="lg:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 max-h-[85vh] overflow-y-auto"
           >
-            <div className="px-6 py-4">
+            <div className="px-4 py-2">
               {NAV_ITEMS.map((it) => (
-                <button
-                  key={it.href}
-                  onClick={() => go(it.href)}
-                  className="block w-full py-3 text-left text-base font-medium text-slate-800 dark:text-slate-100 border-b border-slate-100 dark:border-slate-900"
-                >
-                  {it.label}
-                </button>
+                <div key={it.href} className="border-b border-slate-100 dark:border-slate-900">
+                  {it.mega ? (
+                    <>
+                      <button
+                        onClick={() => setMobileSection((s) => (s === it.mega ? null : it.mega!))}
+                        className="flex w-full items-center justify-between py-3 text-left text-base font-semibold text-slate-800 dark:text-slate-100"
+                      >
+                        <span>{it.label}</span>
+                        <ChevronRight
+                          className={cn("h-4 w-4 transition", mobileSection === it.mega && "rotate-90")}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {mobileSection === it.mega && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pb-3 pl-3">
+                              <button
+                                onClick={() => go(it.href)}
+                                className="block w-full py-2 text-left text-sm font-semibold text-cyan-600"
+                              >
+                                View all →
+                              </button>
+                              {it.mega === "services" &&
+                                SERVICE_GROUPS.map((g) => (
+                                  <div key={g.group} className="mt-2">
+                                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                      {g.group}
+                                    </div>
+                                    {g.items.map((s) => (
+                                      <button
+                                        key={s.slug}
+                                        onClick={() => go(`/services/${s.slug}`)}
+                                        className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
+                                      >
+                                        {s.name}
+                                      </button>
+                                    ))}
+                                  </div>
+                                ))}
+                              {it.mega === "industries" &&
+                                INDUSTRIES.map((s) => (
+                                  <button
+                                    key={s.slug}
+                                    onClick={() => go(`/industries/${s.slug}`)}
+                                    className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
+                                  >
+                                    {s.name}
+                                  </button>
+                                ))}
+                              {it.mega === "trending" &&
+                                TRENDING_SOLUTIONS.map((s) => (
+                                  <button
+                                    key={s.slug}
+                                    onClick={() => go(`/trending-solutions/${s.slug}`)}
+                                    className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
+                                  >
+                                    {s.name}
+                                  </button>
+                                ))}
+                              {it.mega === "hire" &&
+                                HIRE_DEVELOPERS.map((s) => (
+                                  <button
+                                    key={s.slug}
+                                    onClick={() => go(`/hire/${s.slug}`)}
+                                    className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
+                                  >
+                                    {s.name}
+                                  </button>
+                                ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => go(it.href)}
+                      className="block w-full py-3 text-left text-base font-semibold text-slate-800 dark:text-slate-100"
+                    >
+                      {it.label}
+                    </button>
+                  )}
+                </div>
               ))}
             </div>
           </motion.div>
