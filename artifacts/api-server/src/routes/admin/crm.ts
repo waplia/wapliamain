@@ -3,8 +3,13 @@ import { db, crmSettings } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { testCrmWebhook } from "../../lib/crm";
+import { requireSuperAdmin } from "../../lib/auth";
 
 const router: IRouter = Router();
+
+// CRM settings include secrets (authHeader); restrict the entire module to
+// super_admin so editor/viewer roles can never read or modify them.
+router.use(requireSuperAdmin);
 
 router.get("/", async (_req, res) => {
   const [row] = await db.select().from(crmSettings).limit(1);

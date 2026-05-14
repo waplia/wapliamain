@@ -58,12 +58,29 @@ function escape(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// Only allow safe URL schemes in markdown links so untrusted CMS content
+// cannot inject `javascript:` or `data:` URLs into the public site. Anything
+// that doesn't pass is rendered as a relative `#`.
+function safeUrl(raw: string): string {
+  const trimmed = raw.trim();
+  if (/^(https?:|mailto:|tel:|\/|#|\.)/i.test(trimmed)) {
+    return trimmed
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+  return "#";
+}
+
 function inline(s: string): string {
   return escape(s)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, text: string, url: string) =>
+      `<a href="${safeUrl(url)}" target="_blank" rel="noreferrer noopener">${text}</a>`,
+    );
 }
 
 export function renderMarkdown(src: string): string {
