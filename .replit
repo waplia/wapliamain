@@ -34,6 +34,4 @@ externalPort = 3000
 [userenv]
 
 [userenv.shared]
-ADMIN_JWT_SECRET = "L1zoG5mHNmUT2S5woVGyQzkTtvV3hvhNOoNfbbpmr6OIO15axHSXBbi52GSRDW0X"
 ADMIN_BOOTSTRAP_EMAIL = "admin@waplia.com"
-ADMIN_BOOTSTRAP_PASSWORD = "ChangeMe!2026"
