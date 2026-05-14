@@ -112,7 +112,7 @@ export default function BlogPost() {
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300 backdrop-blur"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                <Link href="/blog" className="hover:text-cyan-200">Insights</Link>
+                <Link href="/blog" className="hover:text-cyan-200">Blog</Link>
               </motion.span>
               <motion.h1
                 initial={{ opacity: 0, y: 14 }}
