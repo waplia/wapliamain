@@ -269,5 +269,10 @@
       "question": "10. How to choose the right full-stack development company?",
       "answer": "Seek experience, domain expertise, transparency in communication, and scalability. When selecting a full-stack development company, also search for these things, such as a strong portfolio and post-launch support."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/custom-software-development-process-cost-benefits.png",
+    "4": "/blog-images/library/build-asset-tracking-software-system-for-business.jpg",
+    "6": "/blog-images/library/python-development-benefits.jpg"
+  }
 }

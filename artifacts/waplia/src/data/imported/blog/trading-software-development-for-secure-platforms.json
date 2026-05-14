@@ -377,5 +377,10 @@
       "question": "9. How does Waplia deliver effective trading platform development services?",
       "answer": "Waplia starts with clear discovery and maps real business needs. The team designs secure, scalable architecture, then builds custom trading software with tight integrations. They tune performance, test under heavy load, and support the platform after launch so growth stays smooth."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/build-ewallet-app.png",
+    "6": "/blog-images/library/fintech-software-development-complete-guide.jpg",
+    "10": "/blog-images/library/secure-cloud-computing-services.jpg"
+  }
 }

@@ -296,5 +296,10 @@
       "question": "10. Why should you choose Waplia to provide healthcare app development services?",
       "answer": "Waplia is a reliable healthcare app development company offering comprehensive solutions that are cost-effective strategies for regulatory compliance, high-tech integration, and the ability to provide long-term support that ensures the ability to scale and develop efficient healthcare apps."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/car-wash-app-development-features-cost-benefits-guide.jpg",
+    "4": "/blog-images/library/dog-walking-app-development-guide.png",
+    "7": "/blog-images/library/home-services-app-development-guide.png"
+  }
 }

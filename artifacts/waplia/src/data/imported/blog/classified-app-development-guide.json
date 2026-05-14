@@ -137,5 +137,10 @@
       "question": "10. What is the reason why businesses should consider professionals for the development of their classified application?",
       "answer": "Professional development companies offer expert knowledge in UX/UI design and development, safe code, scalable design, and support for the long term. The application will run smoothly, is secure, and is able to grow in response to growing demand from users."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/ev-charging-station-finder-app-development-guide.png",
+    "3": "/blog-images/library/influencer-marketing-app-development-guide.png",
+    "5": "/blog-images/library/mobile-app-testing-guide.png"
+  }
 }

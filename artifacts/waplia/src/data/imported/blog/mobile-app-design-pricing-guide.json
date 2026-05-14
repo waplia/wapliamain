@@ -242,5 +242,10 @@
       "question": "10. How can the design of mobile apps impact the branding of my application?",
       "answer": "The first impression is shaped through design. The look and function of a user-friendly app can help establish the brand’s image as well as a source of confidence for the users and differentiate your business from its rivals. Good branding in UI/UX design ensures long-term user loyalty."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/fleet-management-app-for-logistics.png",
+    "3": "/blog-images/library/laundry-app-development-for-business-growth.png",
+    "5": "/blog-images/library/ott-app-development-guide.png"
+  }
 }

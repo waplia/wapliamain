@@ -323,5 +323,10 @@
       "question": "10. Is hiring a hybrid application development firm better than hiring independent contractors?",
       "answer": "Employing a business that employs you provides the complete team with an organized process. It guarantees better service, quality, and prompt delivery. The cost of freelancers is less expensive when it comes to smaller tasks. It all depends on the project’s size and the complexity."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-django-developers-guide.jpg",
+    "5": "/blog-images/library/hire-app-developers-cost.jpg",
+    "8": "/blog-images/library/role-of-custom-software-developer.jpg"
+  }
 }

@@ -173,5 +173,10 @@
       "question": "10. What are the best ways for aviation companies to select the most suitable software development partner?",
       "answer": "Businesses should choose an agency for development that has knowledge of aviation technology, understanding of the regulations that govern the industry, and knowledge in cloud-based solutions that are scalable, as well as the capability to develop secure and custom aviation software."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/cost-to-develop-a-music-streaming-app.png",
+    "5": "/blog-images/library/why-mobile-apps-drive-digital-transformation-success.png",
+    "8": "/blog-images/library/podcast-app-development-guide.png"
+  }
 }

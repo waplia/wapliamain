@@ -269,5 +269,10 @@
       "question": "10. What is the reason why businesses should select the best mobile app development business to test their apps?",
       "answer": "A professional mobile app development firm offers well-defined QA techniques, cutting-edge technology, and experienced testers to provide secure mobile app development services with the least risk."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/salon-app-development-features-cost-benefits.jpg",
+    "4": "/blog-images/library/ticketing-app-development-guide.jpg",
+    "6": "/blog-images/library/business-app-development-cost-types.png"
+  }
 }

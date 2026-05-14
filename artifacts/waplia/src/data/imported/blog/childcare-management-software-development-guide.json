@@ -296,5 +296,10 @@
       "question": "10. How should a company choose the right childcare software development company?",
       "answer": "While selecting an appropriate partner for development of childcare software solution, one need to consider the firm’s capabilities and technical skills, product range, security policies, customization options, post-launch services, etc."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/top-angularjs-development-mistakes-to-avoid.png",
+    "4": "/blog-images/library/mean-stack-development-guide.jpg",
+    "7": "/blog-images/library/complete-guide-automotive-app-development-cost-trends.jpg"
+  }
 }

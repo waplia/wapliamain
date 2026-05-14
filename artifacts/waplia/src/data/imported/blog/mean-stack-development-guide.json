@@ -350,5 +350,10 @@
       "question": "10. Will MEAN stack technologies be in demand till 2026?",
       "answer": "Yes, MEAN stack development is rising in popularity due to its effectiveness and scalability. Most of the companies like to use it while developing the modern web applications. Significance in 2026: Full-stack JavaScript technique ."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/pos-software-development-guide-features-types-cost.jpg",
+    "5": "/blog-images/library/complete-web-portal-development-guide.jpg",
+    "9": "/blog-images/library/why-mobile-apps-drive-digital-transformation-success.png"
+  }
 }

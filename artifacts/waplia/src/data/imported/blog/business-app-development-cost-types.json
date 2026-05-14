@@ -233,5 +233,10 @@
       "question": "10. Does Waplia offer full business app development services and support?",
       "answer": "Absolutely, Waplia provides complete business application development services, including designing, developing, testing, deployment, and after-launch support for maintenance."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/utility-app-development-process-features-monetization.jpg",
+    "5": "/blog-images/library/classified-app-development-guide.jpg",
+    "8": "/blog-images/library/entertainment-app-development-features-cost-process.jpg"
+  }
 }

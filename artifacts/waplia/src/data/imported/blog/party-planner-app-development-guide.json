@@ -269,5 +269,10 @@
       "question": "10. Why should you choose Waplia to develop your party planner app?",
       "answer": "Waplia provides custom-designed app solutions that are modern in design and sophisticated in technology. They offer end-to-end design, testing, and support. The apps they offer are focused on speed as well as scalability and customer experience."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/aviation-software-development-features-process-and-trends.jpg",
+    "4": "/blog-images/library/pos-software-development-guide-features-types-cost.jpg",
+    "6": "/blog-images/library/complete-web-portal-development-guide.jpg"
+  }
 }

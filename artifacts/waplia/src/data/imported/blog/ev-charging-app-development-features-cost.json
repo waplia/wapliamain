@@ -328,5 +328,10 @@
       "question": "10. Why should businesses invest in EV charging app development by 2026?",
       "answer": "The EV bubble is growing in estimate, with potentially thousands of electric cars projected to hit the roads as early as 2030. Investing in EV charging applications will help businesses position themselves in a growing market, meeting the essential needs of EV drivers."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/startup-app-development-build-scalable-apps-for-startups.jpg",
+    "5": "/blog-images/library/android-app-development-for-startups.png",
+    "9": "/blog-images/library/complete-astrology-app-development-guide.png"
+  }
 }

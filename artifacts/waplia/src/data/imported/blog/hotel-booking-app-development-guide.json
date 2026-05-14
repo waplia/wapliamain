@@ -296,5 +296,10 @@
       "question": "10. How do I select the best hotel booking app development company?",
       "answer": "When you are choosing a development partner, scrutinize their industry experience, portfolio of work, technology capabilities, and post-launch support. Waplia-like companies offer an end-to-end hotel booking app development service, which includes designing, building, testing, launching, and then looking after it in the long run."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/android-app-development-for-startups.png",
+    "4": "/blog-images/library/complete-astrology-app-development-guide.png",
+    "7": "/blog-images/library/ev-charging-app-development-features-cost.jpg"
+  }
 }

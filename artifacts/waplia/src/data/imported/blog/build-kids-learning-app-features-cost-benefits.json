@@ -263,5 +263,10 @@
       "question": "10. What are the reasons why businesses should spend money on apps that teach kids?",
       "answer": "Demand for online education as well as interactive tools for learning has been growing quickly across the globe. Learning apps for children offer companies the chance to tap into the growing EdTech market. Additionally, they can generate income by the purchase of subscriptions or premium content or partnerships with schools."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/build-education-app-features-cost-process.jpg",
+    "5": "/blog-images/library/school-management-software-development-guide.jpg",
+    "8": "/blog-images/library/build-a-tutor-app-features-process-cost-guide.jpg"
+  }
 }

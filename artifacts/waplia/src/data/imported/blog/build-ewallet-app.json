@@ -323,5 +323,10 @@
       "question": "10. Do businesses need a development company for eWallet apps?",
       "answer": "Yes, companies like PayPal show how strong technical development creates successful payment platforms."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/trading-software-development-for-secure-platforms.png",
+    "5": "/blog-images/library/fintech-software-development-complete-guide.jpg",
+    "8": "/blog-images/library/on-demand-app-development.png"
+  }
 }

@@ -313,5 +313,10 @@
       "question": "10. How do apps for courier delivery help in logistics and efficiency?",
       "answer": "Courier apps streamline sending, condense delivery routes, and present up-to-the-minute tracking information. They decrease delivery and operational transparency issues. Analytics also allow companies to perform better over time."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/medicine-delivery-app-revolutionizing-healthcare-access.png",
+    "5": "/blog-images/library/magento-development-services.jpg",
+    "8": "/blog-images/library/build-a-powerful-grocery-delivery-app.png"
+  }
 }

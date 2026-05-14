@@ -253,5 +253,10 @@
       "question": "10. How to ensure you get the right Ionic developer?",
       "answer": "Go through their portfolios, do some tests on the technical end, test them as communicators, and check reference clients before making an informed decision."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/how-to-hire-ai-developers-cost-skills-guide.jpg",
+    "4": "/blog-images/library/hire-software-developers-skills-costs-benefits.jpg",
+    "6": "/blog-images/library/hire-mobile-app-developers-cost-process-models.jpg"
+  }
 }

@@ -313,5 +313,10 @@
       "question": "10. Can I pay online through an app at a car wash?",
       "answer": "Most car wash applications featured have an encrypted payment gateway such as PayPal, so the user can pay online in a few clicks via credit wallets or cards to create a seamless booking experience and online payment process."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/news-app-development-guide.png",
+    "5": "/blog-images/library/real-estate-app-development-features-trends.jpg",
+    "8": "/blog-images/library/taxi-booking-app-development-features-cost-process.jpg"
+  }
 }

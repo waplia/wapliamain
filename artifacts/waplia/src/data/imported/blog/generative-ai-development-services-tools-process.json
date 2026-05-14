@@ -242,5 +242,10 @@
       "question": "10. Why should you work with a generative AI development company instead of building in-house?",
       "answer": "Collaborating with an AI development company mitigates the risk, accelerates its deployment, and gives exposure to experienced AI engineers. There is no need to invest heavily in infrastructure at the start, and it also minimizes the learning curve. This allows business owners to focus on the strategy and professionals to tackle the technical execution."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/top-ai-trends-for-business.png",
+    "3": "/blog-images/library/ai-transforms-user-matching-in-dating-apps.png",
+    "5": "/blog-images/library/importance-of-ai-for-business-growth.png"
+  }
 }

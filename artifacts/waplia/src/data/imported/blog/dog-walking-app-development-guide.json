@@ -377,5 +377,10 @@
       "question": "10. Can both sides give ratings after the service?",
       "answer": "Yes, owners rate walkers, and walkers can rate the job too. This keeps things fair, honest, and safe for everyone on the platform."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/matrimonial-app-development-complete-guide-to-build-app.jpg",
+    "6": "/blog-images/library/packers-and-movers-app-development-cost-features-guide.jpg",
+    "10": "/blog-images/library/shopping-app-development-features-cost-guide.jpg"
+  }
 }

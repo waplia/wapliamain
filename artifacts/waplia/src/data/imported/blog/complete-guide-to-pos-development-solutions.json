@@ -323,5 +323,10 @@
       "question": "10. Why should companies invest in the development of custom POS creation in 2026?",
       "answer": "The use of digital payments, AI-driven analytics, and omnichannel retail strategies is on the rise, calling for a scalable and secure POS system for any business. The Custom POS solution brings efficiency, advances customer experience, compliance, and long time market competitiveness."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/restaurant-app-development-guide.jpg",
+    "5": "/blog-images/library/food-donation-app-development-features-process-cost.jpg",
+    "8": "/blog-images/library/build-asset-tracking-software-system-for-business.jpg"
+  }
 }

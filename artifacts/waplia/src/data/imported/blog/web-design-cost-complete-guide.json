@@ -323,5 +323,10 @@
       "question": "10. Is investing in an experienced web designer worth the cost?",
       "answer": "It is true that investing in a professional web design will boost your brand’s credibility in user experience as well as the search engine ranking. The design of a website is able to improve conversion rates and aid longer-term business growth. It provides value that is much greater than what is initially incurred."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/restaurant-app-development-guide.jpg",
+    "5": "/blog-images/library/food-donation-app-development-features-process-cost.jpg",
+    "8": "/blog-images/library/cakephp-development-cost-features.png"
+  }
 }

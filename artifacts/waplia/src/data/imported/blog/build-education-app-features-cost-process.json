@@ -323,5 +323,10 @@
       "question": "10. Why hire a professional education app development company?",
       "answer": "A seasoned education app development firm has the ability to create scalable as well as secure education platforms. Professionally trained developers provide better user interface performance, speedier development, and stable long-term maintenance."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/build-kids-learning-app-features-cost-benefits.jpg",
+    "5": "/blog-images/library/school-management-software-development-guide.jpg",
+    "8": "/blog-images/library/build-a-tutor-app-features-process-cost-guide.jpg"
+  }
 }

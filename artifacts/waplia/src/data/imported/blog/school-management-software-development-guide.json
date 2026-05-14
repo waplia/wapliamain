@@ -233,5 +233,10 @@
       "question": "10. Are school management programs secure?",
       "answer": "Schools can expect some security features like encrypted storage of the data, role-based access control, and routine backup from the latest software. It helps to keep students’ personal and academic information safe."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/build-kids-learning-app-features-cost-benefits.jpg",
+    "5": "/blog-images/library/build-a-tutor-app-features-process-cost-guide.jpg",
+    "8": "/blog-images/library/build-education-app-features-cost-process.jpg"
+  }
 }

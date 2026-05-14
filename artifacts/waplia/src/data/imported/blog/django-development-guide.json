@@ -323,5 +323,10 @@
       "question": "10. Which is the most reliable Django design company?",
       "answer": "Pick a Django development firm that has an established track record, a solid portfolio, and customer feedback. Ensure that they will be able to offer scalable solutions as well as continued support and knowledge on modern technology."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/codeigniter-development-services.jpg",
+    "5": "/blog-images/library/fast-scalable-nodejs-development-services.jpg",
+    "8": "/blog-images/library/laravel-web-development-guide.jpg"
+  }
 }

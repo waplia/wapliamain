@@ -253,5 +253,10 @@
       "question": "10. Why should you choose Waplia for your astrology application development?",
       "answer": "They provide complete astrology application creation solutions, which include UI/UX designs, AI integration, real-time consult systems, and safe cloud infrastructure. The team is focused on scaling safe, user-friendly, and secure software for astrology that is tailored to the needs of businesses."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/fleet-management-app-for-logistics.png",
+    "4": "/blog-images/library/laundry-app-development-for-business-growth.png",
+    "6": "/blog-images/library/news-app-development-guide.png"
+  }
 }

@@ -377,5 +377,10 @@
       "question": "10. Can loyalty programs be added to increase repeat customers?",
       "answer": "Yes, reward points, referral bonuses, subscription discounts, and refill reminders can be built into the system to boost retention."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/on-demand-app-development.png",
+    "6": "/blog-images/library/magento-development-services.jpg",
+    "10": "/blog-images/library/courier-delivery-app-development-guide.png"
+  }
 }

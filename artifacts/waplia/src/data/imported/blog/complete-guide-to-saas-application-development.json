@@ -350,5 +350,10 @@
       "question": "10. How can you pick the most suitable SaaS design company?",
       "answer": "Choose a business that has established SaaS knowledge, tech expertise, open communications, development that is security-first, and dependable after-launch service."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/web-design-cost-complete-guide.jpg",
+    "5": "/blog-images/library/pos-software-development-guide-features-types-cost.jpg",
+    "9": "/blog-images/library/hire-app-developers-for-scalable-mobile-apps.jpg"
+  }
 }

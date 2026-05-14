@@ -339,5 +339,10 @@
       "question": "10. What are the most recent developments in the development of restaurant apps?",
       "answer": "The latest trends include AI-powered personalization. Contactless ordering, real-time monitoring, cloud kitchen integration, voice ordering, and the latest UX design."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/full-stack-development-guide.jpg",
+    "5": "/blog-images/library/car-rental-software-development-features-cost-process.jpg",
+    "9": "/blog-images/library/software-product-development-guide.jpg"
+  }
 }

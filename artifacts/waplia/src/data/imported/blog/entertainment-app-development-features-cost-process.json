@@ -296,5 +296,10 @@
       "question": "10. What are the benefits of building an entertainment app for businesses?",
       "answer": "The entertainment apps reward the businesses by providing a platform to reach a world map of audiences, increasing the customer engagement, gaining the revenue at regular intervals, enhancing the exposure to the brand, and getting the priceless information from the analysis of users."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/home-services-app-development-guide.png",
+    "4": "/blog-images/library/matrimonial-app-development-complete-guide-to-build-app.jpg",
+    "7": "/blog-images/library/packers-and-movers-app-development-cost-features-guide.jpg"
+  }
 }

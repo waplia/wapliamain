@@ -205,5 +205,10 @@
       "question": "10. Which is the most reliable Vue.js development firm?",
       "answer": "In order to select the best company, look at their portfolios as well as their expertise and feedback. Make sure they provide excellent service and communication, as well as post-launch assistance. An experienced partner can provide quality and scalable solutions."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/django-development-guide.jpg",
+    "4": "/blog-images/library/fast-scalable-nodejs-development-services.jpg",
+    "6": "/blog-images/library/laravel-web-development-guide.jpg"
+  }
 }

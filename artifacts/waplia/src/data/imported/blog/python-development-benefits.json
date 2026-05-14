@@ -173,5 +173,10 @@
       "question": "10. Why should businesses opt for a Python development firm?",
       "answer": "A Python development company provides expert advice, development, and scalable solutions. The company utilizes state-of-the-art tools as well as frameworks for developing quality applications. Faster deployment and continuous support to the companies. This ensures not only long-term sustainability but also the functioning of the software."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/restaurant-app-development-guide.jpg",
+    "5": "/blog-images/library/custom-software-development-process-cost-benefits.png",
+    "8": "/blog-images/library/build-asset-tracking-software-system-for-business.jpg"
+  }
 }

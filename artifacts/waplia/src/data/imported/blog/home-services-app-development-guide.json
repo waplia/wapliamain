@@ -323,5 +323,10 @@
       "question": "10. How should I select a home services app development partner?",
       "answer": "Choose a partner based on:Portfolio of on-demand appsIndustry experienceClient reviews and case studiesTechnology expertisePost-launch support capabilities"
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/classified-app-development-guide.jpg",
+    "5": "/blog-images/library/entertainment-app-development-features-cost-process.jpg",
+    "8": "/blog-images/library/hotel-booking-app-development-guide.png"
+  }
 }

@@ -206,5 +206,10 @@
       "question": "10. Why should companies spend money on a pest management application?",
       "answer": "The investment in a pest management application can help automatize operations and enhance customer service. The app improves booking efficiency and helps improve customer service. It ultimately results in greater growth in business and better satisfaction of customers."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/laundry-app-development-for-business-growth.png",
+    "4": "/blog-images/library/news-app-development-guide.png",
+    "7": "/blog-images/library/salon-app-development-features-cost-benefits.jpg"
+  }
 }

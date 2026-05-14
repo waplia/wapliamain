@@ -296,5 +296,10 @@
       "question": "10. How to Start Developing an app for packers and movers for companies?",
       "answer": "Companies can start by doing market research, making feature designs, and searching for the best company to work with. The process that comes after this is UI/UX design, followed by development and testing, launch, and updates at intervals."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/dating-app-development-guide.png",
+    "4": "/blog-images/library/fleet-management-app-for-logistics.png",
+    "7": "/blog-images/library/laundry-app-development-for-business-growth.png"
+  }
 }

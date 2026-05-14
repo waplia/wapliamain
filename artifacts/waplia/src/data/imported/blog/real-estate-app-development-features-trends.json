@@ -350,5 +350,10 @@
       "question": "10. How can a real estate app development company help your business?",
       "answer": "A reputable developer of real estate apps can provide complete services such as market research, design of UI/UX, development, testing, deployment, and ongoing maintenance to create an extremely efficient property application that’s customized to meet your specific business needs."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/ott-app-development-guide.png",
+    "5": "/blog-images/library/shopping-app-development-features-cost-guide.jpg",
+    "9": "/blog-images/library/utility-app-development-process-features-monetization.jpg"
+  }
 }

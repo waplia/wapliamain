@@ -377,5 +377,10 @@
       "question": "10. Why choose a custom grocery app over ready-made platforms?",
       "answer": "Custom grocery app development gives full control over design, features, pricing rules, and growth plans, while ready-made tools often limit flexibility and long-term success."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/complete-astrology-app-development-guide.png",
+    "6": "/blog-images/library/ev-charging-app-development-features-cost.jpg",
+    "10": "/blog-images/library/hotel-booking-app-development-guide.png"
+  }
 }

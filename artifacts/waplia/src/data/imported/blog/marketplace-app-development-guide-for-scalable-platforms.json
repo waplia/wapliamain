@@ -323,5 +323,10 @@
       "question": "10. How long will it take to develop a marketplace app?",
       "answer": "Based on the level of complexity and number of features available, creating an app for the marketplace typically takes three to nine months in terms of the design, development, testing, and deployment."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/food-delivery-app-development-cost.jpg",
+    "5": "/blog-images/library/build-a-powerful-grocery-delivery-app.png",
+    "8": "/blog-images/library/on-demand-app-development.png"
+  }
 }

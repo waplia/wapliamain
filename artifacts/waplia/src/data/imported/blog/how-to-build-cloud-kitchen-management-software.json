@@ -296,5 +296,10 @@
       "question": "10. Future technologies that will affect the cloud-based kitchen applications?",
       "answer": "The future cloud kitchen platforms make use of artificial intelligence-driven demand forecasting. IoT-powered monitoring of kitchens, prescriptive maintenance, and cloud-native design, as well as immersive technologies such as VR to train staff."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/secure-cloud-computing-services.jpg",
+    "4": "/blog-images/library/school-management-software-development-guide.jpg",
+    "7": "/blog-images/library/build-kids-learning-app-features-cost-benefits.jpg"
+  }
 }

@@ -377,5 +377,10 @@
       "question": "10. Do startups have the cash to shell out for iPhone app developers?",
       "answer": "Yes. One way startups can save money is through hiring freelance, remote, or outsourced iOS developers without having to assemble the entire in-house team."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/role-of-custom-software-developer.jpg",
+    "6": "/blog-images/library/hire-xamarin-app-developers-guide.jpg",
+    "10": "/blog-images/library/hire-saas-developers-cost-hiring-process-guide.jpg"
+  }
 }

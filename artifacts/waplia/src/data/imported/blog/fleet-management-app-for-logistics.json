@@ -207,5 +207,10 @@
       "question": "10. Do fleet management apps support real-time tracking?",
       "answer": "Yes, most fleet management app development solutions include real-time GPS tracking for better fleet visibility and control."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/video-streaming-app-development-for-ott-and-live-solutions.png",
+    "3": "/blog-images/library/classified-app-development-guide.jpg",
+    "5": "/blog-images/library/entertainment-app-development-features-cost-process.jpg"
+  }
 }

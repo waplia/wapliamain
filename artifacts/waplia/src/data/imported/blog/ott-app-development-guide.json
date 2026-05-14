@@ -377,5 +377,10 @@
       "question": "10. How can I estimate my OTT app development cost accurately?",
       "answer": "The best way is to define your features, target platforms, monetization model, and expected user volume, then consult a professional OTT app development company like Waplia for a tailored cost breakdown."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/mobile-app-testing-guide.png",
+    "6": "/blog-images/library/real-estate-app-development-features-trends.jpg",
+    "10": "/blog-images/library/taxi-booking-app-development-features-cost-process.jpg"
+  }
 }

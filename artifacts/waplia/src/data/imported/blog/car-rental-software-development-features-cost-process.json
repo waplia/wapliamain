@@ -296,5 +296,10 @@
       "question": "10. Is a custom software solution for renting cars more effective than pre-built solutions?",
       "answer": "The software for customizing car rentals offers more flexibility and capacity for companies. This allows businesses to incorporate distinctive features as well as integrate with the existing system. Solutions that are pre-designed can be faster and more affordable to use; however, they might have drawbacks. Companies looking to grow over the long term tend to prefer custom-designed solutions."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/party-planner-app-development-guide.jpg",
+    "4": "/blog-images/library/complete-guide-to-pos-development-solutions.jpg",
+    "7": "/blog-images/library/top-angularjs-development-mistakes-to-avoid.png"
+  }
 }

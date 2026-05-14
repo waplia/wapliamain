@@ -377,5 +377,10 @@
       "question": "10. What helps a dating app grow after launch?",
       "answer": "New updates help a lot. Fast support helps too. Listening to users is big. Apps that keep changing usually stay popular longer."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hotel-booking-app-development-guide.png",
+    "6": "/blog-images/library/mobile-app-design-pricing-guide.png",
+    "10": "/blog-images/library/pest-control-app-development-cost-features-guide.jpg"
+  }
 }

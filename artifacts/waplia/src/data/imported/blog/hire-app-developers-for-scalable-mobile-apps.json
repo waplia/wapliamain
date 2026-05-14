@@ -296,5 +296,10 @@
       "question": "10. How important is communication when you are hiring app developers?",
       "answer": "Transparent communication is the key to transparency. speedier feedback cycles, precise application of features, and better collaboration between developers, designers, and others."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-app-developers-cost.jpg",
+    "4": "/blog-images/library/complete-guide-to-hiring-hybrid-app-developers.jpg",
+    "7": "/blog-images/library/iphone-app-developer-hiring-guide.jpg"
+  }
 }

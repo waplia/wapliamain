@@ -296,5 +296,10 @@
       "question": "10. How does a law firm select the best developer of apps for lawyers?",
       "answer": "The law firm must choose an app development firm with expertise in the field of legal technology. They should provide security, scale, and flexible application development solutions. Reviewing their portfolio, customer reviews, and their technical know-how is essential. An experienced partner will be able to build an app for lawyers that is of high quality and is able to meet the needs of business."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/ticketing-app-development-guide.jpg",
+    "4": "/blog-images/library/business-app-development-cost-types.png",
+    "7": "/blog-images/library/dating-app-development-guide.png"
+  }
 }

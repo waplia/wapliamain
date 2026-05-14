@@ -206,5 +206,10 @@
       "question": "10. What are the reasons businesses should hire a skilled firm for developing tutor applications?",
       "answer": "Hiring an app development company will assure you that the app you want to build gets underway with the advanced technology, versatile architecture, and strict security protocols followed. Professionally trained developers provide continuous maintenance and upgrades to ensure that the app is competitive and secure."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/school-management-software-development-guide.jpg",
+    "4": "/blog-images/library/build-education-app-features-cost-process.jpg",
+    "7": "/blog-images/library/build-kids-learning-app-features-cost-benefits.jpg"
+  }
 }

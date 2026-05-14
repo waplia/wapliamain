@@ -350,5 +350,10 @@
       "question": "10. How do I choose an experienced shopping app development company?",
       "answer": "The team of professionals can provide customized design, flexible architecture, Secure payment integration, regular maintenance, and tech help. Your app will perform effectively and will support your long-term development."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/ev-charging-app-development-features-cost.jpg",
+    "5": "/blog-images/library/hotel-booking-app-development-guide.png",
+    "9": "/blog-images/library/mobile-app-design-pricing-guide.png"
+  }
 }

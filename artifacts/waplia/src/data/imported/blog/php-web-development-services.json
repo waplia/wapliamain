@@ -303,5 +303,10 @@
       "question": "10. Why should you choose Waplia to provide PHP development?",
       "answer": "Waplia provides experienced developers, proficiency in contemporary PHP frameworks, and solutions that are scalable along with support throughout the process to create high-performance web applications."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/laravel-web-development-guide.jpg",
+    "5": "/blog-images/library/vuejs-development-services-guide.jpg",
+    "8": "/blog-images/library/codeigniter-development-services.jpg"
+  }
 }

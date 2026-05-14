@@ -350,5 +350,10 @@
       "question": "10. Which is more expensive, an app that is custom-designed or a copy of an existing application?",
       "answer": "A custom app designed with distinctive features, an exclusive design, or a high-end AI capability is more expensive than just a simple copy of the existing music apps."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/restaurant-app-development-guide.jpg",
+    "5": "/blog-images/library/food-donation-app-development-features-process-cost.jpg",
+    "9": "/blog-images/library/build-asset-tracking-software-system-for-business.jpg"
+  }
 }

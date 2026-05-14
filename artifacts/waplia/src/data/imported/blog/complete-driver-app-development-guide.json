@@ -377,5 +377,10 @@
       "question": "2. How much does driver app development cost in 2026?",
       "answer": "The development costs for driver apps usually range from $20,000 to $300,000 and up as per the level of complexity, features, technologies, and the development site. Basic apps cost less, but AI-powered or enterprise-grade platforms will require a larger investment."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/home-services-app-development-guide.png",
+    "6": "/blog-images/library/matrimonial-app-development-complete-guide-to-build-app.jpg",
+    "10": "/blog-images/library/packers-and-movers-app-development-cost-features-guide.jpg"
+  }
 }

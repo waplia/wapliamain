@@ -206,5 +206,10 @@
       "question": "10. Are web-based apps for the future? next step in mobile and web development?",
       "answer": "Yes. PWAs are a combination of the most powerful characteristics of both mobile and web applications. Due to the increasing need for speedy light, portable, and cross-platform solutions The field of digital product development is increasingly using progressive web applications."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/classified-app-development-guide.jpg",
+    "4": "/blog-images/library/entertainment-app-development-features-cost-process.jpg",
+    "7": "/blog-images/library/home-services-app-development-guide.png"
+  }
 }

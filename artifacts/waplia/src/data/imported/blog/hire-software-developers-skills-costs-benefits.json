@@ -197,5 +197,10 @@
       "question": "10. How do I ensure my hired developers will be professional?",
       "answer": "Use coding assessments and technical interviews to evaluate candidates. Look into their past work and reviews by clients. Start with a small test or project. Frequent check-ins and transparency can also mean quality delivery."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-android-app-developers-for-scalable-business-apps.jpg",
+    "4": "/blog-images/library/role-of-custom-software-developer.jpg",
+    "6": "/blog-images/library/how-to-hire-ai-developers-cost-skills-guide.jpg"
+  }
 }

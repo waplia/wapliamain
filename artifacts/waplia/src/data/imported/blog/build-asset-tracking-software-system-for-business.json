@@ -293,5 +293,10 @@
       "question": "10. What is the way that companies can commercialize asset tracking packages?",
       "answer": "A number of models that could be used by businesses to monetize the asset tracking software include:SAAS pricing in subscription.Pay-per-asset tracking modelPremium feature upgradesWhite-label solutionsAdditional services such as analytics and integration of IoT devices.Such approaches to monetization will contribute to the creation of recurring income and ROI maximization."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/custom-software-development-process-cost-benefits.png",
+    "5": "/blog-images/library/aviation-software-development-features-process-and-trends.jpg",
+    "8": "/blog-images/library/pos-software-development-guide-features-types-cost.jpg"
+  }
 }

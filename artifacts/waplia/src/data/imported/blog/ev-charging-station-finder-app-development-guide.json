@@ -350,5 +350,10 @@
       "question": "10. What are the reasons businesses should start an EV charging app now?",
       "answer": "EVs are proliferating at a rapid pace. Early investment positions companies to enable market share, long-term recurring revenue, as well as support sustainability targets and an increasingly global electric mobility ecosystem."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/real-estate-app-development-features-trends.jpg",
+    "5": "/blog-images/library/taxi-booking-app-development-features-cost-process.jpg",
+    "9": "/blog-images/library/build-live-cricket-score-app-features-cost-guide.jpg"
+  }
 }

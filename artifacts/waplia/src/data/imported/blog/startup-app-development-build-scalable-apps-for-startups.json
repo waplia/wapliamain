@@ -269,5 +269,10 @@
       "question": "10. How can I select the best business to develop my startup app?",
       "answer": "If you are deciding on the app development company, be sure to consider the following aspects:Experience with startup companiesExpert technical knowledgeTransparent development processThe ability to create solutions that can scaleSupport and maintenance after launch."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/dating-app-development-guide.png",
+    "4": "/blog-images/library/fleet-management-app-for-logistics.png",
+    "7": "/blog-images/library/laundry-app-development-for-business-growth.png"
+  }
 }

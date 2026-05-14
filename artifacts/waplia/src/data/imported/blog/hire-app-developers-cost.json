@@ -242,5 +242,10 @@
       "question": "10. What can I do to reduce the expense of bringing on app developer?",
       "answer": "Create the MVP. Outsource your work smartly using pre-built software.A clear project plan also reduces unnecessary expenditures."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-saas-developers-cost-hiring-process-guide.jpg",
+    "3": "/blog-images/library/hire-mobile-app-developers-cost-guide.png",
+    "5": "/blog-images/library/hire-flutter-developers-cost-benefits-process-guide.jpg"
+  }
 }

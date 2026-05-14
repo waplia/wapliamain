@@ -269,5 +269,10 @@
       "question": "10. What are the reasons why businesses should invest in the development of automotive apps?",
       "answer": "Automotive apps can help businesses enhance the management of their fleets, improve the customer experience, and generate new revenue streams, as well as enable intelligent mobility solutions that match what’s to come from connected cars."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/podcast-app-development-guide.png",
+    "4": "/blog-images/library/complete-web-portal-development-guide.jpg",
+    "6": "/blog-images/library/web-design-cost-complete-guide.jpg"
+  }
 }

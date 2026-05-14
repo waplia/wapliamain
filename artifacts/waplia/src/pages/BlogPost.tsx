@@ -183,7 +183,19 @@ export default function BlogPost() {
       : `${import.meta.env.BASE_URL}api/blogs/${encodeURIComponent(slug)}`;
     fetch(url)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data: { blog: LiveBlog }) => { if (!cancelled) setLive(data.blog || null); })
+      .then((data: { blog: LiveBlog }) => {
+        if (cancelled) return;
+        // Treat a CMS row with no real body as "not live" so we fall back
+        // to the bundled imported content. The DB was seeded with empty
+        // stubs for every imported post; without this guard the public
+        // pages would render an empty article body.
+        const b = data.blog;
+        if (!b || !b.content || b.content.replace(/\s+/g, "").length < 20) {
+          setLive(null);
+          return;
+        }
+        setLive(b);
+      })
       .catch(() => { if (!cancelled) setLive(null); });
     return () => { cancelled = true; };
   }, [slug]);

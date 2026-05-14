@@ -173,5 +173,10 @@
       "question": "10. What are the advantages of creating a travel application?",
       "answer": "The travel apps enhance customer experiences through convenience and individualization. They can increase the number of bookings and also revenues for businesses. Automation decreases manual tasks as well as operational expenses. Automation also helps businesses to reach out to a wider public."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/aviation-software-development-features-process-and-trends.jpg",
+    "5": "/blog-images/library/pos-software-development-guide-features-types-cost.jpg",
+    "8": "/blog-images/library/complete-web-portal-development-guide.jpg"
+  }
 }

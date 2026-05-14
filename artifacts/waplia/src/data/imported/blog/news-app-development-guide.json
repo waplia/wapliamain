@@ -295,5 +295,10 @@
       "question": "10. Are news apps a great business decision in 2026?",
       "answer": "With the growth of usage of mobile news apps and increasing growing digital advertising news apps continue provide a strong revenue stream over the long term."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/android-app-development-for-startups.png",
+    "5": "/blog-images/library/complete-astrology-app-development-guide.png",
+    "9": "/blog-images/library/ev-charging-app-development-features-cost.jpg"
+  }
 }

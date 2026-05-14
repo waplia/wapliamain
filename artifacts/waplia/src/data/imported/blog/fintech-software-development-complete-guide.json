@@ -137,5 +137,10 @@
       "question": "10. How can I begin by using the fintech software development services?",
       "answer": "Contact Waplia via their official site to discuss your demands. The experts at Waplia will review your ideas, recommend the ideal fintech solutions for development to estimate your costs of developing software for fintech, and help you navigate the whole development process."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/build-ewallet-app.png",
+    "3": "/blog-images/library/trading-software-development-for-secure-platforms.png",
+    "5": "/blog-images/library/top-grocery-app-features.png"
+  }
 }

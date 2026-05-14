@@ -377,5 +377,10 @@
       "question": "10. Can a fitness app development company handle sudden user growth?",
       "answer": "Yes, with cloud scaling, the app can take more users, more traffic, and more data without slowing down."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/doctor-appointment-app-development-guide.png",
+    "6": "/blog-images/library/android-app-development-for-startups.png",
+    "10": "/blog-images/library/mobile-app-design-pricing-guide.png"
+  }
 }

@@ -323,5 +323,10 @@
       "question": "10. What is the reason for hiring an Android application developer from Waplia?",
       "answer": "Waplia has expert Android developers, development tools suitable for the app, an agile approach to project management, transparency in communications, stay connected, maintenance, and support for mobile applications, and competitive success."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-mobile-app-developers-cost-guide.png",
+    "5": "/blog-images/library/hire-flutter-developers-cost-benefits-process-guide.jpg",
+    "8": "/blog-images/library/hire-app-developers-for-scalable-mobile-apps.jpg"
+  }
 }

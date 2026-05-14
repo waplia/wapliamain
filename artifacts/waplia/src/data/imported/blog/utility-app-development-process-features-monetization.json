@@ -323,5 +323,10 @@
       "question": "10. How could Waplia aid in developing utility applications?",
       "answer": "Waplia offers complete service for developing utility apps, such as idea validation, UX/UI designing, development of tests, deployment, and ongoing maintenance. It helps create scalable, robust, secure apps designed to meet the requirements of businesses as well as overcome the challenges of development."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/startup-app-development-build-scalable-apps-for-startups.jpg",
+    "5": "/blog-images/library/build-live-cricket-score-app-features-cost-guide.jpg",
+    "8": "/blog-images/library/complete-driver-app-development-guide.jpg"
+  }
 }

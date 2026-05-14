@@ -377,5 +377,10 @@
       "question": "10. What are the mistakes I should avoid while selecting app developers from mobile?",
       "answer": "Do not select developers solely on price, ignoring review of portfolios, not paying attention to cultural compatibility and no clear specifications. These errors can cause delays, poor performance as well as increased expenses for development."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-django-developers-guide.jpg",
+    "6": "/blog-images/library/hire-app-developers-cost.jpg",
+    "10": "/blog-images/library/complete-guide-to-hiring-hybrid-app-developers.jpg"
+  }
 }

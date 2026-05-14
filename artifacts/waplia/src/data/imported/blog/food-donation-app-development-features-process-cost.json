@@ -323,5 +323,10 @@
       "question": "10. What apps can help monetize food donation?",
       "answer": "The lot of them are social good, but in fact can earn revenues through paid subscriptions and partnerships with other businesses for sponsored listings; the analytical data has value to pay for, or CSR join-ups from corporates/brands."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/full-stack-development-guide.jpg",
+    "5": "/blog-images/library/cakephp-development-cost-features.png",
+    "8": "/blog-images/library/restaurant-app-development-guide.jpg"
+  }
 }

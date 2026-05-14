@@ -377,5 +377,10 @@
       "question": "10. How can startups choose the right social media app development company",
       "answer": "Check real work, not just claims. Look for clear process, honest timelines, strong design sense, and steady support after launch. The right partner listens, explains in plain words, and builds a fast, secure platform that can grow with you."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/classified-app-development-guide.jpg",
+    "6": "/blog-images/library/entertainment-app-development-features-cost-process.jpg",
+    "10": "/blog-images/library/home-services-app-development-guide.png"
+  }
 }

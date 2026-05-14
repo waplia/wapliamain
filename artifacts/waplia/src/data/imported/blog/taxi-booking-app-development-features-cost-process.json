@@ -350,5 +350,10 @@
       "question": "10. Why should companies invest in taxi-booking application development?",
       "answer": "Taxi booking software helps enhance the efficiency of the operations in businesses as well as the consumer experience. adding to service coverage and tapping into fast-growing ride-hailing dollars."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hotel-booking-app-development-guide.png",
+    "5": "/blog-images/library/mobile-app-design-pricing-guide.png",
+    "9": "/blog-images/library/pest-control-app-development-cost-features-guide.jpg"
+  }
 }

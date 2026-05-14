@@ -377,5 +377,10 @@
       "question": "10. How come the app for food delivery is expanding at a rapid rate?",
       "answer": "The growth is driven by ease of use, smartphones, as well as digital payment. A busy life and the need for speedy service, also play a role. Cloud kitchens and other innovations have further helped to boost the market."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/medicine-delivery-app-revolutionizing-healthcare-access.png",
+    "6": "/blog-images/library/magento-development-services.jpg",
+    "10": "/blog-images/library/build-a-powerful-grocery-delivery-app.png"
+  }
 }

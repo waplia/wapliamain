@@ -350,5 +350,10 @@
       "question": "10. How Do I Select the Best Salon App Developer?",
       "answer": "When choosing an agency for development, factors such as experience in developing on-demand applications, client feedback, and technical expertise are essential, in addition to customization requests and post-launch support, to ensure that your salon application is upgradable and robust."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/social-media-app-development-for-startups.png",
+    "5": "/blog-images/library/video-streaming-app-development-for-ott-and-live-solutions.png",
+    "9": "/blog-images/library/classified-app-development-guide.jpg"
+  }
 }

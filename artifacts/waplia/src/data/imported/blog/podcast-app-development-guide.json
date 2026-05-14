@@ -242,5 +242,10 @@
       "question": "10. Do you think AI help improve the performance of your podcast and engage users?",
       "answer": "Absolutely. AI can help personalize recommendations to content and analyze user behaviour to automate tags, as well as enhance the quality of searches. The AI helps content creators better understand user preferences and enhance the content strategy."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/party-planner-app-development-guide.jpg",
+    "3": "/blog-images/library/complete-guide-to-pos-development-solutions.jpg",
+    "5": "/blog-images/library/web-design-cost-complete-guide.jpg"
+  }
 }

@@ -296,5 +296,10 @@
       "question": "10. Why should we hire a reputed CodeIgniter development company?",
       "answer": "A professional company guarantees the highest quality of software, a shorter delivery time, more secure and more efficient implementation, and ongoing support for your web application."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/vuejs-development-services-guide.jpg",
+    "4": "/blog-images/library/django-development-guide.jpg",
+    "7": "/blog-images/library/fast-scalable-nodejs-development-services.jpg"
+  }
 }

@@ -350,5 +350,10 @@
       "question": "10. What are the reasons why businesses should invest in the development of web portals?",
       "answer": "Web-based portals increase efficiency by automating workflows as well as centralizing information. They can improve the user experience through customized dashboards. Enterprises can expand their operations and enhance communications. These make portals an excellent long-term investment in digital."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/complete-guide-automotive-app-development-cost-trends.jpg",
+    "5": "/blog-images/library/top-angularjs-development-mistakes-to-avoid.png",
+    "9": "/blog-images/library/mean-stack-development-guide.jpg"
+  }
 }

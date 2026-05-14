@@ -269,5 +269,10 @@
       "question": "10. Which mistakes should I stay clear of in employing SaaS developers?",
       "answer": "Don’t prioritize cost-effectiveness over quality. Avoid not completing technical tests, disregarding SaaS previous experience, and setting clear expectations."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/hire-mobile-app-developers-cost-process-models.jpg",
+    "4": "/blog-images/library/hire-ionic-app-developers.jpg",
+    "6": "/blog-images/library/hire-django-developers-guide.jpg"
+  }
 }

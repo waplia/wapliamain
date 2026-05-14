@@ -242,5 +242,10 @@
       "question": "10. Is the influencer marketing app design ideal for startup companies?",
       "answer": "Yes, entrepreneurs can develop an MVP platform for influencers, test market demand, and then gradually increase features to minimize initial investment risk."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/entertainment-app-development-features-cost-process.jpg",
+    "3": "/blog-images/library/home-services-app-development-guide.png",
+    "5": "/blog-images/library/mobile-app-design-pricing-guide.png"
+  }
 }

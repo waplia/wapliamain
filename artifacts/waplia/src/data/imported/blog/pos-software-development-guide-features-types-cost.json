@@ -323,5 +323,10 @@
       "question": "10. How can I select the best POS software development firm?",
       "answer": "Pick a firm that has expertise in POS development and technical know-how as well as the ability to customize and solid support to guarantee a flexible and safe POS solution."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/aviation-software-development-features-process-and-trends.jpg",
+    "5": "/blog-images/library/podcast-app-development-guide.png",
+    "8": "/blog-images/library/complete-web-portal-development-guide.jpg"
+  }
 }

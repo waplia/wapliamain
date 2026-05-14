@@ -339,5 +339,10 @@
       "question": "10. How do you get your hands on the best tools for managing your supply chain?",
       "answer": "When business owners are looking for the best supply chain management application development firm, they should think about things like the company’s experience in the industry and technological know-how, its ability to make scalable solutions, its ability to integrate with other systems, its post-deployment support, and its history of successfully completing supply chain projects."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/python-development-benefits.jpg",
+    "5": "/blog-images/library/custom-software-development-process-cost-benefits.png",
+    "9": "/blog-images/library/build-asset-tracking-software-system-for-business.jpg"
+  }
 }

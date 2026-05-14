@@ -296,5 +296,10 @@
       "question": "10. Do I have the option of migrating my current eCommerce store over to Magento?",
       "answer": "It is true that Magento can be used to transfer data to other platforms. The information such as the products as well as customers and orders can be safely transferred. If you have the right help, the transfer can be completed in a short amount of time with no interruptions."
     }
-  ]
+  ],
+  "sectionImages": {
+    "1": "/blog-images/library/marketplace-app-development-guide-for-scalable-platforms.jpg",
+    "4": "/blog-images/library/courier-delivery-app-development-guide.png",
+    "7": "/blog-images/library/top-grocery-app-features.png"
+  }
 }
