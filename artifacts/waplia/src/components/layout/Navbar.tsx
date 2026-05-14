@@ -21,36 +21,43 @@ const NAV_ITEMS: Array<{ label: string; href: string; mega?: "services" | "indus
 ];
 
 // Group industries into thematic clusters for a grouped dropdown.
+// Every slug below MUST exist in INDUSTRIES (not TRENDING_SOLUTIONS) — any
+// unmatched slugs would silently disappear from the menu.
 const INDUSTRY_GROUPS: Array<{ group: string; slugs: string[] }> = [
   {
-    group: "Commerce & Hospitality",
+    group: "Education & Public Sector",
+    slugs: [
+      "education",
+      "education-app-development",
+      "education-it-solutions",
+      "government-it-solutions",
+    ],
+  },
+  {
+    group: "Finance, Energy & Construction",
+    slugs: [
+      "banking-finance-insurance-app-development",
+      "construction-software-development",
+      "energy-management-software-development",
+    ],
+  },
+  {
+    group: "Commerce, Travel & Lifestyle",
     slugs: [
       "food-restaurant-app-development",
       "travel-tours-app-development",
       "entertainment-app-development",
-      "logistics-app-development",
-    ],
-  },
-  {
-    group: "Health, Education & Public",
-    slugs: [
-      "education",
-      "healthcare-app-development",
-      "fitness-app-development",
+      "event-ticketing-app-development",
       "automotive-app-development",
+      "gaming-leisure",
     ],
   },
   {
-    group: "Finance, Real Estate & Industry",
+    group: "Cloud, Security & IT Infrastructure",
     slugs: [
-      "banking-finance-insurance-app-development",
-      "real-estate-app-development",
-      "construction-software-development",
-      "agriculture-app-development",
-      "manufacturing-app-development",
-      "retail-app-development",
-      "social-networking-app-development",
-      "on-demand-app-development",
+      "cloud-computing-solutions",
+      "cloud-web-security",
+      "developing-asset-tracking-software",
     ],
   },
 ];
@@ -227,7 +234,7 @@ export function Navbar() {
               </div>
             )}
             {open === "industries" && (
-              <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3">
+              <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-2 lg:grid-cols-4">
                 {industryColumns.map((col) => (
                   <div key={col.group}>
                     <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-fuchsia-600">{col.group}</h4>
