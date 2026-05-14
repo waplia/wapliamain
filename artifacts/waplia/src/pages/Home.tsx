@@ -10,6 +10,9 @@ import { SERVICE_DESCRIPTIONS } from "@/data/serviceDescriptions";
 import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 
+// Editable headline metrics shown in the hero stats band. Update these
+// numbers here when company milestones change. `countriesServed` is sourced
+// from `companyInfo.ts` so it stays in sync with the rest of the site.
 const STATS = [
   { value: "500+", label: "Projects Delivered" },
   { value: `${COMPANY.countriesServed}+`, label: "Countries Served" },
@@ -381,6 +384,32 @@ export default function Home() {
             </ul>
           </div>
           <ContactQuoteForm variant="panel" />
+        </div>
+      </section>
+
+      {/* FINAL CTA BAND */}
+      <section className="bg-gradient-to-r from-fuchsia-600 via-pink-600 to-cyan-600 py-14 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 text-center md:flex-row md:text-left">
+          <div>
+            <h2 className="text-2xl font-bold md:text-3xl">Ready to start your next project?</h2>
+            <p className="mt-2 text-white/90">
+              Free consultation · transparent pricing · senior dedicated team across {COMPANY.regions.join(", ")}.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/contact"
+              className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+            >
+              Get a free quote
+            </Link>
+            <a
+              href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`}
+              className="rounded-full border border-white/40 px-7 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Call {COMPANY.phones[0]}
+            </a>
+          </div>
         </div>
       </section>
 
