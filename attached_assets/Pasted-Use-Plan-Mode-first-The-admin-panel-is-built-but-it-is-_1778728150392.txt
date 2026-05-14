@@ -1,0 +1,797 @@
+Use Plan Mode first.
+
+The admin panel is built, but it is too basic and not properly connected to live website data.
+
+Current problems:
+
+* Admin dashboard is basic
+* Pages are not showing real/live website pages properly
+* Testimonials are not showing real/live data
+* Blog add/edit is too basic
+* Page editing is not flexible enough
+* Admin does not feel like a real CMS
+* It should work more like WordPress, but simpler and modern
+* I should be able to manage most website content from admin
+* Existing website frontend must not break
+
+IMPORTANT:
+Do NOT rebuild the website from scratch.
+Do NOT break the current frontend.
+Do NOT remove existing pages.
+Do NOT change public URLs.
+Do NOT damage SEO.
+Upgrade the existing admin panel into a proper CMS/admin system.
+
+FIRST: CREATE A PLAN
+
+Before coding, inspect the current project and admin panel.
+
+Create a detailed plan showing:
+
+1. Current admin modules found
+2. Which modules are static/basic
+3. Which frontend data is not connected to admin
+4. Database models/tables that already exist
+5. New models/tables needed
+6. How pages will become editable from admin
+7. How blogs will become advanced like WordPress
+8. How testimonials, FAQs, services, industries, footer, menus, and SEO will be connected
+9. How existing frontend data will be seeded into the database
+10. How you will protect SEO and current working pages
+
+After plan approval, implement.
+
+MAIN GOAL
+
+Upgrade admin panel into a modern lightweight CMS where I can manage:
+
+* Pages
+* Page sections
+* Services
+* Industries
+* Trending solutions
+* Hire developer pages
+* Blogs
+* Categories
+* Tags
+* Testimonials
+* FAQs
+* Contact leads
+* Media/images
+* SEO metadata
+* Header menus
+* Footer links
+* Contact details
+* Website settings
+* CRM API settings
+
+It should be much better than the current basic admin.
+
+ADMIN UI UPGRADE
+
+Make the admin panel more professional and easy to use.
+
+Admin UI should include:
+
+* Modern sidebar
+* Top bar
+* Search
+* Quick actions
+* Dashboard cards
+* Tables with sorting/filtering
+* Status badges
+* Tabs
+* Modals
+* Toast notifications
+* Confirm delete dialogs
+* Empty states
+* Loading states
+* Pagination
+* Bulk actions where useful
+* Responsive design
+
+Admin should feel like:
+
+* WordPress CMS
+* Webflow CMS
+* Sanity/Payload-style structured CMS
+* Clean SaaS dashboard
+
+DASHBOARD UPGRADE
+
+Dashboard should show live data, not dummy data.
+
+Show:
+
+* Total pages
+* Published pages
+* Draft pages
+* Total blogs
+* Published blogs
+* Draft blogs
+* Total leads
+* New leads
+* Total testimonials
+* Total FAQs
+* Recent leads
+* Recent edited pages
+* Recent blog posts
+* SEO missing metadata count
+* Quick buttons:
+
+  * Add Blog
+  * Add Page
+  * View Leads
+  * Edit Homepage
+  * Manage SEO
+  * Settings
+
+All numbers must come from real database/live data.
+
+PAGE MANAGER — ADVANCED CMS
+
+Current page editing is too limited.
+
+Upgrade Page Manager to be more flexible like WordPress.
+
+Admin should show all real frontend pages:
+
+* Home
+* About
+* Contact
+* Service pages
+* Industry pages
+* Trending solution pages
+* Hire developer pages
+* Blog pages
+* Legal pages
+* Any other public pages
+
+Each page should have:
+
+* Title
+* Slug
+* Page type
+* Status: published/draft
+* Last updated
+* SEO status
+* Edit button
+* Preview button
+
+Page editor should allow editing:
+
+* Page title
+* Slug carefully
+* Hero heading
+* Hero subtitle
+* Hero CTA text
+* Hero image/visual
+* Main content
+* Section content
+* Feature cards
+* Benefit cards
+* Process steps
+* FAQs
+* CTA section
+* Contact form visibility
+* Related pages/services
+* SEO metadata
+
+SECTION BUILDER
+
+Add a simple flexible section builder for pages.
+
+Do not create a very complicated drag-and-drop builder unless easy.
+A structured flexible builder is enough.
+
+Admin should be able to:
+
+* Add section
+* Remove section
+* Reorder sections
+* Duplicate section
+* Edit section
+* Publish/unpublish section
+
+Section types:
+
+* Hero Section
+* Rich Text Section
+* Image + Text Section
+* Feature Cards
+* Service Cards
+* Industry Cards
+* Benefits Section
+* Process Timeline
+* Technology Stack
+* FAQ Section
+* Testimonials Section
+* CTA Section
+* Contact Form Section
+* Blog Preview Section
+* Gallery / Image Grid
+* Stats / Counter Section
+* Custom HTML / Embed Section
+
+Each section should have fields based on type.
+
+This should allow more open editing like WordPress blocks.
+
+RICH TEXT EDITOR
+
+Add a proper rich text editor or markdown editor.
+
+Editor should support:
+
+* Headings
+* Paragraphs
+* Bold
+* Italic
+* Links
+* Lists
+* Quotes
+* Images
+* Tables if possible
+* Code block if possible
+* Embed if possible
+* Preview mode
+
+Use a good editor library if suitable:
+
+* TipTap
+* Lexical
+* MDX/Markdown editor
+* React Quill
+* Or any stable rich text editor already compatible with current stack
+
+BLOG MANAGER — WORDPRESS-LIKE
+
+Blog system should be much more advanced.
+
+Blog listing in admin:
+
+* Search blogs
+* Filter by status
+* Filter by category
+* Filter by author
+* Sort by date
+* Bulk publish/unpublish
+* Bulk delete
+* Draft/published labels
+
+Blog editor should support:
+
+* Title
+* Slug
+* Excerpt
+* Featured image
+* Rich text content
+* Category
+* Multiple tags
+* Author
+* Status: draft/published
+* Publish date scheduling if possible
+* Reading time auto-generate
+* Table of contents auto-generate if possible
+* Related posts selection
+* FAQ section for blog if needed
+* SEO title
+* SEO description
+* Canonical URL
+* OG title
+* OG description
+* OG image
+* Twitter image
+* Preview
+* Save draft
+* Publish
+
+Blog frontend should read from database/admin.
+New blogs added from admin should appear on website automatically.
+
+BLOG CATEGORIES & TAGS
+
+Create category/tag management:
+
+* Add category
+* Edit category
+* Delete category
+* Category slug
+* Category SEO title/description
+* Add tags
+* Edit tags
+* Delete tags
+
+TESTIMONIAL MANAGER — LIVE DATA
+
+Testimonials section should not be static.
+
+Admin should show real testimonials from database.
+
+Features:
+
+* Add testimonial
+* Edit testimonial
+* Delete testimonial
+* Publish/unpublish
+* Reorder testimonials
+* Client name
+* Company
+* Designation
+* Rating
+* Message
+* Client image/logo
+* Show on homepage toggle
+* Show on service page toggle
+* Show on industry page toggle
+
+Frontend testimonial sections should display admin-managed testimonials.
+
+Do not use dummy testimonials.
+
+FAQ MANAGER — LIVE DATA
+
+FAQ manager should control FAQs dynamically.
+
+Admin should allow:
+
+* Add FAQ
+* Edit FAQ
+* Delete FAQ
+* Reorder FAQ
+* Assign FAQ to page
+* Assign FAQ to service
+* Assign FAQ to industry
+* Publish/unpublish
+* FAQ schema enable/disable
+
+Frontend FAQ sections should load from admin/database.
+
+MEDIA MANAGER
+
+Add proper media manager.
+
+Features:
+
+* Upload image
+* Upload SVG/WebP/PNG/JPG
+* View media library
+* Search images
+* Filter by type
+* Delete media
+* Copy URL
+* Add alt text
+* Add caption
+* Use image in page editor
+* Use image in blog editor
+* Use image in SEO OG image
+* Optimize image if possible
+
+PAGES / SERVICES / INDUSTRIES DATA CONNECTION
+
+Very important:
+The admin should not just show empty or dummy records.
+
+Seed existing website content into database.
+
+Make sure the admin lists:
+
+* Existing pages
+* Existing services
+* Existing industries
+* Existing trending solutions
+* Existing hire developer pages
+* Existing legal pages
+* Existing blogs if any
+* Existing testimonials if any
+* Existing FAQs if any
+
+If frontend currently uses static arrays/files, migrate or seed those into database.
+
+Frontend should use database/admin-managed content where practical.
+
+Fallback:
+If database has no content, frontend should still show existing static content to avoid blank website.
+
+SERVICES MANAGER
+
+Create/improve services manager.
+
+Admin should allow:
+
+* View all services
+* Add service
+* Edit service
+* Delete service only with confirmation
+* Service title
+* Slug
+* Category
+* Hero content
+* Description
+* Features
+* Benefits
+* Process
+* Technologies
+* FAQs
+* Related services
+* Icon/image
+* SEO metadata
+* Status published/draft
+
+Service pages should update from admin.
+
+INDUSTRIES MANAGER
+
+Create/improve industries manager.
+
+Admin should allow:
+
+* View all industries
+* Add industry
+* Edit industry
+* Delete industry carefully
+* Industry title
+* Slug
+* Hero content
+* Description
+* Challenges
+* Solutions
+* Related services
+* Icon/image
+* FAQs
+* SEO metadata
+* Status published/draft
+
+Industry pages should update from admin.
+
+TRENDING SOLUTIONS MANAGER
+
+Admin should allow:
+
+* Add/edit/delete trending solution pages
+* Title
+* Slug
+* Description
+* Features
+* Benefits
+* Related services
+* Icon/image
+* SEO metadata
+* Status
+
+HIRE DEVELOPERS MANAGER
+
+Admin should allow:
+
+* Add/edit/delete hire developer pages
+* Title
+* Slug
+* Skills
+* Benefits
+* Hiring models
+* Process
+* FAQ
+* Contact CTA
+* SEO metadata
+* Status
+
+SEO MANAGER — ADVANCED
+
+Improve SEO manager.
+
+SEO page should show all pages with SEO health.
+
+For every page/blog/service/industry:
+
+* Meta title
+* Meta description
+* Canonical URL
+* OG title
+* OG description
+* OG image
+* Twitter title
+* Twitter description
+* Twitter image
+* Robots index/follow setting
+* Focus keyword optional
+* Schema JSON optional
+* Breadcrumb title
+
+SEO health indicators:
+
+* Missing title
+* Missing description
+* Title too long
+* Description too long
+* Missing OG image
+* Missing canonical
+* Duplicate slug
+* Noindex warning
+
+Important:
+Do not damage current SEO.
+Preserve existing metadata while allowing admin editing.
+
+MENU MANAGER
+
+Header/footer should be manageable.
+
+Admin should allow:
+
+* Edit header menu
+* Edit mega menu groups
+* Choose important services to show in mega menu
+* Choose important industries to show in mega menu
+* Choose footer important services
+* Choose footer important industries
+* Reorder menu items
+* Enable/disable menu item
+* Set label
+* Set URL
+
+Footer should remain compact.
+Do not auto-show every service/industry in footer.
+
+FOOTER MANAGER
+
+Admin should manage:
+
+* Footer company description
+* Footer CTA text
+* Footer CTA button
+* Important services links
+* Important industries links
+* Company links
+* Legal links
+* Contact info
+* Social links
+* Copyright text
+
+CONTACT INFO MANAGER
+
+Admin should manage:
+
+* Main email
+* Phone numbers
+* WhatsApp number
+* Jaipur address
+* Hong Kong address
+* England address
+* USA address
+* Google map embed
+* Business hours
+* Social media links
+
+Changes should update frontend globally.
+
+LEADS MANAGER
+
+Keep/improve leads module.
+
+Admin should allow:
+
+* View all leads
+* Search
+* Filter
+* Status update
+* Notes
+* Delete spam
+* Export CSV
+* CRM sync status
+* Retry CRM push
+
+CRM INTEGRATION
+
+Keep/improve CRM settings.
+
+Admin should allow:
+
+* CRM webhook URL
+* API token
+* Custom headers
+* Field mapping
+* Enable/disable
+* Test connection
+* Send test lead
+* View sync logs
+* Retry failed lead push
+
+LIVE DATA REQUIREMENT
+
+This is critical.
+
+The admin panel must display real live data from the website/database, not dummy placeholder stats.
+
+Examples:
+
+* Total pages should match actual pages
+* Blog count should match actual blogs
+* Testimonials should be real database records
+* FAQs should be real database records
+* Leads should be real submitted forms
+* Contact info should update actual frontend
+* Footer manager should update actual footer
+* Blog manager should update actual blog pages
+
+If live connection is missing, implement it.
+
+DATABASE REQUIREMENTS
+
+Review current database.
+
+Create/update models as needed:
+
+* AdminUser
+* Page
+* PageSection
+* Service
+* Industry
+* TrendingSolution
+* HireDeveloperPage
+* BlogPost
+* BlogCategory
+* BlogTag
+* Testimonial
+* FAQ
+* MediaAsset
+* SEOSetting
+* NavigationMenu
+* FooterSetting
+* ContactSetting
+* Lead
+* CRMSetting
+* CRMSyncLog
+* WebsiteSetting
+
+Seed existing static content into database.
+
+AUTH / SECURITY
+
+Admin must be secure:
+
+* Protected admin routes
+* Secure login
+* Hashed passwords
+* Session protection
+* Admin API authentication
+* Input validation
+* Rich text sanitization
+* File upload validation
+* API keys hidden
+* No public access to admin APIs
+
+PREVIEW FEATURE
+
+Add preview where possible:
+
+* Preview page before publish
+* Preview blog before publish
+* Preview service page
+* Preview SEO snippet
+
+DRAFT / PUBLISH SYSTEM
+
+Add draft/publish support for:
+
+* Pages
+* Blogs
+* Services
+* Industries
+* Trending solutions
+* Hire developer pages
+* Testimonials
+* FAQs
+
+CONTENT VERSION SAFETY
+
+If possible, add:
+
+* Last updated timestamp
+* Updated by
+* Save draft
+* Publish
+* Basic revision history if easy
+
+IMPORT / SEED TOOL
+
+Add an admin or script tool to seed existing content.
+
+Create:
+
+* npm script or admin button: seed existing website content
+* Should not duplicate records if run again
+* Should update missing records safely
+
+DOCUMENTATION
+
+Create or update ADMIN_PANEL_GUIDE.md.
+
+Include:
+
+* Admin URL
+* Login setup
+* How to manage pages
+* How section builder works
+* How to manage blogs
+* How to add featured image
+* How SEO manager works
+* How testimonials/FAQs work
+* How contact info updates frontend
+* How footer/menu manager works
+* How CRM integration works
+* How to seed existing website data
+* Environment variables required
+
+QUALITY CHECK BEFORE COMPLETION
+
+Before marking complete, verify:
+
+Admin live data:
+
+* Dashboard numbers are real
+* Pages list shows actual pages
+* Blog list shows actual blogs
+* Testimonials list shows real records
+* FAQs list shows real records
+* Leads list shows real submissions
+
+Editing:
+
+* Page edit works
+* Section add/remove/reorder works
+* Blog add/edit/publish works
+* Featured image works
+* SEO edit works
+* Testimonial edit works
+* FAQ edit works
+* Footer edit works
+* Contact info edit works
+* Menu edit works
+
+Frontend:
+
+* Frontend still works
+* Pages still open
+* Blog added from admin appears on frontend
+* Edited page content appears on frontend
+* Contact info change appears on frontend
+* Footer changes appear on frontend
+* Testimonials from admin appear on frontend
+* FAQs from admin appear on frontend
+
+SEO:
+
+* Metadata still exists
+* No routes broken
+* No URLs changed accidentally
+* Sitemap still works
+* No important page noindexed
+
+Security:
+
+* Admin protected
+* Admin APIs protected
+* Uploads validated
+* Rich text sanitized
+
+FINAL RESULT
+
+The final admin panel should feel like a real CMS, similar to a simpler WordPress-style admin, where I can manage the Waplia website properly.
+
+It should not be a basic dummy dashboard.
+
+It should support:
+
+* Real live website data
+* Advanced blog management
+* Flexible page editing
+* Dynamic testimonials
+* Dynamic FAQs
+* Dynamic services/industries
+* SEO management
+* Media management
+* Menus/footer/contact settings
+* Lead management
+* CRM API integration
+
+Do not mark complete until admin panel is connected to real data and frontend updates from admin changes.
