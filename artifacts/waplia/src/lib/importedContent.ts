@@ -53,26 +53,30 @@ for (const [path, loader] of Object.entries(loaders)) {
 const cache: Record<string, ImportedPage | undefined> = {};
 
 export async function loadImportedPage(
-  group: ImportedGroup,
+  group: ImportedGroup | ImportedGroup[],
   slug: string,
 ): Promise<ImportedPage | undefined> {
-  const key = `${group}/${slug}`;
+  const groups = Array.isArray(group) ? group : [group];
+  const key = `${groups.join("|")}/${slug}`;
   if (key in cache) return cache[key];
-  const loader = byGroupSlug[key];
-  if (!loader) {
-    cache[key] = undefined;
-    return undefined;
+  for (const g of groups) {
+    const loader = byGroupSlug[`${g}/${slug}`];
+    if (loader) {
+      const mod = await loader();
+      cache[key] = mod.default;
+      return mod.default;
+    }
   }
-  const mod = await loader();
-  cache[key] = mod.default;
-  return mod.default;
+  cache[key] = undefined;
+  return undefined;
 }
 
 export function useImportedPage(
-  group: ImportedGroup,
+  group: ImportedGroup | ImportedGroup[],
   slug: string,
 ): { page: ImportedPage | undefined; loading: boolean } {
-  const key = `${group}/${slug}`;
+  const groups = Array.isArray(group) ? group : [group];
+  const key = `${groups.join("|")}/${slug}`;
   const [page, setPage] = useState<ImportedPage | undefined>(() => cache[key]);
   const [loading, setLoading] = useState<boolean>(!(key in cache));
 
