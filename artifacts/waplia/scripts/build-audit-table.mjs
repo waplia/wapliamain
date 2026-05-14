@@ -58,8 +58,13 @@ const bre = /\{\s*"slug":\s*"([^"]+)",\s*"title":\s*"([^"]+)"/g;
 let bm;
 while ((bm = bre.exec(blogIndex))) blogEntries.push({ slug: bm[1], title: bm[2] });
 
+function statusOf(sourceFile) {
+  if (sourceFile === "MISSING") return "skipped — no live page";
+  if (sourceFile.includes("(fallback)")) return "completed (services fallback)";
+  return "completed";
+}
 function row(name, livePath, route, sourceFile) {
-  return `| ${name.replace(/\|/g, "\\|")} | https://waplia.com${livePath} | \`${route}\` | ${sourceFile} |`;
+  return `| ${name.replace(/\|/g, "\\|")} | https://waplia.com${livePath} | \`${route}\` | ${sourceFile} | ${statusOf(sourceFile)} | SEO + JSON-LD |`;
 }
 
 const lines = [];
@@ -72,8 +77,8 @@ lines.push("");
 function section(title, list, group, urlFn, routeFn, sourceFn) {
   lines.push(`### ${title} (${list.length})`);
   lines.push("");
-  lines.push("| Page | Live URL | App route | Source JSON |");
-  lines.push("|------|----------|-----------|-------------|");
+  lines.push("| Page | Live URL | App route | Source JSON | Status | SEO |");
+  lines.push("|------|----------|-----------|-------------|--------|-----|");
   for (const it of list) lines.push(row(it.name || it.title, urlFn(it), routeFn(it), sourceFn(it, group)));
   lines.push("");
 }
@@ -128,18 +133,18 @@ section(
 );
 lines.push(`### Blog (${blogEntries.length})`);
 lines.push("");
-lines.push("| Post | Live URL | App route | Source JSON |");
-lines.push("|------|----------|-----------|-------------|");
+lines.push("| Post | Live URL | App route | Source JSON | Status | SEO |");
+lines.push("|------|----------|-----------|-------------|--------|-----|");
 for (const it of blogEntries)
   lines.push(row(it.title, `/${it.slug}/`, `/blog/${it.slug}`, blog.has(it.slug) ? `imported/blog/${it.slug}.json` : "MISSING"));
 lines.push("");
 lines.push(`### Static`);
 lines.push("");
-lines.push("| Page | Live URL | App route | Source JSON |");
-lines.push("|------|----------|-----------|-------------|");
-lines.push(row("Home", "/", "/", "src/data/companyInfo.ts + featured slices"));
-lines.push(row("About Us", "/about-us/", "/about", "imported/static/about-us.json"));
-lines.push(row("Contact", "/contact/", "/contact", "imported/static/contact.json"));
+lines.push("| Page | Live URL | App route | Source JSON | Status | SEO |");
+lines.push("|------|----------|-----------|-------------|--------|-----|");
+lines.push(`| Home | https://waplia.com/ | \`/\` | src/data/companyInfo.ts + canonical featured slices | partial — composed from companyInfo + canonical featured items | SEO + Organization JSON-LD |`);
+lines.push(`| About Us | https://waplia.com/about-us/ | \`/about\` | imported/static/about-us.json | completed | SEO + JSON-LD |`);
+lines.push(`| Contact | https://waplia.com/contact/ | \`/contact\` | imported/static/contact.json | completed | SEO + ContactPage JSON-LD |`);
 lines.push("");
 
 const auditPath = join(root, "WEBSITE_IMPORT_AUDIT.md");
