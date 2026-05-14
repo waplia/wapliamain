@@ -308,7 +308,7 @@ export default function Home() {
                 <Link
                   key={it.slug}
                   href={`/industries/${it.slug}`}
-                  className="shine-on-hover group relative flex items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 text-left text-sm font-medium text-slate-700 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/40"
+                  className="shine-on-hover group relative flex items-start gap-2.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2.5 text-left text-sm font-medium text-slate-700 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/40 sm:items-center sm:gap-3 sm:p-3"
                 >
                   <span className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${grad} transition-transform duration-300 group-hover:scale-x-100`} />
                   <span
@@ -317,8 +317,8 @@ export default function Home() {
                   >
                     {it.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
                   </span>
-                  <span className="relative flex-1 truncate transition group-hover:text-slate-900 dark:group-hover:text-white">{it.name}</span>
-                  <ArrowRight aria-hidden className="h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-slate-400 opacity-0 transition group-hover:translate-x-0 group-hover:text-cyan-500 group-hover:opacity-100" />
+                  <span className="relative flex-1 text-[12px] leading-tight transition line-clamp-2 group-hover:text-slate-900 dark:group-hover:text-white sm:line-clamp-1 sm:truncate sm:text-sm">{it.name}</span>
+                  <ArrowRight aria-hidden className="hidden h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-slate-400 opacity-0 transition group-hover:translate-x-0 group-hover:text-cyan-500 group-hover:opacity-100 sm:inline-block" />
                 </Link>
               );
             })}
@@ -350,8 +350,8 @@ export default function Home() {
                   <span aria-hidden className="absolute -inset-x-4 -top-4 h-12 rotate-12 bg-gradient-to-r from-fuchsia-400/0 via-fuchsia-400/30 to-cyan-400/0 opacity-0 blur-xl transition-opacity group-hover:opacity-100" />
                   <span aria-hidden className="absolute left-0 top-0 h-full w-0.5 origin-bottom scale-y-0 bg-gradient-to-b from-fuchsia-500 to-cyan-500 transition-transform duration-300 group-hover:scale-y-100" />
                   <span className="relative flex items-center justify-between gap-2">
-                    <span className="truncate">{it.name}</span>
-                    <ArrowRight aria-hidden className="h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-fuchsia-500 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                    <span className="line-clamp-2 text-[12px] leading-tight sm:line-clamp-1 sm:truncate sm:text-sm">{it.name}</span>
+                    <ArrowRight aria-hidden className="hidden h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-fuchsia-500 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block" />
                   </span>
                 </Link>
               </motion.div>
