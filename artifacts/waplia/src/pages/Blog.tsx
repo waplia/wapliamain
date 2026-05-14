@@ -17,9 +17,20 @@ type BlogSummary = {
   category: BlogCategory;
   author?: string;
   publishedAt?: string;
+  readingMinutes?: number;
 };
 
 const PAGE_SIZE = 12;
+// Posts published within this many days get a "New" pill. Only ever shown
+// for posts with a real CMS publishedAt — bundled posts never get a date.
+const NEW_THRESHOLD_DAYS = 30;
+
+function isRecent(iso?: string): boolean {
+  if (!iso) return false;
+  const d = new Date(iso).getTime();
+  if (Number.isNaN(d)) return false;
+  return Date.now() - d < NEW_THRESHOLD_DAYS * 24 * 60 * 60 * 1000;
+}
 
 function formatDate(iso?: string): string | undefined {
   if (!iso) return undefined;
@@ -63,6 +74,7 @@ export default function Blog() {
               : categoryForBlogSlug(b.slug, b.title),
             author: b.author,
             publishedAt: b.publishedAt,
+            readingMinutes: (b as { readingMinutes?: number }).readingMinutes,
           })),
         );
       })
@@ -205,9 +217,16 @@ export default function Blog() {
                 </div>
               )}
               <div className="flex flex-col justify-center p-8 md:p-10">
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
-                  <Tag className="h-3 w-3" aria-hidden /> {featured.category}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+                    <Tag className="h-3 w-3" aria-hidden /> {featured.category}
+                  </span>
+                  {isRecent(featured.publishedAt) && (
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      ✨ New
+                    </span>
+                  )}
+                </div>
                 <h2 className="mt-4 text-2xl font-bold text-slate-900 transition group-hover:text-cyan-600 dark:text-white md:text-3xl">
                   {featured.title}
                 </h2>
@@ -268,9 +287,21 @@ export default function Blog() {
                     </div>
                   )}
                   <div className="p-6">
-                    <span className="inline-flex w-fit items-center gap-1 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
-                      <Tag className="h-3 w-3" aria-hidden /> {post.category}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex w-fit items-center gap-1 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+                        <Tag className="h-3 w-3" aria-hidden /> {post.category}
+                      </span>
+                      {isRecent(post.publishedAt) && (
+                        <span className="inline-flex items-center rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                          New
+                        </span>
+                      )}
+                      {post.readingMinutes && post.readingMinutes > 0 && (
+                        <span className="inline-flex items-center rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-semibold text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-300">
+                          {post.readingMinutes} min read
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-3 line-clamp-2 text-lg font-semibold text-slate-900 transition group-hover:text-cyan-600 dark:text-white">
                       {post.title}
                     </h3>

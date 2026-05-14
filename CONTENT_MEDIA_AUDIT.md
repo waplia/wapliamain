@@ -417,3 +417,26 @@ posts and the 105 bundled imported posts.
   unchanged.
 - Animations gated on `prefers-reduced-motion` (inherited from the
   existing `BlogArticleBody` motion configuration).
+
+### Review-fix additions
+- **Card read-time chip** — surfaced from CMS `readingMinutes` column on
+  both the `/blog` cards and the featured card; hidden for bundled posts
+  (no fake values).
+- **"New" pill** — gradient pill rendered on card + featured card when a
+  post's `publishedAt` is within the last 30 days. CMS-only; bundled
+  posts never trigger it.
+- **Quick-facts primitive** — `.blog-facts` table skin. Editors can drop
+  either a regular markdown table inside `<div class="blog-facts">…</div>`
+  or raw `<table class="blog-facts">…</table>` into a CMS post and it
+  renders as a gradient-tinted, rounded "spec sheet" with caption support
+  inside the long-form prose.
+
+  Example editor markdown:
+
+  ```
+  <table class="blog-facts">
+    <caption>At a glance</caption>
+    <tr><th>Tech stack</th><td>Node, React, Postgres</td></tr>
+    <tr><th>Typical timeline</th><td>10–14 weeks</td></tr>
+  </table>
+  ```
