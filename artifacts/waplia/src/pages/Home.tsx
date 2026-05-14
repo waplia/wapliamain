@@ -49,6 +49,7 @@ import { GlobalPresenceMap, type PresencePoint } from "@/components/visuals/Glob
 const PRESENCE_POINTS: PresencePoint[] = [
   { x: 70, y: 50, label: "Jaipur (HQ)", type: "HQ" },
   { x: 79, y: 52, label: "Hong Kong", type: "Branch" },
+  { x: 60, y: 51, label: "Dubai", type: "Branch" },
   { x: 48, y: 38, label: "London", type: "Branch" },
   { x: 22, y: 44, label: "Wyoming", type: "Branch" },
 ];
@@ -584,7 +585,7 @@ export default function Home() {
         points={PRESENCE_POINTS}
         kicker="Global delivery"
         heading={`Teams across ${COMPANY.regions.join(", ")}`}
-        caption={`Our four offices coordinate around the clock to deliver projects in ${COMPANY.countriesServed}+ countries — with our headquarters in Jaipur, India and branches in Hong Kong, London and Sheridan, Wyoming.`}
+        caption={`Our global offices coordinate around the clock to deliver projects in ${COMPANY.countriesServed}+ countries — with our headquarters in Jaipur, India and branches in Dubai, Hong Kong, London and Sheridan, Wyoming.`}
       />
 
       <SectionDivider variant="curve" fromColor="rgb(2 6 23)" flip className="-mb-8 text-slate-950" />

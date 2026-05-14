@@ -49,6 +49,16 @@ export const OFFICES: Office[] = [
     full: "71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom",
   },
   {
+    key: "dubai",
+    city: "Dubai",
+    country: "United Arab Emirates",
+    countryCode: "AE",
+    type: "Branch",
+    line1: "Building A1, Office 65566",
+    line2: "IFZA Business Park, DDP, Dubai Silicon Oasis",
+    full: "Building A1, Office 65566, IFZA Business Park, DDP, Dubai Silicon Oasis, Dubai, United Arab Emirates",
+  },
+  {
     key: "wyoming",
     city: "Sheridan",
     country: "United States",
@@ -79,7 +89,7 @@ export const COMPANY = {
     full: "D-829, Sector 5, Malviya Nagar, Jaipur, Rajasthan 302017",
   },
   countriesServed: 70,
-  regions: ["USA", "UK", "Hong Kong", "India"],
+  regions: ["USA", "UK", "UAE", "Hong Kong", "India"],
   social: {
     facebook: "https://www.facebook.com/waplia",
     instagram: "https://www.instagram.com/wapliadigital",

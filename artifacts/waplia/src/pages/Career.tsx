@@ -23,7 +23,7 @@ const PERK_GRADIENTS = [
 const VALUES = [
   { icon: Rocket, title: "Move fast, learn faster", desc: "Bias for action with weekly retros — we ship, measure, iterate." },
   { icon: Heart, title: "People over process", desc: "Empathy, ownership and respect drive every team interaction." },
-  { icon: Globe2, title: "Global by default", desc: "Async-friendly across 4 offices and 20+ time zones." },
+  { icon: Globe2, title: "Global by default", desc: `Async-friendly across ${COMPANY.offices.length} offices and 20+ time zones.` },
   { icon: Trophy, title: "Craft and quality", desc: "We sweat the details so our products age well." },
 ];
 
@@ -39,7 +39,7 @@ export default function Career() {
     <>
       <SEO
         title="Careers at Waplia Digital Solutions"
-        description={`Join ${COMPANY.legalName} — engineering, design, AI and product roles across our Jaipur, Hong Kong, London and Wyoming offices. We're hiring senior talent who care about craft.`}
+        description={`Join ${COMPANY.legalName} — engineering, design, AI and product roles across our Jaipur, Dubai, Hong Kong, London and Wyoming offices. We're hiring senior talent who care about craft.`}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebPage",
