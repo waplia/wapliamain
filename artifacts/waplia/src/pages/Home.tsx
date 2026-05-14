@@ -287,16 +287,17 @@ export default function Home() {
                 <Link
                   key={it.slug}
                   href={`/industries/${it.slug}`}
-                  className="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 text-left text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
+                  className="shine-on-hover group relative flex items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 text-left text-sm font-medium text-slate-700 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/40"
                 >
                   <span className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r ${grad} transition-transform duration-300 group-hover:scale-x-100`} />
                   <span
                     aria-hidden
-                    className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${grad} text-xs font-bold text-white shadow-sm`}
+                    className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${grad} text-xs font-bold text-white shadow-sm transition group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-md`}
                   >
                     {it.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
                   </span>
-                  <span className="relative flex-1 truncate">{it.name}</span>
+                  <span className="relative flex-1 truncate transition group-hover:text-slate-900 dark:group-hover:text-white">{it.name}</span>
+                  <ArrowRight aria-hidden className="h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-slate-400 opacity-0 transition group-hover:translate-x-0 group-hover:text-cyan-500 group-hover:opacity-100" />
                 </Link>
               );
             })}
@@ -313,15 +314,26 @@ export default function Home() {
             link={{ href: "/trending-solutions", label: "Browse all" }}
           />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {TRENDING_SOLUTIONS.slice(0, 15).map((it) => (
-              <Link
+            {TRENDING_SOLUTIONS.slice(0, 15).map((it, i) => (
+              <motion.div
                 key={it.slug}
-                href={`/trending-solutions/${it.slug}`}
-                className="group relative overflow-hidden rounded-lg border border-transparent bg-gradient-to-br from-orange-50 via-fuchsia-50 to-cyan-50 px-4 py-3 text-sm font-medium text-slate-800 transition hover:-translate-y-0.5 hover:shadow-md dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 dark:text-slate-200"
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.3, delay: (i % 5) * 0.04 }}
               >
-                <span className="absolute -inset-x-4 -top-4 h-12 rotate-12 bg-gradient-to-r from-fuchsia-400/0 via-fuchsia-400/30 to-cyan-400/0 opacity-0 blur-xl transition-opacity group-hover:opacity-100" />
-                <span className="relative">{it.name}</span>
-              </Link>
+                <Link
+                  href={`/trending-solutions/${it.slug}`}
+                  className="shine-on-hover group relative block overflow-hidden rounded-lg border border-slate-200 bg-gradient-to-br from-orange-50 via-fuchsia-50 to-cyan-50 px-4 py-3 text-sm font-medium text-slate-800 transition hover:-translate-y-1 hover:border-fuchsia-300 hover:shadow-lg hover:shadow-fuchsia-500/10 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 dark:text-slate-200 dark:hover:border-fuchsia-400/40"
+                >
+                  <span aria-hidden className="absolute -inset-x-4 -top-4 h-12 rotate-12 bg-gradient-to-r from-fuchsia-400/0 via-fuchsia-400/30 to-cyan-400/0 opacity-0 blur-xl transition-opacity group-hover:opacity-100" />
+                  <span aria-hidden className="absolute left-0 top-0 h-full w-0.5 origin-bottom scale-y-0 bg-gradient-to-b from-fuchsia-500 to-cyan-500 transition-transform duration-300 group-hover:scale-y-100" />
+                  <span className="relative flex items-center justify-between gap-2">
+                    <span className="truncate">{it.name}</span>
+                    <ArrowRight aria-hidden className="h-3.5 w-3.5 flex-shrink-0 -translate-x-1 text-fuchsia-500 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                  </span>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -339,7 +351,7 @@ export default function Home() {
                 <Link
                   key={p.slug}
                   href={`/portfolio/${p.slug}`}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-fuchsia-500/10 dark:border-slate-800 dark:bg-slate-950"
+                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-fuchsia-300 hover:shadow-2xl hover:shadow-fuchsia-500/15 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-fuchsia-400/40 gradient-border"
                 >
                   <div className="relative overflow-hidden">
                     {data?.hero ? (
@@ -356,10 +368,17 @@ export default function Home() {
                         {p.name}
                       </div>
                     )}
-                    <span className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 transition group-hover:opacity-100" />
+                    <span aria-hidden className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-600 opacity-0 shadow-md backdrop-blur transition group-hover:opacity-100 dark:bg-slate-950/90 dark:text-fuchsia-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500" />
+                      Case study
+                    </span>
                   </div>
                   <div className="p-5">
-                    <h3 className="text-base font-semibold group-hover:text-fuchsia-600">{p.name}</h3>
+                    <h3 className="text-base font-semibold transition group-hover:text-fuchsia-600 dark:text-white">{p.name}</h3>
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition group-hover:gap-2 dark:text-cyan-300">
+                      View project <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                 </Link>
               );
@@ -380,17 +399,25 @@ export default function Home() {
             </GlowButton>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {HIRE_DEVELOPERS.slice(0, 9).map((it) => (
-              <Link
+            {HIRE_DEVELOPERS.slice(0, 9).map((it, i) => (
+              <motion.div
                 key={it.slug}
-                href={`/hire/${it.slug}`}
-                className="group rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium backdrop-blur transition hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/20"
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.3, delay: (i % 3) * 0.04 }}
               >
-                <span className="flex items-center justify-between">
-                  {it.name}
-                  <ArrowRight className="h-3.5 w-3.5 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-                </span>
-              </Link>
+                <Link
+                  href={`/hire/${it.slug}`}
+                  className="shine-on-hover group relative block overflow-hidden rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium backdrop-blur transition hover:-translate-y-1 hover:border-white/60 hover:bg-white/20 hover:shadow-lg hover:shadow-cyan-500/20"
+                >
+                  <span aria-hidden className="absolute left-0 top-0 h-full w-0.5 origin-bottom scale-y-0 bg-gradient-to-b from-cyan-300 to-fuchsia-300 transition-transform duration-300 group-hover:scale-y-100" />
+                  <span className="relative flex items-center justify-between">
+                    {it.name}
+                    <ArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                  </span>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -588,14 +615,19 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/contact"
-              className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 shadow-lg transition hover:scale-105 hover:bg-slate-100"
+              className="shine-on-hover group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-slate-950/30 transition hover:-translate-y-0.5 hover:scale-105 hover:bg-slate-100 hover:shadow-xl"
             >
               Get a free quote
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </Link>
             <a
               href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`}
-              className="rounded-full border border-white/40 px-7 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/15"
             >
+              <span aria-hidden className="flex h-2 w-2 items-center justify-center">
+                <span className="absolute h-2 w-2 animate-ping rounded-full bg-emerald-300 opacity-75" />
+                <span className="relative h-2 w-2 rounded-full bg-emerald-300" />
+              </span>
               Call {COMPANY.phones[0]}
             </a>
           </div>
@@ -607,29 +639,41 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeader kicker="Insights" title="From the Waplia blog" link={{ href: "/blog", label: "All articles" }} />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {BLOG_POSTS.slice(0, 3).map((post) => (
-              <Link
+            {BLOG_POSTS.slice(0, 3).map((post, i) => (
+              <motion.div
                 key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
               >
-                {post.hero && (
-                  <div className="overflow-hidden">
-                    <img
-                      src={post.hero}
-                      alt={post.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                    />
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-2xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-400/40 gradient-border"
+                >
+                  {post.hero && (
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={post.hero}
+                        alt={post.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-110"
+                        referrerPolicy="no-referrer"
+                      />
+                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+                    </div>
+                  )}
+                  <div className="p-6">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Insight</span>
+                    <h3 className="mt-1 line-clamp-2 text-base font-semibold transition group-hover:text-cyan-600 dark:text-white">{post.title}</h3>
+                    <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{post.excerpt}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition group-hover:gap-2 dark:text-cyan-300">
+                      Read article <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
                   </div>
-                )}
-                <div className="p-6">
-                  <h3 className="line-clamp-2 text-base font-semibold group-hover:text-cyan-600">{post.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{post.excerpt}</p>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
