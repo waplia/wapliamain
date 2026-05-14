@@ -1,0 +1,440 @@
+Upgrade the current Waplia website into a complete animated, modern, futuristic, visually attractive technology company website.
+
+IMPORTANT:
+Do NOT change content.
+Do NOT change URLs.
+Do NOT change SEO metadata.
+Do NOT change admin panel.
+Do NOT change database.
+Do NOT change form backend logic.
+Do NOT remove pages.
+Do NOT break current working website.
+
+This task is only for advanced visual design, animation, backgrounds, images, icons, and creative presentation.
+
+MAIN GOAL
+
+Make the website feel like a premium animated software company website.
+
+It should feel:
+
+* Highly modern
+* Futuristic
+* Colorful
+* Animated
+* Visually rich
+* Premium
+* High-tech
+* International quality
+* Client-impressive
+* Not basic
+* Not static
+* Not template-like
+
+The website should look like a top SaaS / AI / software agency website.
+
+DESIGN REFERENCES
+
+Use design inspiration from:
+
+* Stripe
+* Linear
+* Vercel
+* Framer
+* Webflow
+* Supabase
+* Awwwards-style tech websites
+* Premium AI SaaS landing pages
+* Modern software development agency websites
+
+Do not copy exact designs. Match the visual quality.
+
+GLOBAL VISUAL SYSTEM
+
+Create a stronger animated design system across the full website.
+
+Add:
+
+* Animated gradient mesh backgrounds
+* Aurora backgrounds
+* Moving gradient blobs
+* Subtle particles
+* Futuristic grid overlays
+* Glowing dots
+* Animated connection lines
+* Abstract 3D-style shapes
+* Floating UI cards
+* Floating app mockups
+* Floating dashboard widgets
+* Animated icons
+* Animated SVG lines
+* Glassmorphism cards
+* Gradient border cards
+* Scroll reveal animations
+* Parallax-style motion
+* Smooth hover effects
+* Animated section dividers
+* Neon glow highlights
+* Modern image mockups
+* Tech orbit visuals
+
+Use these visuals across homepage and inner pages.
+
+HERO SECTION — MAKE IT AMAZING
+
+Completely upgrade hero visual design.
+
+Add:
+
+* Full animated gradient/aurora background
+* Large SaaS dashboard mockup
+* Mobile app mockup
+* Floating AI/code cards
+* Floating service cards
+* Animated particles/grid
+* Glowing gradient blobs
+* Animated connection lines
+* Gradient highlighted headline
+* Better CTA button animation
+* Trust badges with subtle motion
+* Parallax movement on mouse/scroll if possible
+
+Hero should feel like a world-class tech company homepage.
+
+It should not look like only text and simple cards.
+
+BACKGROUND ANIMATION SYSTEM
+
+Add reusable animated background components:
+
+* AnimatedGradientMesh
+* AuroraBackground
+* FloatingBlobs
+* ParticleField
+* GridGlowBackground
+* MovingDots
+* AnimatedLines
+* RadialGlowBackground
+* SectionWaveDivider
+
+Use them carefully:
+
+* Hero: aurora + particles + floating mockups
+* Services: light gradient mesh + floating icons
+* Industries: pattern background + colorful cards
+* Tech stack: dark glass panel + orbit/marquee
+* Process: animated lines/timeline
+* CTA: strong gradient panel
+* Footer: dark gradient + subtle glow
+
+Keep animations smooth and lightweight.
+
+HOMEPAGE SECTION UPGRADES
+
+1. Services Section
+   Make it more visual and animated.
+
+Each service card should have:
+
+* Gradient icon
+* Small illustration/mockup
+* Gradient border
+* Hover glow
+* Card lift animation
+* Animated arrow
+* Color accent
+* Subtle background pattern
+
+2. Industries Section
+   Make industry cards more attractive.
+
+Each industry card should have:
+
+* Industry-specific icon
+* Colorful accent background
+* Pattern overlay
+* Hover animation
+* Small visual element
+* Modern CTA arrow
+
+3. Trending Solutions Section
+   Make this look like product/app cards.
+
+Add:
+
+* App-style mockup cards
+* Gradient labels
+* Mini mobile screens
+* Hover reveal effect
+* Animated cards
+* Colorful background
+
+4. Tech Stack Section
+   Make it dynamic.
+
+Add:
+
+* Animated tech logo marquee
+* Category tabs
+* Floating tech icons
+* Orbit-style animation
+* Dark glassmorphism container
+* Code background pattern
+* Smooth tab transitions
+
+5. Process Section
+   Make it animated.
+
+Add:
+
+* Glowing numbered steps
+* Animated connecting line
+* Step icons
+* Scroll reveal
+* Alternating card layout
+* Timeline animation
+
+6. Why Choose Waplia
+   Make it more powerful.
+
+Add:
+
+* Premium dark section
+* Glow cards
+* Animated icons
+* Colorful proof points
+* Background grid
+* Better visual hierarchy
+
+7. Blog Section
+   Make blog cards visually modern.
+
+Add:
+
+* Better image treatment
+* Category badge
+* Hover movement
+* Read more animation
+* Gradient border
+
+8. Contact / CTA Section
+   Make it highly conversion-focused.
+
+Add:
+
+* Big gradient CTA panel
+* Floating contact icons
+* Modern form card
+* Glow submit button
+* Trust note
+* Animated arrow toward form
+* Background blobs
+
+INNER PAGES
+
+Apply the same animated visual system to:
+
+* About page
+* All service pages
+* All industry pages
+* Trending solution pages
+* Hire developer pages
+* Blog listing page
+* Blog detail pages
+* Contact page
+* Legal pages
+
+Every inner page should have:
+
+* Modern animated page hero
+* Relevant visual/mockup/icon
+* Gradient background
+* Scroll reveal sections
+* Better CTA block
+* Better contact form styling
+* Better card layouts
+* Subtle animated decoration
+
+Do not leave inner pages plain.
+
+IMAGES / MOCKUPS / CREATIVES
+
+Add more premium visuals.
+
+Use:
+
+* SaaS dashboard mockups
+* Mobile app mockups
+* Website mockups
+* CRM dashboard mockups
+* AI workflow graphics
+* Cloud/server visuals
+* App development illustrations
+* UI/UX wireframe visuals
+* Digital marketing graphics
+* Data/analytics graphics
+* Global delivery/location visuals
+* Futuristic abstract shapes
+
+Avoid:
+
+* Random stock people photos
+* Cheap generic flat images
+* Empty placeholders
+* Low-quality graphics
+* Heavy GIF files
+
+Prefer:
+
+* SVG
+* WebP
+* CSS visuals
+* Framer Motion
+* Lottie only if optimized
+
+ICON SYSTEM
+
+Upgrade all icons.
+
+Icons should be:
+
+* Colorful
+* Gradient-based
+* Consistent
+* Modern
+* Slightly animated
+* Tech style
+
+Add animated icons for:
+
+* Services
+* Industries
+* Features
+* Process
+* Benefits
+* Technologies
+* Contact details
+* Locations
+* Blog categories
+
+HEADER ANIMATION
+
+Upgrade header visually.
+
+Make it:
+
+* Sticky glassmorphism
+* Smooth background blur on scroll
+* Animated dropdowns
+* Better mega menu visual
+* Hover glow under menu items
+* Animated CTA button
+* Smooth mobile menu
+
+Do not change menu links.
+
+FOOTER ANIMATION
+
+Keep footer compact but premium.
+
+Add:
+
+* Dark gradient background
+* Subtle moving glow
+* Animated top border
+* Social icon hover animation
+* Better location cards
+* Clean legal row
+* Compact CTA block
+
+Do not overload footer with all services/industries.
+
+MICRO ANIMATIONS
+
+Add micro animations to:
+
+* Buttons
+* Cards
+* Icons
+* FAQ accordion
+* Blog cards
+* Contact form fields
+* Header menu
+* Footer links
+* CTA arrows
+* Service cards
+* Industry cards
+
+Animations should feel premium, not childish.
+
+MOBILE DESIGN
+
+Mobile must be excellent.
+
+Ensure:
+
+* No horizontal scroll
+* Animated elements do not overlap
+* Hero looks premium on mobile
+* Cards stack beautifully
+* Forms are clean
+* Header menu works smoothly
+* Background animations are simplified on mobile
+* Performance remains fast
+
+PERFORMANCE RULES
+
+Very important:
+
+* Do not use heavy GIF files
+* Prefer CSS/SVG/Framer Motion
+* Lazy load below-fold visuals
+* Optimize images
+* Use WebP/SVG
+* Avoid layout shift
+* Avoid slow scroll
+* Avoid too many particles
+* Keep Lighthouse performance strong
+
+QUALITY CHECK
+
+Before completing, verify:
+
+* Homepage feels fully animated and modern
+* Hero is visually impressive
+* Background animations are visible
+* More mockups/images/creatives are added
+* Services section is visually upgraded
+* Industries section is visually upgraded
+* Trending solutions look like modern app cards
+* Tech stack feels dynamic
+* Process section is animated
+* CTA/contact section looks premium
+* Inner pages have animated heroes and better visuals
+* Header feels premium
+* Footer feels compact and premium
+* Mobile design is clean
+* No content changed
+* No URLs changed
+* No SEO changed
+* No admin broken
+* No forms broken
+* No broken images
+* Performance remains good
+
+FINAL RESULT
+
+The website should no longer feel static.
+
+It should feel like a complete animated premium technology website with:
+
+* Futuristic backgrounds
+* Smooth motion
+* Modern mockups
+* Colorful cards
+* Premium icons
+* Animated sections
+* Strong CTAs
+* High-end visual storytelling
+
+Focus on making the complete website visually amazing and client-impressive.
