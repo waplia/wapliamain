@@ -1,4 +1,4 @@
-import { db, adminUsers, siteSettings, cmsPages, blogPosts, blogCategories, blogTags } from "@workspace/db";
+import { db, adminUsers, siteSettings, cmsPages, blogPosts } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { hashPassword } from "./auth";
 import { logger } from "./logger";
@@ -21,14 +21,15 @@ async function maybeAutoSeedCms() {
   // so an editor who deletes one corpus (e.g. all blog posts) gets the
   // bundled fallback re-imported on next boot. seedCms is idempotent — it
   // never overwrites manual rows or non-empty bodies.
-  const [[cmsRow], [blogRow], [catRow], [tagRow]] = await Promise.all([
+  // Only check the core content tables — taxonomy is allowed to be
+  // intentionally empty (an editor may delete every category/tag) and
+  // we don't want to re-import on every boot in that case.
+  const [[cmsRow], [blogRow]] = await Promise.all([
     db.select({ id: cmsPages.id }).from(cmsPages).limit(1),
     db.select({ id: blogPosts.id }).from(blogPosts).limit(1),
-    db.select({ id: blogCategories.id }).from(blogCategories).limit(1),
-    db.select({ id: blogTags.id }).from(blogTags).limit(1),
   ]);
-  if (cmsRow && blogRow && catRow && tagRow) {
-    logger.info("CMS / blog / taxonomy already seeded; skipping auto-seed");
+  if (cmsRow && blogRow) {
+    logger.info("CMS + blog already seeded; skipping auto-seed");
     return;
   }
   try {
