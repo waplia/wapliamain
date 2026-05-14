@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
 import { cn } from "@/lib/utils";
+import { useSiteConfig } from "@/lib/siteConfig";
 
 type MegaKey = "services" | "industries" | "trending" | "hire";
 
@@ -212,6 +213,29 @@ export function Navbar() {
   const [mobileSection, setMobileSection] = useState<MegaKey | null>(null);
   const [, navigate] = useLocation();
 
+  // Optional CMS override for the header menu. When the admin has saved a
+  // header menu in /admin/menus, use it; otherwise fall back to the
+  // hard-coded NAV_ITEMS so the public site never breaks if the API is
+  // unreachable or the menu is empty. Mega-menu metadata is preserved by
+  // matching labels against the static set.
+  const cfg = useSiteConfig();
+  const headerOverride = (() => {
+    const raw = cfg?.menus?.["header"];
+    if (!Array.isArray(raw) || raw.length === 0) return null;
+    const byLabel = new Map(NAV_ITEMS.map((n) => [n.label.toLowerCase(), n]));
+    const out: typeof NAV_ITEMS = [];
+    for (const r of raw) {
+      if (!r || typeof r !== "object") continue;
+      const label = typeof (r as Record<string, unknown>).label === "string" ? (r as Record<string, string>).label : "";
+      const href = typeof (r as Record<string, unknown>).href === "string" ? (r as Record<string, string>).href : "";
+      if (!label || !href) continue;
+      const known = byLabel.get(label.toLowerCase());
+      out.push({ label, href, mega: known?.mega });
+    }
+    return out.length > 0 ? out : null;
+  })();
+  const navItems = headerOverride ?? NAV_ITEMS;
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -283,7 +307,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-0.5 lg:flex">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <div
               key={item.href}
               className="relative"
@@ -446,7 +470,7 @@ export function Navbar() {
             className="lg:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 max-h-[85vh] overflow-y-auto"
           >
             <div className="px-4 py-2">
-              {NAV_ITEMS.map((it) => (
+              {navItems.map((it) => (
                 <div key={it.href} className="border-b border-slate-100 dark:border-slate-900">
                   {it.mega ? (
                     <>

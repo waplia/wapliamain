@@ -77,33 +77,38 @@ export function ContactQuoteForm({
     // fall back to a prefilled mailto so the visitor's enquiry is never
     // silently lost. The honeypot field `website_url` is empty for real
     // submissions and rejected server-side if filled.
+    const payload = {
+      ...Object.fromEntries(data.entries()),
+      source: "contact-form",
+      pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+    };
+    let res: Response;
     try {
-      const payload = {
-        ...Object.fromEntries(data.entries()),
-        source: "contact-form",
-        pagePath: typeof window !== "undefined" ? window.location.pathname : "",
-      };
-      const res = await fetch("/api/leads", {
+      res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.ok) {
-        setStatus("success");
-        form.reset();
-        return;
-      }
-      throw new Error(`HTTP ${res.status}`);
     } catch {
-      // No real backend yet — open the user's mail client with a prefilled
-      // message and surface an explicit error state with a manual fallback.
+      // True network failure — server unreachable, offline, DNS, etc.
+      // Open the user's mail client so the enquiry is never silently lost.
       try {
         window.location.href = buildMailto(data);
       } catch {
         /* noop — user can still click the email button */
       }
       setStatus("error");
+      return;
     }
+    // Server reachable: trust its response. Non-2xx (validation errors,
+    // rate limiting, etc.) surfaces as an in-app error WITHOUT redirecting
+    // to mailto, so server-side failures are not masked.
+    if (res.ok) {
+      setStatus("success");
+      form.reset();
+      return;
+    }
+    setStatus("error");
   }
 
   function openMailtoFromForm() {
