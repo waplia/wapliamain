@@ -1,7 +1,8 @@
 import { useRoute, Link } from "wouter";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Sparkles, User, Twitter, Linkedin, Link2, ArrowRight } from "lucide-react";
+import { COMPANY } from "@/data/companyInfo";
 import { SEO } from "@/components/SEO";
 import { ImportedPageBody } from "@/components/ImportedPageBody";
 import { useImportedPage } from "@/lib/importedContent";
@@ -11,6 +12,36 @@ import { renderMarkdown } from "@/admin/MarkdownEditor";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
 import { MeshGradient } from "@/components/visuals/MeshGradient";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
+import { GlowButton } from "@/components/visuals/GlowButton";
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, "")
+    .replace(/&[a-z]+;/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+function extractToc(html: string): { id: string; text: string }[] {
+  const toc: { id: string; text: string }[] = [];
+  const re = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html)) !== null) {
+    const text = m[1].replace(/<[^>]+>/g, "").trim();
+    if (!text) continue;
+    toc.push({ id: slugifyHeading(text), text });
+  }
+  return toc;
+}
+
+function injectHeadingIds(html: string): string {
+  return html.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (_full, attrs: string | undefined, inner: string) => {
+    const id = slugifyHeading(inner.replace(/<[^>]+>/g, ""));
+    return `<h2 id="${id}"${attrs ?? ""}>${inner}</h2>`;
+  });
+}
 
 type LiveBlog = { slug: string; title: string; excerpt: string; content: string; coverImage?: string };
 
@@ -141,20 +172,7 @@ export default function BlogPost() {
               )}
             </div>
           </section>
-          <article className="mx-auto max-w-3xl px-6 py-16 prose prose-slate dark:prose-invert">
-            {live.coverImage && (
-              <motion.img
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                src={live.coverImage}
-                alt={live.title}
-                className="rounded-2xl shadow-2xl shadow-fuchsia-500/10 ring-1 ring-slate-200 dark:ring-slate-800"
-              />
-            )}
-            <div dangerouslySetInnerHTML={{ __html: renderMarkdown(live.content || "") }} />
-          </article>
+          <BlogArticleBody live={live} />
         </>
       ) : (
         page && <ImportedPageBody page={page} kicker="Blog" kickerHref="/blog" ctaLabel="Discuss your project" />
@@ -197,6 +215,126 @@ export default function BlogPost() {
         </section>
       )}
     </>
+  );
+}
+
+function BlogArticleBody({ live }: { live: LiveBlog }) {
+  const reduce = useReducedMotion();
+  const renderedHtml = useMemo(() => renderMarkdown(live.content || ""), [live.content]);
+  const toc = useMemo(() => extractToc(renderedHtml), [renderedHtml]);
+  const htmlWithIds = useMemo(() => injectHeadingIds(renderedHtml), [renderedHtml]);
+  const [copied, setCopied] = useState(false);
+  const url = typeof window !== "undefined" ? window.location.href : `https://waplia.com/blog/${live.slug}`;
+  const shareTitle = encodeURIComponent(live.title);
+  const shareUrl = encodeURIComponent(url);
+  // Words-per-minute estimate for a tidy "X min read" badge.
+  const readMinutes = Math.max(
+    1,
+    Math.round((live.content || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length / 220),
+  );
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+
+  return (
+    <article className="mx-auto max-w-5xl px-6 py-16">
+      <div className="grid gap-10 lg:grid-cols-[1fr_220px]">
+        <div className="prose prose-slate dark:prose-invert max-w-none">
+          <div className="not-prose mb-8 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <User className="h-4 w-4" aria-hidden /> Waplia Team
+            </span>
+            <span className="rounded-full bg-fuchsia-100 px-3 py-0.5 text-xs font-semibold text-fuchsia-700 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+              {readMinutes} min read
+            </span>
+          </div>
+          {live.coverImage && (
+            <motion.img
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={reduce ? { duration: 0 } : { duration: 0.5 }}
+              src={live.coverImage}
+              alt={live.title}
+              loading="lazy"
+              className="rounded-2xl shadow-2xl shadow-fuchsia-500/10 ring-1 ring-slate-200 dark:ring-slate-800"
+            />
+          )}
+          <div dangerouslySetInnerHTML={{ __html: htmlWithIds }} />
+
+          {/* Inline CTA */}
+          <aside className="not-prose mt-12 rounded-2xl border border-fuchsia-200 bg-gradient-to-br from-fuchsia-50 via-violet-50 to-cyan-50 p-6 dark:border-fuchsia-500/30 dark:from-fuchsia-500/10 dark:via-violet-500/10 dark:to-cyan-500/10">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Have a project like this?</h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Our team has been building digital products across {COMPANY.countriesServed}+ countries since 2014. Let’s scope yours in a free 30-minute call.
+            </p>
+            <GlowButton href="/contact" className="mt-4">
+              Start a project <ArrowRight className="h-4 w-4" />
+            </GlowButton>
+          </aside>
+
+          {/* Share */}
+          <div className="not-prose mt-10 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6 dark:border-slate-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Share</span>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on X (Twitter)"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-700 dark:text-slate-300"
+            >
+              <Twitter className="h-4 w-4" />
+            </a>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-700 dark:text-slate-300"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <button
+              type="button"
+              onClick={copyLink}
+              aria-label="Copy link"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-700 dark:text-slate-300"
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              {copied ? "Copied!" : "Copy link"}
+            </button>
+          </div>
+        </div>
+
+        {/* TOC */}
+        {toc.length > 1 && (
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white/60 p-5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/60">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">On this page</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {toc.map((h) => (
+                  <li key={h.id}>
+                    <a
+                      href={`#${h.id}`}
+                      className="block leading-snug text-slate-600 transition hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-300"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        )}
+      </div>
+    </article>
   );
 }
 

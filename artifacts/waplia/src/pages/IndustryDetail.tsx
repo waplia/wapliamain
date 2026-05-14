@@ -3,6 +3,7 @@ import { SEO } from "@/components/SEO";
 import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { INDUSTRIES, ALL_SERVICES } from "@/data/canonical";
+import { getEnrichment } from "@/data/pageEnrichments";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 const SERVICE_PICKS = [
@@ -51,6 +52,7 @@ export default function IndustryDetail() {
         relatedHeading="Other industries we serve"
         useCases={useCases}
         useCasesHeading={`Services tailored for ${item.name}`}
+        enrichment={getEnrichment("industry", slug)}
       />
     </>
   );

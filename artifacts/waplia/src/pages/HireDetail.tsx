@@ -3,6 +3,7 @@ import { SEO } from "@/components/SEO";
 import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { HIRE_DEVELOPERS } from "@/data/canonical";
+import { getEnrichment } from "@/data/pageEnrichments";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 export default function HireDetail() {
@@ -32,6 +33,7 @@ export default function HireDetail() {
         ctaLabel={`Hire ${item.name}`}
         related={related}
         relatedHeading="Other developers you can hire"
+        enrichment={getEnrichment("hire", slug)}
       />
     </>
   );

@@ -41,6 +41,24 @@ import { GlowButton } from "@/components/visuals/GlowButton";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
 import { HeroMockup } from "@/components/visuals/HeroMockup";
 import { SectionDivider } from "@/components/visuals/SectionDivider";
+import { LogoMarquee } from "@/components/visuals/LogoMarquee";
+import { GlobalPresenceMap, type PresencePoint } from "@/components/visuals/GlobalPresenceMap";
+
+// Approximate longitude/latitude → % positions on a flat 800×360 world map.
+// Tuned visually to match the decorative continent silhouette in GlobalPresenceMap.
+const PRESENCE_POINTS: PresencePoint[] = [
+  { x: 70, y: 50, label: "Jaipur (HQ)", type: "HQ" },
+  { x: 79, y: 52, label: "Hong Kong", type: "Branch" },
+  { x: 48, y: 38, label: "London", type: "Branch" },
+  { x: 22, y: 44, label: "Wyoming", type: "Branch" },
+];
+
+const TECH_MARQUEE = [
+  "React", "Next.js", "Vue", "Angular", "Node.js", "Python", "Django", "FastAPI",
+  "Swift", "Kotlin", "Flutter", "React Native", "AWS", "GCP", "Azure", "PostgreSQL",
+  "MongoDB", "Redis", "Kafka", "Kubernetes", "Terraform", "PyTorch", "TensorFlow",
+  "Solidity", "Stripe", "Tailwind", "GraphQL", "Snowflake", "Databricks",
+];
 
 const STATS = [
   { value: "500+", label: "Projects Delivered" },
@@ -389,6 +407,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TECH MARQUEE */}
+      <LogoMarquee items={TECH_MARQUEE} heading="Stacks our engineers ship every week" />
+
       {/* HIRE STRIP */}
       <section className="relative overflow-hidden bg-gradient-to-br from-cyan-600 via-indigo-700 to-fuchsia-700 py-20 text-white">
         <AuroraBackground variant="section" />
@@ -557,6 +578,14 @@ export default function Home() {
 
       {/* GLOBAL OFFICES */}
       <LocationCards />
+
+      {/* GLOBAL PRESENCE MAP */}
+      <GlobalPresenceMap
+        points={PRESENCE_POINTS}
+        kicker="Global delivery"
+        heading={`Teams across ${COMPANY.regions.join(", ")}`}
+        caption={`Our four offices coordinate around the clock to deliver projects in ${COMPANY.countriesServed}+ countries — with our headquarters in Jaipur, India and branches in Hong Kong, London and Sheridan, Wyoming.`}
+      />
 
       <SectionDivider variant="curve" fromColor="rgb(2 6 23)" flip className="-mb-8 text-slate-950" />
 

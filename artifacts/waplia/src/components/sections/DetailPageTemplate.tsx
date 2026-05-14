@@ -20,6 +20,13 @@ import { AuroraBackground } from "@/components/visuals/AuroraBackground";
 import { MeshGradient } from "@/components/visuals/MeshGradient";
 import { GradientIconTile } from "@/components/visuals/GradientIconTile";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
+import { AppModulesGrid } from "@/components/visuals/AppModulesGrid";
+import { WorkflowTimeline } from "@/components/visuals/WorkflowTimeline";
+import { StatStrip } from "@/components/visuals/StatStrip";
+import { IconFeatureGrid } from "@/components/visuals/IconFeatureGrid";
+import { MobileFrameMockup } from "@/components/visuals/MobileFrameMockup";
+import { DashboardMockup } from "@/components/visuals/DashboardMockup";
+import type { PageEnrichment } from "@/data/pageEnrichments";
 
 const BENEFIT_GRADIENTS = [
   "from-fuchsia-500 to-orange-400",
@@ -55,6 +62,13 @@ interface Props {
    * static fallbacks still render.
    */
   faqPlacement?: string;
+  /**
+   * Optional structured enrichment (modules, workflow, mockup, etc.) that the
+   * scraped imported JSON didn't capture. Each block renders only when its
+   * source data is present, so omitting `enrichment` falls back to the
+   * legacy template behaviour.
+   */
+  enrichment?: PageEnrichment;
 }
 
 const SITE = "https://waplia.com";
@@ -175,6 +189,7 @@ export function DetailPageTemplate({
   useCases = [],
   useCasesHeading = "Where this fits",
   faqPlacement,
+  enrichment,
 }: Props) {
   const headline = page.h1 || page.title;
   const path = typeof window !== "undefined" ? window.location.pathname : "/";
@@ -318,7 +333,16 @@ export function DetailPageTemplate({
             </motion.div>
           )}
         </div>
+        {enrichment?.tagline && (
+          <p className="relative mx-auto mt-8 max-w-3xl px-6 text-center text-sm uppercase tracking-[0.2em] text-cyan-200/80">
+            {enrichment.tagline}
+          </p>
+        )}
       </section>
+
+      {enrichment?.stats && enrichment.stats.length > 0 && (
+        <StatStrip stats={enrichment.stats} />
+      )}
 
       {/* OVERVIEW */}
       <section className="bg-white py-16 dark:bg-slate-950">
@@ -363,24 +387,106 @@ export function DetailPageTemplate({
         </div>
       </section>
 
-      {/* BENEFITS */}
-      <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionKicker label="Why Waplia" />
-          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Benefits of working with us</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {benefitItems.length >= 3
-              ? benefitItems.slice(0, 6).map((b, i) => (
-                  <BenefitCard key={i} index={i} title={b.split(/[:\-–]/)[0].trim().slice(0, 40) || `Benefit ${i + 1}`} desc={b} icon={DEFAULT_BENEFITS[i % DEFAULT_BENEFITS.length].icon} />
-                ))
-              : DEFAULT_BENEFITS.map((b, i) => (
-                  <BenefitCard key={i} index={i} title={b.title} desc={b.desc} icon={b.icon} />
-                ))}
-          </div>
-        </div>
-      </section>
+      {/* MODULES + MOCKUP (enrichment-driven) */}
+      {enrichment?.modules && enrichment.modules.length > 0 && (
+        enrichment.mockup ? (
+          <section className="bg-white py-20 dark:bg-slate-950">
+            <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+              <div>
+                <AppModulesGrid
+                  modules={enrichment.modules}
+                  kicker={enrichment.modulesKicker || "Inside the platform"}
+                  heading={enrichment.modulesHeading || `${headline} modules & features`}
+                />
+              </div>
+              <div className="lg:sticky lg:top-24">
+                {enrichment.mockup.kind === "mobile" ? (
+                  <MobileFrameMockup
+                    title={enrichment.mockup.title}
+                    subtitle={enrichment.mockup.subtitle}
+                    bullets={(enrichment.mockup.bullets || []).map((label) => ({ label }))}
+                    accent={enrichment.mockup.accent}
+                  />
+                ) : (
+                  <DashboardMockup
+                    title={enrichment.mockup.title}
+                    subtitle={enrichment.mockup.subtitle}
+                    metrics={enrichment.mockup.metrics}
+                    accent={enrichment.mockup.accent}
+                  />
+                )}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <AppModulesGrid
+            modules={enrichment.modules}
+            kicker={enrichment.modulesKicker || "Inside the platform"}
+            heading={enrichment.modulesHeading || `${headline} modules & features`}
+          />
+        )
+      )}
 
-      {/* PROCESS */}
+      {/* MONETISATION (enrichment-driven, mostly for trending app-style solutions) */}
+      {enrichment?.monetisation && enrichment.monetisation.length > 0 && (
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+          <MeshGradient />
+          <AuroraBackground variant="section" />
+          <div className="relative mx-auto max-w-6xl px-6">
+            <SectionKicker label="Revenue streams" tone="dark" />
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">How {headline.toLowerCase()} make money</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {enrichment.monetisation.map((m, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: i * 0.05 }}
+                  className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur transition hover:border-cyan-300/40 hover:bg-white/10"
+                >
+                  <h3 className="text-lg font-bold text-white">{m.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{m.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* BENEFITS — use whyMatters when present, otherwise fall back. */}
+      {enrichment?.whyMatters && enrichment.whyMatters.length > 0 ? (
+        <IconFeatureGrid
+          features={enrichment.whyMatters}
+          heading={enrichment.whyMattersHeading || `Why ${headline.toLowerCase()} with ${COMPANY.shortName}`}
+          kicker="Why Waplia"
+        />
+      ) : (
+        <section className="bg-white py-20 dark:bg-slate-950">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionKicker label="Why Waplia" />
+            <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Benefits of working with us</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {benefitItems.length >= 3
+                ? benefitItems.slice(0, 6).map((b, i) => (
+                    <BenefitCard key={i} index={i} title={b.split(/[:\-–]/)[0].trim().slice(0, 40) || `Benefit ${i + 1}`} desc={b} icon={DEFAULT_BENEFITS[i % DEFAULT_BENEFITS.length].icon} />
+                  ))
+                : DEFAULT_BENEFITS.map((b, i) => (
+                    <BenefitCard key={i} index={i} title={b.title} desc={b.desc} icon={b.icon} />
+                  ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PROCESS — use workflow timeline when present, otherwise default grid. */}
+      {enrichment?.workflow && enrichment.workflow.length > 0 ? (
+        <WorkflowTimeline
+          steps={enrichment.workflow}
+          heading={enrichment.workflowHeading || `How we build ${headline.toLowerCase()}`}
+          kicker="Workflow"
+        />
+      ) : (
       <section className="bg-slate-50 py-20 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl px-6">
           <SectionKicker label="Our process" />
@@ -411,28 +517,62 @@ export function DetailPageTemplate({
           </div>
         </div>
       </section>
+      )}
 
-      {/* TECHNOLOGIES */}
-      <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          <SectionKicker label="Technologies" />
-          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
-          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
-            {techChips.map((t, i) => (
-              <motion.span
-                key={`${t}-${i}`}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.25, delay: Math.min(i * 0.015, 0.4) }}
-                className="cursor-default rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/20 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
-              >
-                {t}
-              </motion.span>
-            ))}
+      {/* TECHNOLOGIES — categorised when techGroups provided, flat chips otherwise. */}
+      {enrichment?.techGroups && enrichment.techGroups.length > 0 ? (
+        <section className="bg-white py-20 dark:bg-slate-950">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionKicker label="Technologies" />
+            <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {enrichment.techGroups.map((g, gi) => (
+                <motion.div
+                  key={gi}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: gi * 0.05 }}
+                  className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                >
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-300">{g.category}</h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {g.items.map((t, i) => (
+                      <span
+                        key={`${t}-${i}`}
+                        className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="bg-white py-20 dark:bg-slate-950">
+          <div className="mx-auto max-w-6xl px-6 text-center">
+            <SectionKicker label="Technologies" />
+            <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
+            <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+              {techChips.map((t, i) => (
+                <motion.span
+                  key={`${t}-${i}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.25, delay: Math.min(i * 0.015, 0.4) }}
+                  className="cursor-default rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/20 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
+                >
+                  {t}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* USE CASES / CROSS-LINKS */}
       {useCases.length > 0 && (

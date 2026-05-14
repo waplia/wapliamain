@@ -3,6 +3,7 @@ import { SEO } from "@/components/SEO";
 import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { ALL_SERVICES, INDUSTRIES } from "@/data/canonical";
+import { getEnrichment } from "@/data/pageEnrichments";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 export default function ServiceDetail() {
@@ -52,6 +53,7 @@ export default function ServiceDetail() {
         relatedHeading="Other services you may need"
         useCases={useCases}
         useCasesHeading={`Industries we serve with ${item.name}`}
+        enrichment={getEnrichment("service", slug)}
       />
     </>
   );

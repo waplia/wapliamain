@@ -3,6 +3,7 @@ import { SEO } from "@/components/SEO";
 import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { TRENDING_SOLUTIONS } from "@/data/canonical";
+import { getEnrichment } from "@/data/pageEnrichments";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 export default function TrendingDetail() {
@@ -32,6 +33,7 @@ export default function TrendingDetail() {
         ctaLabel={`Build ${item.name}`}
         related={related}
         relatedHeading="More trending solutions"
+        enrichment={getEnrichment("trending", slug)}
       />
     </>
   );
