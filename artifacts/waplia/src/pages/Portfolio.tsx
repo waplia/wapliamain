@@ -6,6 +6,7 @@ import { PORTFOLIO } from "@/data/canonical";
 import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
 import { COMPANY } from "@/data/companyInfo";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
 
 export default function Portfolio() {
@@ -16,6 +17,7 @@ export default function Portfolio() {
         description={`Portfolio of ${COMPANY.legalName}, sourced from waplia.com.`}
       />
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-900 py-24 text-white">
+        <MeshGradient />
         <AuroraBackground variant="section" />
         <FloatingShape variant="grid" className="left-1/2 top-10 h-96 w-96 -translate-x-1/2 text-fuchsia-300/15" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">

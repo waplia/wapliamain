@@ -5,6 +5,7 @@ import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 
 export default function About() {
   const { page } = useImportedPage("static", "about-us");
@@ -22,6 +23,7 @@ export default function About() {
         image={page?.hero}
       />
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
+        <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2">
           <div>

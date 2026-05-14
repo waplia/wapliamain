@@ -34,6 +34,7 @@ import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 import { TechStackTabs } from "@/components/sections/TechStackTabs";
 import { LocationCards } from "@/components/sections/LocationCards";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 import { ParticleField } from "@/components/visuals/ParticleField";
 import { GradientIconTile } from "@/components/visuals/GradientIconTile";
 import { GlowButton } from "@/components/visuals/GlowButton";
@@ -127,6 +128,7 @@ export default function Home() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 pt-28 pb-24 text-white md:pt-36 md:pb-32">
+        <MeshGradient intensity="bold" />
         <AuroraBackground variant="hero" />
         <ParticleField className="hidden md:block" density={40} />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">

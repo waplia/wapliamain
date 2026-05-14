@@ -4,6 +4,7 @@ import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 
 const ROW_GRADIENTS: Record<string, string> = {
   Office: "from-fuchsia-500 to-orange-400",
@@ -46,6 +47,7 @@ export default function Contact() {
         }}
       />
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-24 text-white">
+        <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">

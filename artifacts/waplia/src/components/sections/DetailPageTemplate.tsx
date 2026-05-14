@@ -17,6 +17,7 @@ import type { ImportedPage } from "@/lib/importedContent";
 import { COMPANY } from "@/data/companyInfo";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 import { GradientIconTile } from "@/components/visuals/GradientIconTile";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
 
@@ -265,6 +266,7 @@ export function DetailPageTemplate({
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
+        <MeshGradient />
         <AuroraBackground variant="section" />
         <div aria-hidden className="pointer-events-none absolute inset-0 grid-backdrop opacity-60" />
         <FloatingShape className="-left-32 top-10 h-80 w-80 opacity-30" gradient="from-fuchsia-500/40 to-transparent" />

@@ -44,9 +44,10 @@ export function Footer() {
   );
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-950 to-[#0a0a1f] text-slate-300">
-      {/* Glowing top border accent */}
-      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-500/70 to-transparent" />
-      <span aria-hidden className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-fuchsia-500/10 to-transparent blur-xl" />
+      {/* Glowing animated top border accent */}
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-500/40 to-transparent" />
+      <span aria-hidden className="absolute inset-x-0 top-0 block h-px animate-line-shimmer" />
+      <span aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-fuchsia-500/15 via-violet-500/8 to-transparent blur-2xl" />
       <div aria-hidden className="pointer-events-none absolute inset-0 grid-backdrop opacity-50" />
       <FloatingShape className="left-0 top-40 h-72 w-72 opacity-30" gradient="from-fuchsia-500/30 to-transparent" />
       <FloatingShape className="right-10 bottom-20 h-80 w-80 opacity-20" gradient="from-cyan-500/30 to-transparent" />

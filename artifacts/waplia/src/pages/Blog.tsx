@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { BLOG_POSTS } from "@/data/blogIndex";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 
 type BlogSummary = { slug: string; title: string; excerpt: string; hero?: string };
 
@@ -74,6 +75,7 @@ export default function Blog() {
         description="Engineering, AI, blockchain and product insights from the Waplia Digital Solutions team."
       />
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-900 to-cyan-900 py-24 text-white">
+        <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <h1 className="bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">

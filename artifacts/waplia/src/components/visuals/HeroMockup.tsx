@@ -7,6 +7,17 @@ export function HeroMockup({ compact = false }: { compact?: boolean }) {
   const fade = reduce ? { opacity: 1, y: 0, x: 0, scale: 1, pathLength: 1 } : undefined;
   return (
     <div className={`relative aspect-[4/3] w-full ${compact ? "max-w-[420px]" : "max-w-[560px]"}`}>
+      {/* Slow rotating ring halo */}
+      {!reduce && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="animate-ring-spin relative h-[88%] w-[88%] rounded-full" style={{ animationDuration: "60s" }}>
+            <span className="absolute inset-0 rounded-full border border-dashed border-fuchsia-300/15" />
+            <span className="absolute -inset-4 rounded-full border border-cyan-300/10" />
+            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-400/60 shadow-[0_0_12px_rgba(232,121,249,0.7)]" />
+            <span className="absolute right-0 top-1/2 h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/60 shadow-[0_0_10px_rgba(34,211,238,0.7)]" />
+          </div>
+        </div>
+      )}
       {/* Connecting dashed lines */}
       <svg
         aria-hidden

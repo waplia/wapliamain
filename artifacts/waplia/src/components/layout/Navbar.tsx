@@ -287,11 +287,20 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all",
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm dark:bg-slate-950/90"
-          : "bg-white/80 dark:bg-slate-950/60 backdrop-blur",
+          ? "bg-white/80 backdrop-blur-xl shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)] dark:bg-slate-950/75 dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+          : "bg-white/70 dark:bg-slate-950/55 backdrop-blur-md",
       )}
       onMouseLeave={close}
     >
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-x-0 bottom-0 h-px transition-opacity duration-500",
+          scrolled ? "opacity-100" : "opacity-0",
+        )}
+      >
+        <span className="block h-full w-full animate-line-shimmer" />
+      </span>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:h-20 lg:px-6">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
           <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white shadow-lg shadow-fuchsia-500/30">

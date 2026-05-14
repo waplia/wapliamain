@@ -4,6 +4,7 @@ import { SEO } from "@/components/SEO";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
 import { COMPANY } from "@/data/companyInfo";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
+import { MeshGradient } from "@/components/visuals/MeshGradient";
 import { GradientIconTile } from "@/components/visuals/GradientIconTile";
 
 const VALUE_GRADIENTS = [
@@ -48,6 +49,7 @@ export default function Career() {
       />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-950 py-28 text-white md:py-36">
+        <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
