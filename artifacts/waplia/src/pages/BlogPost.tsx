@@ -2,10 +2,10 @@ import { useRoute, Link } from "wouter";
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles, User, Twitter, Linkedin, Link2, ArrowRight } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import { COMPANY } from "@/data/companyInfo";
 import { SEO } from "@/components/SEO";
-import { ImportedPageBody } from "@/components/ImportedPageBody";
-import { useImportedPage } from "@/lib/importedContent";
+import { useImportedPage, type ImportedPage } from "@/lib/importedContent";
 import { BLOG_POSTS } from "@/data/blogIndex";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 import { renderMarkdown } from "@/admin/MarkdownEditor";
@@ -43,6 +43,31 @@ function injectHeadingIds(html: string): string {
   });
 }
 
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+// Build a single HTML doc from an imported page's intro/sections so the
+// imported fallback gets the same TOC + share + CTA treatment as live CMS posts.
+function importedToHtml(page: ImportedPage): string {
+  const parts: string[] = [];
+  // First intro paragraph is rendered in the hero; rest goes into the body.
+  page.intro.slice(1).forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+  page.sections.forEach((s) => {
+    if (s.heading) parts.push(`<h2>${escapeHtml(s.heading)}</h2>`);
+    s.paragraphs.forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+    if (s.items && s.items.length > 0) {
+      parts.push(
+        `<ul>${s.items.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}</ul>`,
+      );
+    }
+  });
+  return parts.join("\n");
+}
+
 type LiveBlog = { slug: string; title: string; excerpt: string; content: string; coverImage?: string };
 
 export default function BlogPost() {
@@ -57,10 +82,6 @@ export default function BlogPost() {
   useEffect(() => {
     if (!slug) return;
     let cancelled = false;
-    // Forward `?preview=<token>` so editors can view unpublished /
-    // future-scheduled posts. The site-config endpoint accepts the
-    // preview token and returns the draft row. Public visitors without
-    // a valid token still get the published-only behavior.
     const previewToken = typeof window !== "undefined"
       ? new URLSearchParams(window.location.search).get("preview")
       : null;
@@ -82,6 +103,29 @@ export default function BlogPost() {
   if (!live && loading) return <RouteSkeleton />;
   if (!live && !page) return <Missing />;
 
+  // Unified body data — works for both live and imported.
+  const bodyData: BlogBodyData | null = live
+    ? {
+        slug: live.slug,
+        title: live.title,
+        coverImage: live.coverImage,
+        contentHtml: renderMarkdown(live.content || ""),
+        wordCountSource: live.content || "",
+      }
+    : page
+      ? {
+          slug: post.slug,
+          title: post.title,
+          coverImage: page.hero,
+          contentHtml: importedToHtml(page),
+          wordCountSource: [
+            ...page.intro,
+            ...page.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...s.items]),
+          ].join(" "),
+          faqs: page.faqs,
+        }
+      : null;
+
   // Pick 3 related posts based on shared significant words in the title.
   const stop = new Set(["the", "a", "and", "for", "to", "of", "in", "on", "with", "guide", "complete"]);
   const titleWords = new Set(
@@ -98,18 +142,36 @@ export default function BlogPost() {
     .slice(0, 3)
     .map((x) => x.p);
 
+  const heroImage = live?.coverImage ?? page?.hero;
+  const heroIntro = live?.excerpt || page?.intro?.[0] || post.excerpt;
+
+  // FAQPage JSON-LD for imported posts that ship FAQs — preserved from the
+  // original ImportedPageBody behaviour so SEO doesn't regress.
+  const faqLd =
+    !live && page && page.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: page.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }
+      : null;
+
   return (
     <>
       <SEO
         title={post.title}
         description={post.excerpt}
-        image={live?.coverImage ?? page?.hero}
+        image={heroImage}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: post.title,
           description: post.excerpt,
-          image: live?.coverImage ?? page?.hero,
+          image: heroImage,
           author: {
             "@type": "Organization",
             name: "Waplia Digital Solutions",
@@ -128,55 +190,56 @@ export default function BlogPost() {
           },
         }}
       />
-      {live ? (
-        <>
-          <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white md:py-24">
-            <MeshGradient />
-            <AuroraBackground variant="section" />
-            <FloatingShape className="-left-20 top-10 h-72 w-72 opacity-25" gradient="from-fuchsia-500/40 to-transparent" />
-            <FloatingShape className="-right-20 bottom-0 h-80 w-80 opacity-20" gradient="from-cyan-500/40 to-transparent" />
-            <div className="relative mx-auto max-w-3xl px-6">
-              <motion.span
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300 backdrop-blur"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <Link href="/blog" className="hover:text-cyan-200">Blog</Link>
-              </motion.span>
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.05 }}
-                className="mt-6 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl"
-              >
-                {live.title}
-              </motion.h1>
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                style={{ transformOrigin: "left" }}
-                className="mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400"
-              />
-              {live.excerpt && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
-                  className="mt-6 text-lg leading-relaxed text-slate-300"
-                >
-                  {live.excerpt}
-                </motion.p>
-              )}
-            </div>
-          </section>
-          <BlogArticleBody live={live} />
-        </>
-      ) : (
-        page && <ImportedPageBody page={page} kicker="Blog" kickerHref="/blog" ctaLabel="Discuss your project" />
+      {faqLd && (
+        <Helmet>
+          <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+        </Helmet>
       )}
+
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white md:py-24">
+        <MeshGradient />
+        <AuroraBackground variant="section" />
+        <FloatingShape className="-left-20 top-10 h-72 w-72 opacity-25" gradient="from-fuchsia-500/40 to-transparent" />
+        <FloatingShape className="-right-20 bottom-0 h-80 w-80 opacity-20" gradient="from-cyan-500/40 to-transparent" />
+        <div className="relative mx-auto max-w-3xl px-6">
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300 backdrop-blur"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <Link href="/blog" className="hover:text-cyan-200">Blog</Link>
+          </motion.span>
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.05 }}
+            className="mt-6 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl"
+          >
+            {post.title}
+          </motion.h1>
+          <motion.span
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            style={{ transformOrigin: "left" }}
+            className="mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400"
+          />
+          {heroIntro && (
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="mt-6 text-lg leading-relaxed text-slate-300"
+            >
+              {heroIntro}
+            </motion.p>
+          )}
+        </div>
+      </section>
+
+      {bodyData && <BlogArticleBody data={bodyData} />}
 
       {related.length > 0 && (
         <section className="bg-slate-50 py-16 dark:bg-slate-900">
@@ -195,6 +258,8 @@ export default function BlogPost() {
                         src={r.hero}
                         alt={r.title}
                         loading="lazy"
+                        width={640}
+                        height={360}
                         className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-110"
                         referrerPolicy="no-referrer"
                       />
@@ -218,19 +283,27 @@ export default function BlogPost() {
   );
 }
 
-function BlogArticleBody({ live }: { live: LiveBlog }) {
+type BlogBodyData = {
+  slug: string;
+  title: string;
+  coverImage?: string;
+  contentHtml: string;
+  // Plain-text source used to compute the "X min read" badge.
+  wordCountSource: string;
+  faqs?: Array<{ question: string; answer: string }>;
+};
+
+function BlogArticleBody({ data }: { data: BlogBodyData }) {
   const reduce = useReducedMotion();
-  const renderedHtml = useMemo(() => renderMarkdown(live.content || ""), [live.content]);
-  const toc = useMemo(() => extractToc(renderedHtml), [renderedHtml]);
-  const htmlWithIds = useMemo(() => injectHeadingIds(renderedHtml), [renderedHtml]);
+  const toc = useMemo(() => extractToc(data.contentHtml), [data.contentHtml]);
+  const htmlWithIds = useMemo(() => injectHeadingIds(data.contentHtml), [data.contentHtml]);
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== "undefined" ? window.location.href : `https://waplia.com/blog/${live.slug}`;
-  const shareTitle = encodeURIComponent(live.title);
+  const url = typeof window !== "undefined" ? window.location.href : `https://waplia.com/blog/${data.slug}`;
+  const shareTitle = encodeURIComponent(data.title);
   const shareUrl = encodeURIComponent(url);
-  // Words-per-minute estimate for a tidy "X min read" badge.
   const readMinutes = Math.max(
     1,
-    Math.round((live.content || "").replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length / 220),
+    Math.round(data.wordCountSource.replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean).length / 220),
   );
 
   const copyLink = async () => {
@@ -255,15 +328,17 @@ function BlogArticleBody({ live }: { live: LiveBlog }) {
               {readMinutes} min read
             </span>
           </div>
-          {live.coverImage && (
+          {data.coverImage && (
             <motion.img
               initial={reduce ? false : { opacity: 0, y: 16 }}
               whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={reduce ? { duration: 0 } : { duration: 0.5 }}
-              src={live.coverImage}
-              alt={live.title}
+              src={data.coverImage}
+              alt={data.title}
               loading="lazy"
+              width={1280}
+              height={720}
               className="rounded-2xl shadow-2xl shadow-fuchsia-500/10 ring-1 ring-slate-200 dark:ring-slate-800"
             />
           )}
@@ -279,6 +354,26 @@ function BlogArticleBody({ live }: { live: LiveBlog }) {
               Start a project <ArrowRight className="h-4 w-4" />
             </GlowButton>
           </aside>
+
+          {/* FAQs (imported posts only — live CMS posts embed FAQs in content) */}
+          {data.faqs && data.faqs.length > 0 && (
+            <section className="not-prose mt-12">
+              <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
+              <div className="space-y-3">
+                {data.faqs.map((f, i) => (
+                  <details
+                    key={i}
+                    className="group rounded-xl border border-slate-200 bg-slate-50 p-5 open:bg-white dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <summary className="cursor-pointer text-base font-semibold text-slate-900 dark:text-white">
+                      {f.question}
+                    </summary>
+                    <p className="mt-3 text-slate-700 dark:text-slate-300">{f.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Share */}
           <div className="not-prose mt-10 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6 dark:border-slate-800">

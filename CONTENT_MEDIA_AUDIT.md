@@ -6,7 +6,7 @@ _Task #32 — added during the May 2026 content/media depth pass on `artifacts/w
 
 1. Turn every public detail page (services, industries, trending solutions, hire-developer pages) from a thin "title + benefits + FAQ" stub into a content-rich page with hero, tagline, stat strip, modules grid, mockup, workflow timeline, "why it matters", monetisation, and categorised technologies.
 2. Bring the Home page to parity with the breadth shown elsewhere on the site: workflow strip is already covered by the existing PROCESS animated timeline; we add a tech LogoMarquee and a GlobalPresenceMap of our four offices.
-3. Make blog posts feel like real long-form content — author/date metadata, reading time, sticky table of contents from `<h2>` headings, social share buttons, and a mid-article CTA.
+3. Make blog posts feel like real long-form content — author + reading-time metadata, sticky table of contents from `<h2>` headings, social share buttons, and a mid-article CTA. **Applies to both live CMS posts and the bundled imported (fallback) posts** — the imported path no longer renders the legacy `ImportedPageBody` for blogs; instead its `intro` + `sections` are synthesised into HTML and passed through the same `BlogArticleBody` component, so every blog post gets the upgraded experience regardless of source.
 4. **Preserve everything that already works**: URLs, slugs, sitemap, SEO metadata, FAQ JSON-LD, structured data, CMS overrides, dark mode, accessibility.
 5. **No fake social proof**: zero invented testimonials, client logos, or stat numbers. Anything claimed (offices, countries served, regions, tagline, phone/email) comes from `companyInfo.ts`, which mirrors the live waplia.com site.
 
@@ -33,8 +33,14 @@ Single TypeScript registry of optional `PageEnrichment` objects keyed by `(kind,
 
 - `kind`: `"service" | "industry" | "trending" | "hire"`
 - Fields: `tagline`, `modules[]`, `workflow[]`, `mockup`, `stats[]`, `whyMatters[]`, `monetisation[]`, `techGroups[]`
-- Populated for ~30 high-traffic slugs: 9 services, 14 industries, 5 trending solutions, 16 hire-developer slugs.
+- Populated for ~30 high-traffic slugs: 9 services, 14 industries, 5 trending solutions, 16 hire-developer slugs (of ~218 total detail slugs across all four kinds).
 - Merged at render time — **does not** mutate the imported JSON content; the CMS overrides via `/api/site-config/cms/<kind>/<slug>` still take precedence over the imported JSON, and the enrichment renders alongside.
+
+#### Scope & coverage note
+
+- Enrichment lives in TypeScript (not per-slug JSON) as called out in the task brief. CMS overrides of the underlying imported JSON continue to work unchanged — the enrichment is **additive** and renders alongside CMS content. Allowing admins to edit enrichment via the CMS is captured as follow-up task #35.
+- Coverage is **partial by design** for this task — high-value slugs first, with the remaining ~190 slugs scheduled in follow-up task #34. Slugs without an entry render exactly as they did before (no regression).
+- No fake publish dates or categories were added: the underlying `BlogIndexItem` schema does not yet carry `publishedAt` or `category`, so the blog header shows the author and reading-time only. Adding real dates / categories is tracked as follow-up task #33.
 
 `getEnrichment(kind, slug)` returns `undefined` for slugs with no entry, in which case `DetailPageTemplate` falls back to the original imported content (no regressions for un-enriched pages).
 
