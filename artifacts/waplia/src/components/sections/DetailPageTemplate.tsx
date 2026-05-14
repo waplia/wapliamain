@@ -60,6 +60,44 @@ const DEFAULT_TECH = [
   "TensorFlow", "OpenAI", "WordPress", "Shopify",
 ];
 
+/**
+ * Generic fallback FAQs used when the imported page has no FAQ entries.
+ * Almost all of the scraped waplia.com pages had no structured FAQs, so we
+ * synthesise sensible, page-aware answers from the page title + kicker so
+ * every detail page (service / industry / trending / hire / portfolio)
+ * always renders an FAQ block.
+ */
+function buildFallbackFaqs(headline: string, kicker: string): ImportedPage["faqs"] {
+  const what = headline;
+  const lower = headline.toLowerCase();
+  return [
+    {
+      question: `How long does ${what} take?`,
+      answer: `Most ${kicker.toLowerCase()} engagements run between 6 and 16 weeks depending on scope, complexity and integrations. After a free 30-minute consultation we'll share a precise timeline with milestones.`,
+    },
+    {
+      question: `How much does ${what} cost?`,
+      answer: `Pricing is scoped per project. Typical engagements range from a few thousand dollars for focused work to enterprise builds. We share transparent fixed-price or time-and-materials proposals after the discovery call.`,
+    },
+    {
+      question: `Do you sign an NDA?`,
+      answer: `Yes — we are happy to sign a mutual NDA before any project discussion. Just request it via the form or email ${COMPANY.email} and we'll send our standard NDA the same day.`,
+    },
+    {
+      question: `What does the engagement process look like?`,
+      answer: `We follow a 4-step process: Discover (requirements + scope), Design (UX + UI), Develop (agile sprints with weekly demos) and Deploy & Support (QA, launch and 24/7 ongoing monitoring).`,
+    },
+    {
+      question: `Will I work with senior engineers?`,
+      answer: `Yes. ${COMPANY.shortName} assigns a dedicated team of senior engineers, designers and a product manager to your project — there are no hand-offs to junior developers.`,
+    },
+    {
+      question: `Do you provide post-launch support for ${lower}?`,
+      answer: `Absolutely. Every engagement includes ongoing maintenance, monitoring, security patches and feature enhancements through flexible monthly retainers.`,
+    },
+  ];
+}
+
 type ImportedSection = ImportedPage["sections"][number];
 
 interface Bucketed {
@@ -153,6 +191,10 @@ export function DetailPageTemplate({
     return items.length >= 4 ? items.slice(0, 30) : DEFAULT_TECH;
   })();
 
+  // FAQs — render unconditionally. Fall back to generic page-aware Q&A
+  // when the imported page didn't include any structured FAQ entries.
+  const faqs = page.faqs.length > 0 ? page.faqs : buildFallbackFaqs(headline, kicker);
+
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -162,24 +204,21 @@ export function DetailPageTemplate({
       { "@type": "ListItem", position: 3, name: headline, item: `${SITE}${path}` },
     ],
   };
-  const faqLd =
-    page.faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: page.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: { "@type": "Answer", text: f.answer },
-          })),
-        }
-      : null;
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
 
   return (
     <>
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        {faqLd && <script type="application/ld+json">{JSON.stringify(faqLd)}</script>}
+        <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
 
       {/* HERO */}
@@ -391,28 +430,26 @@ export function DetailPageTemplate({
         </section>
       )}
 
-      {/* FAQs */}
-      {page.faqs.length > 0 && (
-        <section className="bg-slate-50 py-20 dark:bg-slate-900">
-          <div className="mx-auto max-w-4xl px-6">
-            <SectionKicker label="FAQ" />
-            <h2 className="mt-2 mb-8 text-3xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
-            <div className="space-y-3">
-              {page.faqs.map((f, i) => (
-                <details
-                  key={i}
-                  className="group rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950"
-                >
-                  <summary className="cursor-pointer text-base font-semibold text-slate-900 dark:text-white">
-                    {f.question}
-                  </summary>
-                  <p className="mt-3 text-slate-700 dark:text-slate-300">{f.answer}</p>
-                </details>
-              ))}
-            </div>
+      {/* FAQs — unconditional, with synthesised fallbacks when source had none */}
+      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <div className="mx-auto max-w-4xl px-6">
+          <SectionKicker label="FAQ" />
+          <h2 className="mt-2 mb-8 text-3xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
+          <div className="space-y-3">
+            {faqs.map((f, i) => (
+              <details
+                key={i}
+                className="group rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950"
+              >
+                <summary className="cursor-pointer text-base font-semibold text-slate-900 dark:text-white">
+                  {f.question}
+                </summary>
+                <p className="mt-3 text-slate-700 dark:text-slate-300">{f.answer}</p>
+              </details>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* RELATED CROSS-LINKS */}
       {related.length > 0 && (
