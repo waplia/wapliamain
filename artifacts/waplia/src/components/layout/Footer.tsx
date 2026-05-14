@@ -1,9 +1,10 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, ArrowRight, Facebook, Instagram, Globe2, Linkedin, Twitter, Youtube, Github, MessageCircle } from "lucide-react";
-import { COMPANY, OFFICES } from "@/data/companyInfo";
+import { COMPANY } from "@/data/companyInfo";
 import { useSiteConfig, settingString, settingPresent } from "@/lib/siteConfig";
 import { SOCIAL_FIELDS } from "@/lib/brandingKeys";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
+import { LocationCards } from "@/components/sections/LocationCards";
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Facebook,
@@ -203,28 +204,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Global offices row */}
+        {/* Global offices row — same card style as the home page */}
         <div className="mt-10 border-t border-slate-800 pt-6 sm:mt-12 sm:pt-8">
           <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Global Offices</h4>
-          <div className="-mx-6 overflow-x-auto px-6 pb-2 [scrollbar-width:thin]">
-            <ul className="flex gap-3">
-              {OFFICES.map((o) => (
-                <li
-                  key={o.key}
-                  className="group flex flex-shrink-0 items-center gap-3 whitespace-nowrap rounded-2xl border border-slate-800/80 bg-slate-900/40 px-4 py-2.5 text-xs transition hover:border-cyan-400/40 hover:bg-slate-900/70"
-                >
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 text-cyan-300">
-                    <MapPin className="h-3 w-3" />
-                  </span>
-                  <span className="font-semibold text-white">{o.city}</span>
-                  <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-cyan-300">
-                    {o.type}
-                  </span>
-                  <span className="text-slate-400">{o.full}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <LocationCards variant="compact" />
         </div>
 
         {/* Legal row */}
