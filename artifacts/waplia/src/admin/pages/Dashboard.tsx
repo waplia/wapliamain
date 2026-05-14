@@ -3,47 +3,43 @@ import { Link } from "wouter";
 import { api } from "../api";
 import { AdminLayout, PageHeader } from "../AdminLayout";
 
+interface Finding { entity: string; id: number; slug: string; title: string; issues: string[] }
+interface Activity { id: number; type: string; title: string | null; at: string }
+
 interface Stats {
   counts: {
-    leads: number;
-    newLeads: number;
-    blogs: number;
-    scheduledBlogs: number;
-    pages: number;
-    testimonials: number;
-    faqs: number;
-    services: number;
-    industries: number;
-    trending: number;
-    hire: number;
-    media: number;
+    leads: number; newLeads: number; blogs: number; scheduledBlogs: number;
+    pages: number; testimonials: number; faqs: number; services: number;
+    industries: number; trending: number; hire: number; media: number;
   };
   audit: {
-    overridesCount: number;
-    missingTitle: number;
-    missingDescription: number;
-    titleTooShort: number;
-    titleTooLong: number;
-    descriptionTooShort: number;
-    descriptionTooLong: number;
-    noindex: number;
-    missingCanonical: number;
+    overridesCount: number; auditedEntities: number; issuesCount: number;
+    missingTitle: number; missingDescription: number; titleLength: number;
+    descriptionLength: number; missingOgImage: number; noindexOverrides: number;
+    findings: Finding[];
   };
   recentLeads: Array<{ id: number; name: string; email: string; subject: string; status: string; createdAt: string }>;
+  recentActivity: Activity[];
 }
+
+const TYPE_HREF: Record<string, (id: number) => string> = {
+  lead: (id) => `/admin/leads/${id}`,
+  blog: (id) => `/admin/blogs/${id}`,
+  page: (id) => `/admin/pages/${id}`,
+  service: (id) => `/admin/cms/service/${id}`,
+  industry: (id) => `/admin/cms/industry/${id}`,
+  trending: (id) => `/admin/cms/trending/${id}`,
+  hire: (id) => `/admin/cms/hire/${id}`,
+};
 
 export function Dashboard() {
   const [data, setData] = useState<Stats | null>(null);
-  useEffect(() => {
-    api.get<Stats>("/admin/dashboard").then(setData).catch(() => setData(null));
-  }, []);
+  useEffect(() => { api.get<Stats>("/admin/dashboard").then(setData).catch(() => setData(null)); }, []);
 
   return (
     <AdminLayout>
-      <PageHeader title="Dashboard" />
-      {!data ? (
-        <div className="text-slate-400">Loading…</div>
-      ) : (
+      <PageHeader title="Dashboard" action={<a href="/api/admin/sitemap/xml" target="_blank" rel="noreferrer" className="text-xs px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">Preview sitemap.xml</a>} />
+      {!data ? <div className="text-slate-400">Loading…</div> : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <Card label="Leads" value={data.counts.leads} accent="from-cyan-500 to-blue-600" href="/admin/leads" />
@@ -62,36 +58,58 @@ export function Dashboard() {
 
           <div className="grid lg:grid-cols-2 gap-6">
             <div>
-              <h2 className="text-lg font-semibold text-white mb-3">SEO audit summary</h2>
+              <h2 className="text-lg font-semibold text-white mb-3">SEO audit summary <span className="text-xs font-normal text-slate-500">({data.audit.auditedEntities} entities scanned)</span></h2>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 space-y-2 text-sm">
+                <AuditRow label="Pages with issues" value={data.audit.issuesCount} bad />
                 <AuditRow label="Missing title" value={data.audit.missingTitle} bad />
                 <AuditRow label="Missing description" value={data.audit.missingDescription} bad />
-                <AuditRow label="Title too short (<30)" value={data.audit.titleTooShort} />
-                <AuditRow label="Title too long (>60)" value={data.audit.titleTooLong} />
-                <AuditRow label="Description too short (<70)" value={data.audit.descriptionTooShort} />
-                <AuditRow label="Description too long (>160)" value={data.audit.descriptionTooLong} />
-                <AuditRow label="Missing canonical" value={data.audit.missingCanonical} />
-                <AuditRow label="noindex flagged" value={data.audit.noindex} />
-                <Link href="/admin/seo" className="block mt-3 text-cyan-300 text-xs hover:underline">Open SEO overrides →</Link>
+                <AuditRow label="Title length out of range (30–60)" value={data.audit.titleLength} />
+                <AuditRow label="Description length out of range (70–160)" value={data.audit.descriptionLength} />
+                <AuditRow label="Missing social image (OG)" value={data.audit.missingOgImage} />
+                <AuditRow label="noindex overrides" value={data.audit.noindexOverrides} />
               </div>
+              {data.audit.findings.length > 0 && (
+                <div className="mt-3 max-h-72 overflow-auto rounded-xl border border-slate-800 bg-slate-900/40 text-xs">
+                  <table className="w-full">
+                    <thead className="bg-slate-900 sticky top-0 text-slate-400 uppercase text-[10px]">
+                      <tr><th className="text-left px-3 py-2">Entity</th><th className="text-left px-3 py-2">Title</th><th className="text-left px-3 py-2">Issues</th></tr>
+                    </thead>
+                    <tbody>
+                      {data.audit.findings.map((f, i) => {
+                        const href = TYPE_HREF[f.entity]?.(f.id);
+                        return (
+                          <tr key={i} className="border-t border-slate-800/60">
+                            <td className="px-3 py-1.5 text-slate-400">{f.entity}</td>
+                            <td className="px-3 py-1.5 text-slate-200">{href ? <Link href={href} className="hover:text-cyan-300">{f.title || f.slug}</Link> : (f.title || f.slug)}</td>
+                            <td className="px-3 py-1.5 text-amber-300">{f.issues.join(", ")}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white mb-3">Recent leads</h2>
+              <h2 className="text-lg font-semibold text-white mb-3">Recent activity</h2>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
                 <table className="w-full text-sm">
                   <thead className="bg-slate-900 text-xs uppercase text-slate-400">
-                    <tr><th className="text-left px-4 py-2">Name</th><th className="text-left px-4 py-2">Subject</th><th className="text-left px-4 py-2">Status</th></tr>
+                    <tr><th className="text-left px-4 py-2">Type</th><th className="text-left px-4 py-2">Title</th><th className="text-left px-4 py-2">When</th></tr>
                   </thead>
                   <tbody>
-                    {data.recentLeads.map((l) => (
-                      <tr key={l.id} className="border-t border-slate-800 hover:bg-slate-800/40">
-                        <td className="px-4 py-2"><Link href={`/admin/leads/${l.id}`} className="text-cyan-300 hover:underline">{l.name}</Link></td>
-                        <td className="px-4 py-2 text-slate-300 truncate max-w-xs">{l.subject || "—"}</td>
-                        <td className="px-4 py-2"><span className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300">{l.status}</span></td>
-                      </tr>
-                    ))}
-                    {data.recentLeads.length === 0 && (
-                      <tr><td colSpan={3} className="px-4 py-8 text-center text-slate-500">No leads yet.</td></tr>
+                    {data.recentActivity.map((a, i) => {
+                      const href = TYPE_HREF[a.type]?.(a.id);
+                      return (
+                        <tr key={`${a.type}-${a.id}-${i}`} className="border-t border-slate-800 hover:bg-slate-800/40">
+                          <td className="px-4 py-2 text-slate-400 capitalize">{a.type}</td>
+                          <td className="px-4 py-2 text-slate-200 truncate max-w-xs">{href ? <Link href={href} className="text-cyan-300 hover:underline">{a.title || "—"}</Link> : (a.title || "—")}</td>
+                          <td className="px-4 py-2 text-slate-500 text-xs">{new Date(a.at).toLocaleString()}</td>
+                        </tr>
+                      );
+                    })}
+                    {data.recentActivity.length === 0 && (
+                      <tr><td colSpan={3} className="px-4 py-8 text-center text-slate-500">No activity yet.</td></tr>
                     )}
                   </tbody>
                 </table>

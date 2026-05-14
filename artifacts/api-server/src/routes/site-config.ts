@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, siteSettings, navMenus, testimonials, faqs, blogPosts, pages, seoOverrides, cmsPages } from "@workspace/db";
 import { eq, asc, desc, and, or, isNull, sql } from "drizzle-orm";
+import { verifyPreviewToken } from "../lib/preview";
 
 const router: IRouter = Router();
 
@@ -33,17 +34,16 @@ router.get("/", async (_req, res) => {
 });
 
 router.get("/blogs/:slug", async (req, res) => {
-  const [row] = await db
-    .select()
-    .from(blogPosts)
-    .where(
-      and(
+  const previewToken = String(req.query.preview || "");
+  const previewOk = previewToken && verifyPreviewToken(previewToken, "blog_post", req.params.slug);
+  const where = previewOk
+    ? eq(blogPosts.slug, req.params.slug)
+    : and(
         eq(blogPosts.slug, req.params.slug),
         eq(blogPosts.isPublished, true),
         or(isNull(blogPosts.scheduledAt), sql`${blogPosts.scheduledAt} <= now()`),
-      ),
-    )
-    .limit(1);
+      );
+  const [row] = await db.select().from(blogPosts).where(where).limit(1);
   if (!row) {
     res.status(404).json({ error: "not_found" });
     return;
@@ -87,11 +87,14 @@ router.get("/cms/:kind/:slug", async (req, res) => {
     res.status(404).json({ error: "unknown_kind" });
     return;
   }
-  const [row] = await db
-    .select()
-    .from(cmsPages)
-    .where(and(eq(cmsPages.kind, kind), eq(cmsPages.slug, req.params.slug), eq(cmsPages.isPublished, true)))
-    .limit(1);
+  // Editors can pass ?preview=<token> to view an unpublished draft of a
+  // CMS page without authenticating in this browser. The token is HMAC
+  // signed and short-lived (30 min by default).
+  const previewToken = String(req.query.preview || "");
+  const previewOk = previewToken && verifyPreviewToken(previewToken, "cms_page", `${kind}:${req.params.slug}`);
+  const baseWhere = and(eq(cmsPages.kind, kind), eq(cmsPages.slug, req.params.slug));
+  const where = previewOk ? baseWhere : and(baseWhere, eq(cmsPages.isPublished, true));
+  const [row] = await db.select().from(cmsPages).where(where).limit(1);
   if (!row) {
     res.status(404).json({ error: "not_found" });
     return;

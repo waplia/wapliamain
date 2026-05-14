@@ -13,7 +13,7 @@ these env vars to control the bootstrap account:
 |---|---|---|
 | `ADMIN_BOOTSTRAP_EMAIL` | shared env | Default email for the seeded super-admin. |
 | `ADMIN_BOOTSTRAP_PASSWORD` | **secret** | Initial password — change immediately after first login. |
-| `ADMIN_JWT_SECRET` | **secret** | Signing key for the auth cookie. **Must** be set to a long random string. |
+| `ADMIN_JWT_SECRET` | **secret** | Signing key for the auth cookie **and** for HMAC-signed draft preview tokens. **Must** be set to a long random string. |
 
 After the first boot, look in the workflow logs for `Seeded super-admin user`.
 Sign in at `/admin`, then go to **Admin users** to rotate or remove the
@@ -23,20 +23,68 @@ bootstrap account.
 
 | Path | Description |
 |---|---|
-| `/admin` | Dashboard with content + lead counts and recent leads. |
+| `/admin` | Dashboard. 12 content cards, a full SEO audit (across every CMS page, blog post and standard page) and a unified recent-activity feed. Includes a **Preview sitemap.xml** action that renders the live `/api/admin/sitemap/xml`. |
 | `/admin/leads` | Inbox of contact-form submissions. View, change status, take notes, re-sync to CRM, export CSV. |
-| `/admin/blogs` | Manage blog posts (Markdown). 105 posts seeded from `src/data/imported/blog/` on first boot. |
-| `/admin/pages` | Custom standalone pages (Markdown), with optional menu inclusion. |
+| `/admin/blogs` | Manage blog posts (Markdown). Includes scheduling (`scheduledAt`), table-of-contents toggle, category/tag suggestions and bulk publish/unpublish/delete via `POST /api/admin/blogs/bulk`. Body HTML is sanitized server-side. |
+| `/admin/blog-taxonomy` | Manage blog categories and tags as first-class records. The blog editor surfaces them as suggestions. |
+| `/admin/pages` | Custom standalone pages (Markdown), with optional menu inclusion. Use these for About / Contact / Career / Legal / any other static-feeling routes. |
+| `/admin/cms/{service\|industry\|trending\|hire}` | Structured editors for the four detail-page kinds backed by `cms_pages`. Each row matches the JSON shape of the bundled `imported/**/<slug>.json` files. Auto-snapshots a revision on every save. |
 | `/admin/seo` | Per-path SEO overrides (title, description, canonical, og:image, noindex). |
 | `/admin/menus` | JSON overrides for the `header` and `footer` navigation. Falls back to the built-in menus when empty. |
 | `/admin/testimonials` | Customer testimonials shown across the site. |
-| `/admin/faqs` | Frequently asked questions, grouped by category. |
-| `/admin/media` | URL registry for images / assets — paste object-storage or CDN URLs and reuse them in posts and pages. |
+| `/admin/faqs` | Frequently asked questions, grouped by category, **with a `placement` field** (e.g. `service:web-development`) that scopes them to a specific public page. |
+| `/admin/media` | URL registry for images / assets. Insert URLs are validated (https / `/uploads` / `/assets`); deletes are blocked when the asset URL is referenced from any blog post or CMS page (use `?force=1` to override). |
 | `/admin/contact` | Quick editor for `contact.email`, `contact.phone`, `contact.whatsapp`, `contact.address` settings. |
 | `/admin/footer` | Edit the `footer.text` setting. Use **Menus** for the link structure. |
 | `/admin/crm` | Configure the CRM webhook (URL, auth header, retries) and send a test payload. |
 | `/admin/settings` | Generic key/value store for any other site setting. |
 | `/admin/users` *(super-admin only)* | Add / remove / role-change other admin users. |
+
+## Importing the static site
+
+The API server runs an idempotent CMS seeder on first boot. It scans
+`artifacts/waplia/src/data/imported/{services,industries,trending,hire,blog}/`
+and inserts any missing rows into `cms_pages` / `blog_posts`.
+
+Re-importing is safe:
+
+- **Bodies are preserved.** Existing `cms_pages.intro`, `cms_pages.sections`
+  and `cms_pages.faqs` are never overwritten.
+- **Metadata is refreshed.** `title`, `h1`, `description`, `hero` are
+  re-synced from the JSON. (See follow-up Task #25 for opt-out.)
+- **Manual rows are untouched** — re-import only inserts/updates rows whose
+  `source = 'imported'`.
+
+Trigger a re-import from `/admin` via **Re-import CMS content** (super-admin
+only) or hit `POST /api/admin/seed/cms`.
+
+## Revisions & restore
+
+Every edit to a CMS page or blog post snapshots the previous row into
+`content_revisions` (capped at 20 per entity). Restore via:
+
+- `GET /api/admin/revisions/{cms_page|blog_post}/:id` — list snapshots.
+- `GET /api/admin/revisions/snapshot/:revisionId` — fetch one snapshot.
+- `POST /api/admin/revisions/{cms_page|blog_post}/:id/restore`
+  with `{ "revisionId": <n> }` — atomically restore (snapshots current state
+  first so a restore is itself reversible).
+
+## Draft previews
+
+Editing an unpublished or future-scheduled CMS page returns a short-lived
+HMAC-signed `previewToken` with the row. Append `?preview=<token>` to the
+public URL (e.g. `/api/site-config/cms/service/<slug>?preview=…`) to view
+the draft without authenticating in that tab. Tokens expire after 30 min
+and are scoped to one entity + slug.
+
+## Sitemap
+
+- The bundled production sitemap is `artifacts/waplia/public/sitemap.xml`,
+  regenerated by `pnpm sitemap` (runs in `prebuild`).
+- The admin **also** exposes a live, DB-backed view: `GET
+  /api/admin/sitemap/preview` (JSON) and `/api/admin/sitemap/xml` (raw).
+  Use this to verify which CMS rows / scheduled blogs would appear before
+  shipping a deploy.
 
 ## Public site contract
 
@@ -44,16 +92,33 @@ The admin panel writes to the database. The public site reads through the API
 server at the **public** endpoints:
 
 - `GET /api/site-config` — settings, header/footer menus, testimonials, FAQs (cached 30 s).
-- `GET /api/site-config/blogs[/:slug]` — blog index and individual posts.
+- `GET /api/site-config/cms/:kind/:slug` — structured CMS page (matches the static `imported/**` JSON shape so the public site can swap CMS in for static transparently).
+- `GET /api/site-config/faqs?placement=…` — placement-scoped FAQs.
+- `GET /api/site-config/blogs[/:slug]` — blog index and individual posts (future-scheduled posts hidden).
+- `GET /api/blogs[/:slug]` — same scheduling-aware view used by the front-end.
 - `GET /api/site-config/pages/:slug` — custom CMS pages.
 - `GET /api/site-config/seo?path=…` — per-path SEO overrides.
 - `POST /api/leads` — public lead intake with honeypot (`website_url`).
   The `ContactQuoteForm` component posts here; on a network failure it falls
   back to a `mailto:` so enquiries are never silently lost.
 
-Wiring more public components to read these endpoints is intentionally
-incremental — nothing on the public site breaks if the database is empty,
-because the existing static data still ships in the bundle.
+The public site **always falls back to the bundled static JSON** when an API
+call fails or returns 404, so nothing on the public site breaks if the
+database is empty or unreachable.
+
+## Security
+
+- All `/api/admin/*` routes (except `/api/admin/auth`) require the admin
+  cookie; viewers are read-only via `requireAdmin` + `requireWriter`. Seed
+  and `/admin/users` additionally require super-admin.
+- All HTML written to blog post bodies is sanitized server-side via
+  `sanitize-html` (see `src/lib/sanitize.ts`) — only a safe tag/attr allow-list
+  is persisted, `javascript:` / `data:` URLs are stripped, and external
+  `<a>` get `rel="noopener nofollow"`.
+- Short text fields (titles, meta titles, descriptions) are stripped of any
+  HTML before storage.
+- Media URL inserts are validated against an allow-list of schemes
+  (`https`, in-project `/uploads`, `/assets`, `/static`).
 
 ## CRM webhook payload
 
@@ -82,7 +147,8 @@ use **Re-sync** to retry a single lead.
 - **DB** Postgres via `@workspace/db` (drizzle-orm + drizzle-kit). Schema in
   `lib/db/src/schema/index.ts`. Push with `pnpm --filter @workspace/db push`.
 - **API** Express in `artifacts/api-server`. Auth via bcryptjs + JWT in an
-  HttpOnly cookie. Mount points: `/api/admin/*`, `/api/leads`, `/api/site-config/*`.
+  HttpOnly cookie. Mount points: `/api/admin/*`, `/api/leads`,
+  `/api/site-config/*`, `/api/blogs[/:slug]`.
 - **UI** Lazy-loaded React SPA at `artifacts/waplia/src/admin/`, mounted from
   `App.tsx` for any path under `/admin`. Bypasses the public `Layout` so it
   renders chrome-free. Uses `wouter` for routing and the same `tailwindcss`

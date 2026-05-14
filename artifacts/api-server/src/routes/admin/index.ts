@@ -16,6 +16,8 @@ import dashboardRouter from "./dashboard";
 import cmsPagesRouter from "./cms-pages";
 import blogTaxonomyRouter from "./blog-taxonomy";
 import seedRouter from "./seed";
+import revisionsRouter from "./revisions";
+import sitemapRouter from "./sitemap";
 
 const router: IRouter = Router();
 
@@ -39,5 +41,7 @@ router.use("/crm", crmRouter);
 router.use("/cms", cmsPagesRouter);
 router.use("/blog-taxonomy", blogTaxonomyRouter);
 router.use("/seed", seedRouter);
+router.use("/revisions", revisionsRouter);
+router.use("/sitemap", sitemapRouter);
 
 export default router;

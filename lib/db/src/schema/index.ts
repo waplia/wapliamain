@@ -288,6 +288,24 @@ export const blogTags = pgTable(
   (t) => ({ slugUnique: uniqueIndex("blog_tags_slug_unique").on(t.slug) }),
 );
 
+// Append-only audit / revision log for editable content. Every PATCH on a
+// CMS page or blog post snapshots the previous state here so an editor can
+// review history and roll back. We keep this generic (entity + id) so we
+// don't have to add a per-table revision schema.
+export const contentRevisions = pgTable(
+  "content_revisions",
+  {
+    id: serial("id").primaryKey(),
+    entity: varchar("entity", { length: 32 }).notNull(), // 'cms_page' | 'blog_post' | 'page'
+    entityId: integer("entity_id").notNull(),
+    snapshot: jsonb("snapshot").notNull(),
+    editorEmail: varchar("editor_email", { length: 320 }).default(""),
+    note: varchar("note", { length: 300 }).default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({ byEntity: index("content_revisions_entity_idx").on(t.entity, t.entityId, t.createdAt) }),
+);
+
 // ---------- Zod insert/select helpers ----------
 export const insertAdminUserSchema = createInsertSchema(adminUsers).omit({
   id: true,
@@ -343,3 +361,6 @@ export type InsertBlogCategory = Omit<typeof blogCategories.$inferInsert, "id" |
 export const insertBlogTagSchema = createInsertSchema(blogTags).omit({ id: true, createdAt: true });
 export type BlogTag = typeof blogTags.$inferSelect;
 export type InsertBlogTag = Omit<typeof blogTags.$inferInsert, "id" | "createdAt">;
+
+export type ContentRevision = typeof contentRevisions.$inferSelect;
+export type InsertContentRevision = Omit<typeof contentRevisions.$inferInsert, "id" | "createdAt">;
