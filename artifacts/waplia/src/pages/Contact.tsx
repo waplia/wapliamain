@@ -46,22 +46,22 @@ export default function Contact() {
           },
         }}
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
             Contact Us
           </span>
-          <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+          <h1 className="mt-5 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-6 sm:text-4xl md:text-6xl">
             {headline}
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">{intro}</p>
         </div>
       </section>
 
-      <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_1.2fr]">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div className="space-y-6">
             <div>
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Get in touch</h2>

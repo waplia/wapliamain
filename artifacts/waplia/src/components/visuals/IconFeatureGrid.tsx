@@ -38,11 +38,11 @@ export function IconFeatureGrid({ features, heading = "Why it matters", kicker =
   const reduce = useReducedMotion();
   if (!features || features.length === 0) return null;
   return (
-    <section className="bg-slate-50 py-20 dark:bg-slate-900">
+    <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-300">{kicker}</span>
         <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{heading}</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-10 lg:grid-cols-3">
           {features.map((f, i) => {
             const Icon = (f.icon && ICONS[f.icon]) || ICONS.sparkle;
             const grad = GRADIENTS[i % GRADIENTS.length];

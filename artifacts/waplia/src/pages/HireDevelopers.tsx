@@ -21,13 +21,13 @@ export default function HireDevelopers() {
         title="Hire Developers"
         description={`Hire developers from ${COMPANY.legalName}: ${HIRE_DEVELOPERS.map((h) => h.name).slice(0, 6).join(", ")} and more.`}
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-cyan-950 to-slate-900 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-cyan-950 to-slate-900 py-14 text-white sm:py-20 md:py-24">
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
             Hire Developers
           </span>
-          <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+          <h1 className="mt-5 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-6 sm:text-4xl md:text-6xl">
             {COMPANY.tagline}
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">{COMPANY.description}</p>
@@ -37,8 +37,8 @@ export default function HireDevelopers() {
         </div>
       </section>
 
-      <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-4 px-6 grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {HIRE_DEVELOPERS.map((it, i) => (
             <motion.div
               key={it.slug}

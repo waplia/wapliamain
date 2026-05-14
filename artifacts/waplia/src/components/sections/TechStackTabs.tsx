@@ -50,7 +50,7 @@ const MARQUEE: MarqueeItem[] = [
 export function TechStackTabs() {
   const [active, setActive] = useState(TAB_NAMES[0]);
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-24 text-white">
+    <section className="relative overflow-hidden bg-slate-950 py-14 text-white sm:py-20 md:py-24">
       {/* Code-pattern background */}
       <div
         aria-hidden
@@ -66,7 +66,7 @@ export function TechStackTabs() {
       <FloatingShape className="-right-20 bottom-0 h-[28rem] w-[28rem]" gradient="from-cyan-500/30 to-transparent" />
 
       {/* Marquee */}
-      <div className="relative mb-16 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+      <div className="relative mb-10 sm:mb-16 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
         <div className="flex w-max animate-marquee gap-3">
           {[...MARQUEE, ...MARQUEE].map(({ name, grad, Icon }, i) => (
             <span
@@ -84,7 +84,7 @@ export function TechStackTabs() {
 
       <div className="relative mx-auto max-w-6xl px-6 text-center">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Technology</span>
-        <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
+        <h2 className="mt-3 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl md:text-4xl">
           Our full technology stack
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-slate-300">
@@ -113,7 +113,7 @@ export function TechStackTabs() {
           ))}
         </div>
 
-        <div className="relative mt-12 rounded-3xl border border-white/10 bg-white/[0.03] p-10 backdrop-blur">
+        <div className="relative mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur sm:mt-12 sm:p-10">
           {/* Orbit visual on desktop */}
           <div aria-hidden className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex">
             <div className="relative h-72 w-72 opacity-30">

@@ -477,7 +477,7 @@ export function ContactQuoteForm({
         aria-hidden="true"
         className="hidden"
       />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <Field uid={uid} label="Full name" name="name" required inputCls={inputCls} labelCls={labelCls} error={errors.name} />
         <Field uid={uid} label="Email" name="email" type="email" required inputCls={inputCls} labelCls={labelCls} error={errors.email} />
         <div>
@@ -485,7 +485,7 @@ export function ContactQuoteForm({
             Phone / WhatsApp <span aria-hidden="true">*</span>
           </label>
           <div className="flex gap-2">
-            <div ref={ccRef} className="relative w-28 flex-shrink-0">
+            <div ref={ccRef} className="relative w-24 flex-shrink-0 sm:w-28">
               {/* Hidden field so the FormData still carries the selected dial code */}
               <input type="hidden" name="country_code" value={dialCode} />
               <button
@@ -509,7 +509,7 @@ export function ContactQuoteForm({
                 <div
                   role="listbox"
                   aria-label="Select country"
-                  className={`absolute left-0 z-30 mt-1 w-72 overflow-hidden rounded-xl border shadow-2xl ${
+                  className={`absolute left-0 z-30 mt-1 w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-xl border shadow-2xl sm:w-72 ${
                     variant === "panel"
                       ? "border-white/20 bg-slate-950/95 text-white backdrop-blur-xl"
                       : "border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
@@ -667,7 +667,7 @@ export function ContactQuoteForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="glow-btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-fuchsia-500/40 disabled:opacity-60 disabled:hover:translate-y-0"
+          className="glow-btn relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-fuchsia-500/40 disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto"
         >
           <span className="glow-btn__halo pointer-events-none absolute inset-0 rounded-full" aria-hidden />
           {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
@@ -678,8 +678,8 @@ export function ContactQuoteForm({
           onClick={openMailtoFromForm}
           className={
             variant === "panel"
-              ? "rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
-              : "rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              ? "w-full rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 sm:w-auto"
+              : "w-full rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:w-auto"
           }
         >
           Or email us directly

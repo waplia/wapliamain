@@ -48,14 +48,14 @@ export default function Career() {
         }}
       />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-950 py-28 text-white md:py-36">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-950 py-16 text-white sm:py-24 md:py-36">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
             We're hiring
           </span>
-          <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+          <h1 className="mt-5 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-6 sm:text-4xl md:text-6xl">
             Build the next era of digital products
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300">
@@ -66,7 +66,7 @@ export default function Career() {
       </section>
 
       {/* Why join us */}
-      <section className="bg-white py-20 dark:bg-slate-950">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Why Waplia</span>
@@ -74,7 +74,7 @@ export default function Career() {
               A team that respects your craft
             </h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-4">
             {VALUES.map((v, i) => {
               const grad = VALUE_GRADIENTS[i % VALUE_GRADIENTS.length];
               return (
@@ -98,7 +98,7 @@ export default function Career() {
       </section>
 
       {/* Open roles placeholder */}
-      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-fuchsia-600">Open Roles</span>
@@ -138,7 +138,7 @@ export default function Career() {
       </section>
 
       {/* Perks */}
-      <section className="bg-white py-20 dark:bg-slate-950">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Perks & Benefits</span>
@@ -146,7 +146,7 @@ export default function Career() {
               Built for sustainable, deep work
             </h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-4">
             {PERKS.map((p, i) => {
               const grad = PERK_GRADIENTS[i % PERK_GRADIENTS.length];
               return (
@@ -166,7 +166,7 @@ export default function Career() {
       </section>
 
       {/* Apply form */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-12 text-white sm:py-16 md:py-20">
         <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
           <div>

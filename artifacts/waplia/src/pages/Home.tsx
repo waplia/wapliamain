@@ -146,7 +146,7 @@ export default function Home() {
       />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 pt-28 pb-24 text-white md:pt-36 md:pb-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 pt-20 pb-14 text-white sm:pt-28 sm:pb-20 md:pt-36 md:pb-32">
         <MeshGradient intensity="bold" />
         <AuroraBackground variant="hero" />
         <ParticleField className="hidden md:block" density={40} />
@@ -165,7 +165,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="text-gradient-brand mt-6 text-5xl font-bold leading-[1.05] md:text-6xl lg:text-7xl"
+              className="text-gradient-brand mt-5 text-3xl font-bold leading-[1.1] sm:mt-6 sm:text-4xl md:text-6xl md:leading-[1.05] lg:text-7xl"
             >
               {COMPANY.tagline}
             </motion.h1>
@@ -180,7 +180,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mx-auto mt-7 max-w-2xl text-lg text-slate-300 lg:mx-0 md:text-xl"
+              className="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:mt-7 sm:text-lg lg:mx-0 md:text-xl"
             >
               {COMPANY.description}
             </motion.p>
@@ -188,7 +188,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start"
+              className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-4 lg:justify-start"
             >
               <GlowButton href="/contact" size="lg">
                 Start a project <ArrowRight className="h-4 w-4" />
@@ -258,11 +258,11 @@ export default function Home() {
       </section>
 
       {/* FEATURED SERVICES */}
-      <section className="relative overflow-hidden bg-white py-20 dark:bg-slate-950">
+      <section className="relative overflow-hidden bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <FloatingShape variant="dots" className="left-0 top-10 h-64 w-64 text-fuchsia-300/20 dark:text-fuchsia-500/15" />
         <div className="relative mx-auto max-w-7xl px-6">
           <SectionHeader kicker="What we do" title="End-to-end digital engineering" link={{ href: "/services", label: "All services" }} />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:mt-10">
             {featured.map((s, i) => {
               const v = SERVICE_VISUALS[s.slug] || { icon: Code2, grad: "from-fuchsia-500 to-cyan-500" };
               return (
@@ -297,11 +297,11 @@ export default function Home() {
       </section>
 
       {/* INDUSTRIES STRIP */}
-      <section className="relative overflow-hidden bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="relative overflow-hidden bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <FloatingShape variant="grid" className="right-0 top-0 h-72 w-72 text-cyan-400/20" />
         <div className="relative mx-auto max-w-7xl px-6">
           <SectionHeader kicker="Industries" title="Domain expertise that compounds" link={{ href: "/industries", label: "All industries" }} />
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:mt-10">
             {INDUSTRIES.slice(0, 12).map((it, i) => {
               const grad = INDUSTRY_GRADIENTS[i % INDUSTRY_GRADIENTS.length];
               return (
@@ -327,14 +327,14 @@ export default function Home() {
       </section>
 
       {/* TRENDING SOLUTIONS */}
-      <section className="bg-white py-20 dark:bg-slate-950">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeader
             kicker="Trending Solutions"
             title={`${TRENDING_SOLUTIONS.length}+ proven app blueprints`}
             link={{ href: "/trending-solutions", label: "Browse all" }}
           />
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-8 grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:mt-10">
             {TRENDING_SOLUTIONS.slice(0, 15).map((it, i) => (
               <motion.div
                 key={it.slug}
@@ -361,10 +361,10 @@ export default function Home() {
       </section>
 
       {/* PORTFOLIO PREVIEW */}
-      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeader kicker="Portfolio" title="Selected work" link={{ href: "/portfolio", label: "Full portfolio" }} />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:mt-10">
             {PORTFOLIO.slice(0, 6).map((p) => {
               const fileSlug = "em_portfolios__" + p.importedSlug.replace("em_portfolios/", "");
               const data = PORTFOLIO_MEDIA[fileSlug];
@@ -412,7 +412,7 @@ export default function Home() {
       <LogoMarquee items={TECH_MARQUEE} heading="Stacks our engineers ship every week" />
 
       {/* HIRE STRIP */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-cyan-600 via-indigo-700 to-fuchsia-700 py-20 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-cyan-600 via-indigo-700 to-fuchsia-700 py-12 text-white sm:py-16 md:py-20">
         <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[1fr_2fr]">
           <div>
@@ -422,7 +422,7 @@ export default function Home() {
               See engagement models <ArrowRight className="h-4 w-4" />
             </GlowButton>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+          <div className="grid gap-3 grid-cols-2 md:grid-cols-3">
             {HIRE_DEVELOPERS.slice(0, 9).map((it, i) => (
               <motion.div
                 key={it.slug}
@@ -448,11 +448,11 @@ export default function Home() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="relative overflow-hidden bg-white py-20 dark:bg-slate-950">
+      <section className="relative overflow-hidden bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <FloatingShape className="-left-20 top-20 h-80 w-80" gradient="from-fuchsia-400/15 to-cyan-400/15" />
         <div className="relative mx-auto max-w-7xl px-6">
           <SectionHeader kicker="Why Waplia" title="Built for ambitious teams" />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3">
             {WHY_CHOOSE.map((w, i) => (
               <motion.div
                 key={w.title}
@@ -473,7 +473,7 @@ export default function Home() {
       </section>
 
       {/* PROCESS — animated timeline */}
-      <section className="relative overflow-hidden bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="relative overflow-hidden bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <FloatingShape variant="grid" className="left-1/2 top-10 h-96 w-96 -translate-x-1/2 text-fuchsia-400/10" />
         <div className="relative mx-auto max-w-7xl px-6">
           <SectionHeader kicker="Our Process" title="From idea to launch in 4 steps" />
@@ -591,7 +591,7 @@ export default function Home() {
       <SectionDivider variant="curve" fromColor="rgb(2 6 23)" flip className="-mb-8 text-slate-950" />
 
       {/* INLINE QUOTE FORM */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-12 text-white sm:py-16 md:py-20">
         <AuroraBackground variant="section" />
         <ParticleField className="hidden md:block" density={28} />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
@@ -634,7 +634,7 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA BAND */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-fuchsia-600 via-pink-600 to-cyan-600 py-14 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-r from-fuchsia-600 via-pink-600 to-cyan-600 py-10 text-white sm:py-14">
         <FloatingShape className="left-10 top-0 h-40 w-40" gradient="from-white/40 to-transparent" />
         <FloatingShape className="right-10 bottom-0 h-48 w-48" gradient="from-cyan-200/40 to-transparent" />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 text-center md:flex-row md:text-left">
@@ -667,10 +667,10 @@ export default function Home() {
       </section>
 
       {/* BLOG PREVIEW */}
-      <section className="bg-white py-20 dark:bg-slate-950">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeader kicker="Insights" title="From the Waplia blog" link={{ href: "/blog", label: "All articles" }} />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-10 lg:grid-cols-3">
             {BLOG_POSTS.slice(0, 3).map((post, i) => (
               <motion.div
                 key={post.slug}

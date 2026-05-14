@@ -31,7 +31,7 @@ export function LegalPageLayout({
   return (
     <>
       <SEO title={title} description={description} />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 py-20 text-white md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <FloatingShape className="-left-20 top-10 h-72 w-72 opacity-25" gradient="from-fuchsia-500/40 to-transparent" />
@@ -47,7 +47,7 @@ export function LegalPageLayout({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="mt-5 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-4xl font-bold text-transparent md:text-5xl"
+            className="mt-4 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-5 sm:text-4xl md:text-5xl"
           >
             {title}
           </motion.h1>

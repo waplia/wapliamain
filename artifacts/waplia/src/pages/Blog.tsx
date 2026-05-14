@@ -141,11 +141,11 @@ export default function Blog() {
         title="Blog"
         description="Engineering, AI, blockchain and product insights from the Waplia Digital Solutions team."
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-900 to-cyan-900 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-900 to-cyan-900 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
-          <h1 className="bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+          <h1 className="bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl md:text-6xl">
             Insights & Deep Dives
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">
@@ -259,7 +259,7 @@ export default function Blog() {
               {totalPages > 1 && <span>Page {safePage} of {totalPages}</span>}
             </div>
           )}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {pageItems.map((post, i) => (
               <motion.div
                 key={post.slug}

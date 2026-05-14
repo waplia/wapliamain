@@ -16,7 +16,7 @@ export default function Portfolio() {
         title="Portfolio"
         description={`Portfolio of ${COMPANY.legalName}, sourced from waplia.com.`}
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-900 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-fuchsia-950 to-indigo-900 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <FloatingShape variant="grid" className="left-1/2 top-10 h-96 w-96 -translate-x-1/2 text-fuchsia-300/15" />
@@ -34,7 +34,7 @@ export default function Portfolio() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="mt-6 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl"
+            className="mt-5 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-6 sm:text-4xl md:text-6xl"
           >
             {COMPANY.tagline}
           </motion.h1>
@@ -50,8 +50,8 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-4 px-6 grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {PORTFOLIO.map((p, i) => {
             const fileSlug = "em_portfolios__" + p.importedSlug.replace("em_portfolios/", "");
             const data = PORTFOLIO_MEDIA[fileSlug];

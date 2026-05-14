@@ -305,7 +305,7 @@ export default function BlogPost() {
         </Helmet>
       )}
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <FloatingShape className="-left-20 top-10 h-72 w-72 opacity-25" gradient="from-fuchsia-500/40 to-transparent" />
@@ -324,7 +324,7 @@ export default function BlogPost() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.05 }}
-            className="mt-6 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl"
+            className="mt-5 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-3xl font-bold leading-tight text-transparent sm:mt-6 sm:text-4xl md:text-5xl"
           >
             {post.title}
           </motion.h1>
@@ -354,7 +354,7 @@ export default function BlogPost() {
         <section className="bg-slate-50 py-16 dark:bg-slate-900">
           <div className="mx-auto max-w-7xl px-6">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">Related posts</h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {related.map((r) => (
                 <Link
                   key={r.slug}

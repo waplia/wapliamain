@@ -280,7 +280,7 @@ export function DetailPageTemplate({
       </Helmet>
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <div aria-hidden className="pointer-events-none absolute inset-0 grid-backdrop opacity-60" />
@@ -294,7 +294,7 @@ export function DetailPageTemplate({
             >
               ← {kicker}
             </Link>
-            <h1 className="mt-6 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl">
+            <h1 className="mt-5 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-3xl font-bold leading-tight text-transparent sm:mt-6 sm:text-4xl md:text-5xl">
               {headline}
             </h1>
             <span aria-hidden className="mt-4 block h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400" />
@@ -365,11 +365,11 @@ export function DetailPageTemplate({
       </section>
 
       {/* OFFERINGS */}
-      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <SectionKicker label="What we offer" />
           <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Our {kicker.toLowerCase()} capabilities</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 grid-cols-2 lg:mt-10 lg:grid-cols-3">
             {offeringItems.map((it, i) => (
               <motion.div
                 key={i}
@@ -390,8 +390,8 @@ export function DetailPageTemplate({
       {/* MODULES + MOCKUP (enrichment-driven) */}
       {enrichment?.modules && enrichment.modules.length > 0 && (
         enrichment.mockup ? (
-          <section className="bg-white py-20 dark:bg-slate-950">
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+          <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
+            <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-start">
               <div>
                 <AppModulesGrid
                   modules={enrichment.modules}
@@ -429,7 +429,7 @@ export function DetailPageTemplate({
 
       {/* MONETISATION (enrichment-driven, mostly for trending app-style solutions) */}
       {enrichment?.monetisation && enrichment.monetisation.length > 0 && (
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-12 text-white sm:py-16 md:py-20">
           <MeshGradient />
           <AuroraBackground variant="section" />
           <div className="relative mx-auto max-w-6xl px-6">
@@ -462,11 +462,11 @@ export function DetailPageTemplate({
           kicker="Why Waplia"
         />
       ) : (
-        <section className="bg-white py-20 dark:bg-slate-950">
+        <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
           <div className="mx-auto max-w-7xl px-6">
             <SectionKicker label="Why Waplia" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Benefits of working with us</h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-10 lg:grid-cols-3">
               {benefitItems.length >= 3
                 ? benefitItems.slice(0, 6).map((b, i) => (
                     <BenefitCard key={i} index={i} title={b.split(/[:\-–]/)[0].trim().slice(0, 40) || `Benefit ${i + 1}`} desc={b} icon={DEFAULT_BENEFITS[i % DEFAULT_BENEFITS.length].icon} />
@@ -487,11 +487,11 @@ export function DetailPageTemplate({
           kicker="Workflow"
         />
       ) : (
-      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <SectionKicker label="Our process" />
           <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">How we deliver</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-10 lg:grid-cols-4">
             {processItems.map((p, i) => (
               <motion.div
                 key={i}
@@ -521,7 +521,7 @@ export function DetailPageTemplate({
 
       {/* TECHNOLOGIES — categorised when techGroups provided, flat chips otherwise. */}
       {enrichment?.techGroups && enrichment.techGroups.length > 0 ? (
-        <section className="bg-white py-20 dark:bg-slate-950">
+        <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionKicker label="Technologies" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
@@ -552,7 +552,7 @@ export function DetailPageTemplate({
           </div>
         </section>
       ) : (
-        <section className="bg-white py-20 dark:bg-slate-950">
+        <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-6 text-center">
             <SectionKicker label="Technologies" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
@@ -564,7 +564,7 @@ export function DetailPageTemplate({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.25, delay: Math.min(i * 0.015, 0.4) }}
-                  className="cursor-default rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/20 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
+                  className="cursor-default rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition sm:px-4 sm:py-2 sm:text-sm hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/20 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
                 >
                   {t}
                 </motion.span>
@@ -576,11 +576,11 @@ export function DetailPageTemplate({
 
       {/* USE CASES / CROSS-LINKS */}
       {useCases.length > 0 && (
-        <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
           <div className="mx-auto max-w-7xl px-6">
             <SectionKicker label="Use cases" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{useCasesHeading}</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-4 grid-cols-2 lg:mt-10 lg:grid-cols-3">
               {useCases.map((u, i) => (
                 <motion.div
                   key={u.slug}
@@ -608,7 +608,7 @@ export function DetailPageTemplate({
 
       {/* ANY EXTRA IMPORTED CONTENT we couldn't classify (preserves source) */}
       {buckets.more.length > 0 && (
-        <section className="bg-white py-20 dark:bg-slate-950">
+        <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
           <div className="mx-auto max-w-5xl space-y-10 px-6">
             {buckets.more.map((s, i) => (
               <div
@@ -640,7 +640,7 @@ export function DetailPageTemplate({
       )}
 
       {/* FAQs — unconditional, with synthesised fallbacks when source had none */}
-      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+      <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6">
           <SectionKicker label="FAQ" />
           <h2 className="mt-2 mb-8 text-3xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
@@ -668,11 +668,11 @@ export function DetailPageTemplate({
 
       {/* RELATED CROSS-LINKS */}
       {related.length > 0 && (
-        <section className="bg-white py-20 dark:bg-slate-950">
+        <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
           <div className="mx-auto max-w-7xl px-6">
             <SectionKicker label="Related" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{relatedHeading}</h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-5 lg:mt-10 lg:grid-cols-3">
               {related.map((r, i) => (
                 <motion.div
                   key={r.slug}
@@ -702,7 +702,7 @@ export function DetailPageTemplate({
       {/* QUOTE FORM */}
       <section
         id="quote-form"
-        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white scroll-mt-24"
+        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-12 text-white scroll-mt-24 sm:py-16 md:py-20"
       >
         <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">

@@ -77,7 +77,7 @@ export function Footer() {
       <FloatingShape className="left-0 top-40 h-72 w-72 opacity-30" gradient="from-fuchsia-500/30 to-transparent" />
       <FloatingShape className="right-10 bottom-20 h-80 w-80 opacity-20" gradient="from-cyan-500/30 to-transparent" />
       {/* CTA band */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-12 text-white">
+      <div className="relative overflow-hidden bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-8 text-white sm:py-12">
         <div className="absolute inset-0 -z-0 opacity-30">
           <div className="absolute -top-20 -left-20 h-80 w-80 animate-float rounded-full bg-white/20 blur-3xl" />
           <div className="absolute -bottom-20 -right-20 h-80 w-80 animate-float rounded-full bg-cyan-300/30 blur-3xl" style={{ animationDelay: "2s" }} />
@@ -97,8 +97,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-6 py-10 sm:py-14">
+        <div className="grid gap-8 grid-cols-2 sm:gap-10 lg:grid-cols-4">
           {/* Brand column */}
           <div>
             <Link href="/" className="flex items-center gap-2.5">
@@ -204,13 +204,13 @@ export function Footer() {
         </div>
 
         {/* Global offices row */}
-        <div className="mt-12 border-t border-slate-800 pt-8">
+        <div className="mt-10 border-t border-slate-800 pt-6 sm:mt-12 sm:pt-8">
           <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Global Offices</h4>
-          <ul className="divide-y divide-slate-800/70 overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/40">
+          <ul className="grid gap-3 grid-cols-2 lg:grid-cols-4">
             {OFFICES.map((o) => (
               <li
                 key={o.key}
-                className="group flex items-center gap-3 px-4 py-2.5 text-xs transition hover:bg-slate-900/70"
+                className="group flex items-center gap-3 rounded-2xl border border-slate-800/80 bg-slate-900/40 px-4 py-2.5 text-xs transition hover:bg-slate-900/70"
               >
                 <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 text-cyan-300">
                   <MapPin className="h-3 w-3" />

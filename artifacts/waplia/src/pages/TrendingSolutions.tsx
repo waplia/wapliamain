@@ -17,13 +17,13 @@ export default function TrendingSolutions() {
         title="Trending Solutions"
         description={`Trending app and software solutions offered by ${COMPANY.legalName}. ${COMPANY.description}`}
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-fuchsia-600 to-indigo-700 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-fuchsia-600 to-indigo-700 py-14 text-white sm:py-20 md:py-24">
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-5xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-white">
             Trending Solutions
           </span>
-          <h1 className="mt-6 text-5xl font-bold md:text-6xl">{COMPANY.tagline}</h1>
+          <h1 className="mt-5 text-3xl font-bold sm:mt-6 sm:text-4xl md:text-6xl">{COMPANY.tagline}</h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-white/90">
             {TRENDING_SOLUTIONS.length} trending solutions, each linking to a page sourced from waplia.com.
           </p>
@@ -36,8 +36,8 @@ export default function TrendingSolutions() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-7xl gap-3 px-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <section className="bg-slate-50 py-12 dark:bg-slate-950 sm:py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-3 px-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {filtered.map((it) => (
             <Link
               key={it.slug}

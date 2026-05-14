@@ -22,7 +22,7 @@ export default function About() {
         }
         image={page?.hero}
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-14 text-white sm:py-20 md:py-24">
         <MeshGradient />
         <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2">
@@ -30,7 +30,7 @@ export default function About() {
             <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
               About Us
             </span>
-            <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+            <h1 className="mt-5 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-6 sm:text-4xl md:text-6xl">
               {page?.h1 || COMPANY.tagline}
             </h1>
             <p className="mt-6 text-lg text-slate-300">{page?.description || COMPANY.description}</p>
@@ -67,7 +67,7 @@ export default function About() {
       )}
 
       {sections.length > 0 && (
-        <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <section className="bg-slate-50 py-12 dark:bg-slate-900 sm:py-16 md:py-20">
           <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
             {sections
               .filter((s) => /story|mission|vision|why|value/i.test(s.heading) || s.paragraphs.length > 0)
@@ -108,7 +108,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-12 text-white sm:py-16 md:py-20">
         <AuroraBackground variant="section" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
           <div>

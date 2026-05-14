@@ -64,7 +64,7 @@ const FLAGS: Record<string, string> = {
 export function LocationCards({ variant = "section", className = "" }: Props) {
   if (variant === "compact") {
     return (
-      <div className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 ${className}`}>
+      <div className={`grid gap-3 grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 ${className}`}>
         {OFFICES.map((o) => (
           <div
             key={o.key}
@@ -82,7 +82,7 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
     );
   }
   return (
-    <section className={`relative overflow-hidden bg-white py-20 dark:bg-slate-950 ${className}`}>
+    <section className={`relative overflow-hidden bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20 ${className}`}>
       <WorldMapBackdrop />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="text-center">
@@ -94,7 +94,7 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
             From Jaipur to London, Dubai to Hong Kong to Wyoming — we partner with you in your timezone.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3 xl:grid-cols-5">
           {OFFICES.map((o, i) => (
             <motion.div
               key={o.key}

@@ -38,11 +38,11 @@ export function AppModulesGrid({ modules, heading = "Modules & features", kicker
   const reduce = useReducedMotion();
   if (!modules || modules.length === 0) return null;
   return (
-    <section className="bg-white py-20 dark:bg-slate-950">
+    <section className="bg-white py-12 dark:bg-slate-950 sm:py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-300">{kicker}</span>
         <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{heading}</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 grid-cols-2 sm:gap-5 lg:mt-10 lg:grid-cols-3">
           {modules.map((m, i) => {
             const Icon = (m.icon && ICONS[m.icon]) || ICONS.package;
             const grad = GRADIENTS[i % GRADIENTS.length];

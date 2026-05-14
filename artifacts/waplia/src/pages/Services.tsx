@@ -24,13 +24,13 @@ export default function Services() {
         title="Services"
         description={`Services by ${COMPANY.legalName}. ${COMPANY.description}`}
       />
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 py-24 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 py-14 text-white sm:py-20 md:py-24">
         <AuroraBackground variant="section" />
         <div className="relative mx-auto max-w-6xl px-6 text-center">
           <span className="inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300">
             Services
           </span>
-          <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+          <h1 className="mt-5 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent sm:mt-6 sm:text-4xl md:text-6xl">
             {COMPANY.tagline}
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">{COMPANY.description}</p>
@@ -43,7 +43,7 @@ export default function Services() {
       <SectionDivider variant="wave" fromColor="rgb(248 250 252)" className="-mt-12 dark:hidden" />
       <SectionDivider variant="wave" fromColor="rgb(2 6 23)" className="-mt-12 hidden dark:block" />
 
-      <section className="bg-slate-50 py-20 dark:bg-slate-950">
+      <section className="bg-slate-50 py-12 dark:bg-slate-950 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl space-y-16 px-6">
           {SERVICE_GROUPS.map((group, gi) => {
             const grad = GROUP_GRADIENTS[gi % GROUP_GRADIENTS.length];
@@ -64,7 +64,7 @@ export default function Services() {
                   </div>
                   <span className="text-sm text-slate-500">{group.items.length} services</span>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 grid-cols-2 sm:gap-4 lg:grid-cols-3">
                   {group.items.map((item) => (
                     <Link
                       key={item.slug}
