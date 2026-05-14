@@ -120,7 +120,9 @@ export function HeroMockup({ compact = false }: { compact?: boolean }) {
         style={reduce ? undefined : { animationDuration: "7s", animationDelay: "1.5s" }}
       >
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+          {!reduce && (
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+          )}
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" />
         </span>
         Deploy succeeded

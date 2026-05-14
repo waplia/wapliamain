@@ -109,17 +109,29 @@ export default function Career() {
             </p>
           </div>
 
-          <div className="mt-10 rounded-2xl border-2 border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-950">
-            <Briefcase className="mx-auto h-12 w-12 text-slate-400" />
-            <h3 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">Open positions coming soon</h3>
-            <p className="mx-auto mt-3 max-w-md text-sm text-slate-600 dark:text-slate-400">
-              This block is intentionally editable — when new roles open, list them here with title, location,
-              experience level and a link to the full description.
-            </p>
-            <p className="mt-6 text-xs uppercase tracking-wider text-slate-400">
-              Editor note: replace this placeholder with a roles array as positions go live.
-            </p>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="relative mt-10 overflow-hidden rounded-2xl border-2 border-dashed border-slate-300 bg-gradient-to-br from-white via-fuchsia-50/40 to-cyan-50/40 p-10 text-center dark:border-slate-700 dark:from-slate-950 dark:via-fuchsia-950/30 dark:to-cyan-950/30"
+          >
+            <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br from-fuchsia-400/15 to-cyan-400/15 blur-3xl" />
+            <span aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-gradient-to-br from-cyan-400/15 to-violet-400/15 blur-3xl" />
+            <div className="relative">
+              <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-fuchsia-500/30 animate-pulse-soft">
+                <Briefcase className="h-6 w-6" />
+              </div>
+              <h3 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">Open positions coming soon</h3>
+              <p className="mx-auto mt-3 max-w-md text-sm text-slate-600 dark:text-slate-400">
+                This block is intentionally editable — when new roles open, list them here with title, location,
+                experience level and a link to the full description.
+              </p>
+              <p className="mt-6 text-xs uppercase tracking-wider text-slate-400">
+                Editor note: replace this placeholder with a roles array as positions go live.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
 

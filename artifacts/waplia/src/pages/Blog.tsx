@@ -82,13 +82,18 @@ export default function Blog() {
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">
             {posts.length}+ in-depth guides on building modern apps, AI products, and digital businesses.
           </p>
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search articles…"
-            aria-label="Search articles"
-            className="mx-auto mt-8 block w-full max-w-xl rounded-full border border-white/30 bg-white/10 px-6 py-3 text-white placeholder:text-white/70 backdrop-blur focus:border-white focus:outline-none"
-          />
+          <div className="mx-auto mt-8 block w-full max-w-xl">
+            <div className="focus-glow group relative rounded-full">
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search articles…"
+                aria-label="Search articles"
+                className="block w-full rounded-full border border-white/30 bg-white/10 px-6 py-3 pr-14 text-white placeholder:text-white/70 backdrop-blur transition focus:border-cyan-300 focus:bg-white/15 focus:outline-none"
+              />
+              <span aria-hidden className="pointer-events-none absolute inset-y-0 right-5 flex items-center text-white/70">⌕</span>
+            </div>
+          </div>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <button
               onClick={() => setCategory("")}
@@ -129,24 +134,32 @@ export default function Blog() {
             >
               <Link
                 href={`/blog/${post.slug}`}
-                className="group block h-full overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                className="group block h-full overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-400/60 gradient-border"
               >
                 {post.hero && (
-                  <div className="aspect-[16/9] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-slate-200 dark:bg-slate-800">
                     <img
                       src={post.hero}
                       alt={post.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition group-hover:scale-105"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
                       referrerPolicy="no-referrer"
                     />
+                    <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
                   </div>
                 )}
                 <div className="p-6">
-                  <h3 className="line-clamp-2 text-lg font-semibold text-slate-900 group-hover:text-cyan-600 dark:text-white">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-300">
+                    Insight
+                    <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-fuchsia-500" />
+                  </span>
+                  <h3 className="mt-2 line-clamp-2 text-lg font-semibold text-slate-900 transition group-hover:text-cyan-600 dark:text-white">
                     {post.title}
                   </h3>
                   <p className="mt-3 line-clamp-3 text-sm text-slate-600 dark:text-slate-400">{post.excerpt}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition group-hover:gap-2 dark:text-cyan-300">
+                    Read article <span aria-hidden>→</span>
+                  </span>
                 </div>
               </Link>
             </motion.div>

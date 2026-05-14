@@ -116,20 +116,26 @@ export default function BlogPost() {
                 <Link
                   key={r.slug}
                   href={`/blog/${r.slug}`}
-                  className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950"
+                  className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-cyan-400/60 gradient-border"
                 >
                   {r.hero && (
-                    <img
-                      src={r.hero}
-                      alt={r.title}
-                      loading="lazy"
-                      className="aspect-[16/9] w-full object-cover transition group-hover:scale-105"
-                      referrerPolicy="no-referrer"
-                    />
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={r.hero}
+                        alt={r.title}
+                        loading="lazy"
+                        className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-110"
+                        referrerPolicy="no-referrer"
+                      />
+                      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+                    </div>
                   )}
                   <div className="p-5">
-                    <h3 className="line-clamp-2 text-base font-semibold group-hover:text-cyan-600">{r.title}</h3>
+                    <h3 className="line-clamp-2 text-base font-semibold transition group-hover:text-cyan-600 dark:text-white">{r.title}</h3>
                     <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{r.excerpt}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition group-hover:gap-2 dark:text-cyan-300">
+                      Continue reading <span aria-hidden>→</span>
+                    </span>
                   </div>
                 </Link>
               ))}

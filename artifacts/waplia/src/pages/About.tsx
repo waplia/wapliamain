@@ -91,8 +91,14 @@ export default function About() {
         </section>
       )}
 
-      <section className="bg-gradient-to-br from-fuchsia-600 to-cyan-600 py-12 text-white">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-fuchsia-600 via-violet-600 to-cyan-600 py-14 text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 grid-backdrop opacity-50" />
+        <div aria-hidden className="pointer-events-none absolute -top-20 left-1/3 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-cyan-300/30 blur-3xl" />
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-3 px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse-soft" /> Global delivery
+          </span>
           <h2 className="text-2xl font-bold md:text-3xl">Operating in {COMPANY.regions.join(" · ")}</h2>
           <p className="max-w-2xl text-white/90">
             Trusted by clients in {COMPANY.countriesServed}+ countries to design, build, and scale digital products.

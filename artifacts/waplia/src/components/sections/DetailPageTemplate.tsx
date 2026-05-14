@@ -266,35 +266,45 @@ export function DetailPageTemplate({
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
         <AuroraBackground variant="section" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 grid-backdrop opacity-60" />
+        <FloatingShape className="-left-32 top-10 h-80 w-80 opacity-30" gradient="from-fuchsia-500/40 to-transparent" />
+        <FloatingShape className="-right-24 bottom-0 h-96 w-96 opacity-25" gradient="from-cyan-500/40 to-transparent" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[1.2fr_1fr]">
           <div>
             <Link
               href={kickerHref}
-              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300 hover:bg-white/10"
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300 transition hover:border-cyan-300/60 hover:bg-white/10"
             >
               ← {kicker}
             </Link>
-            <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl">
+            <h1 className="mt-6 bg-gradient-to-br from-white via-fuchsia-100 to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl">
               {headline}
             </h1>
+            <span aria-hidden className="mt-4 block h-1 w-20 rounded-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-400" />
             {page.intro[0] && <p className="mt-6 text-lg leading-relaxed text-slate-300">{page.intro[0]}</p>}
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#quote-form"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl"
+                className="shine-on-hover group inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-fuchsia-500/40"
               >
-                <Sparkles className="h-4 w-4" /> {ctaLabel}
+                <Sparkles className="h-4 w-4 transition group-hover:rotate-12" /> {ctaLabel}
               </a>
               <a
                 href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`}
-                className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white backdrop-blur transition hover:border-cyan-300/60 hover:bg-white/10"
               >
                 Call {COMPANY.phones[0]}
               </a>
             </div>
           </div>
           {page.hero && (
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl shadow-fuchsia-500/20 gradient-border"
+            >
               <img
                 src={page.hero}
                 alt={headline}
@@ -302,7 +312,8 @@ export function DetailPageTemplate({
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
-            </div>
+              <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-slate-950/40 via-transparent to-transparent" />
+            </motion.div>
           )}
         </div>
       </section>
@@ -380,9 +391,15 @@ export function DetailPageTemplate({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: i * 0.05 }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950"
+                className="group relative rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-fuchsia-300 hover:shadow-xl hover:shadow-fuchsia-500/10 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-fuchsia-500/40 gradient-border"
               >
-                <div className="bg-gradient-to-br from-fuchsia-500 to-cyan-500 bg-clip-text text-4xl font-bold text-transparent">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-3 right-4 rounded-full border border-fuchsia-300/40 bg-gradient-to-br from-fuchsia-500/15 to-cyan-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fuchsia-500 backdrop-blur dark:text-fuchsia-300"
+                >
+                  Step {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 bg-clip-text text-5xl font-bold text-transparent transition group-hover:scale-110 origin-left inline-block">
                   {p.step}
                 </div>
                 <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{p.title}</h3>
@@ -400,12 +417,16 @@ export function DetailPageTemplate({
           <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
           <div className="mt-10 flex flex-wrap justify-center gap-2.5">
             {techChips.map((t, i) => (
-              <span
+              <motion.span
                 key={`${t}-${i}`}
-                className="rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200"
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.25, delay: Math.min(i * 0.015, 0.4) }}
+                className="cursor-default rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 hover:shadow-md hover:shadow-cyan-500/20 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
               >
                 {t}
-              </span>
+              </motion.span>
             ))}
           </div>
         </div>
@@ -418,18 +439,25 @@ export function DetailPageTemplate({
             <SectionKicker label="Use cases" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{useCasesHeading}</h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {useCases.map((u) => (
-                <Link
+              {useCases.map((u, i) => (
+                <motion.div
                   key={u.slug}
-                  href={u.href}
-                  className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-lg dark:border-slate-800 dark:bg-slate-950"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.3, delay: i * 0.04 }}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">{u.name}</span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-500" />
-                  </div>
-                  {u.blurb && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{u.blurb}</p>}
-                </Link>
+                  <Link
+                    href={u.href}
+                    className="group block rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-cyan-400/60 gradient-border"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-slate-900 dark:text-white">{u.name}</span>
+                      <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-500" />
+                    </div>
+                    {u.blurb && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{u.blurb}</p>}
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -478,10 +506,16 @@ export function DetailPageTemplate({
             {faqs.map((f, i) => (
               <details
                 key={i}
-                className="group rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950"
+                className="group rounded-xl border border-slate-200 bg-white p-5 transition open:border-cyan-300 open:shadow-lg open:shadow-cyan-500/5 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-950 dark:open:border-cyan-400/40 dark:hover:border-cyan-400/40"
               >
-                <summary className="cursor-pointer text-base font-semibold text-slate-900 dark:text-white">
-                  {f.question}
+                <summary className="flex cursor-pointer items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
+                  <span>{f.question}</span>
+                  <span
+                    aria-hidden
+                    className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500/15 to-cyan-500/15 text-cyan-600 transition group-open:rotate-45 dark:text-cyan-300"
+                  >
+                    +
+                  </span>
                 </summary>
                 <p className="mt-3 text-slate-700 dark:text-slate-300">{f.answer}</p>
               </details>
@@ -497,18 +531,26 @@ export function DetailPageTemplate({
             <SectionKicker label="Related" />
             <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{relatedHeading}</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {related.map((r) => (
-                <Link
+              {related.map((r, i) => (
+                <motion.div
                   key={r.slug}
-                  href={r.href}
-                  className="group block rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: i * 0.04 }}
                 >
-                  <div className="flex items-start justify-between">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{r.name}</h3>
-                    <ArrowRight className="h-5 w-5 flex-shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-500" />
-                  </div>
-                  {r.blurb && <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{r.blurb}</p>}
-                </Link>
+                  <Link
+                    href={r.href}
+                    className="shine-on-hover group relative block overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-2xl hover:shadow-fuchsia-500/10 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:hover:border-fuchsia-400/60 gradient-border"
+                  >
+                    <span aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-fuchsia-400/15 to-cyan-400/15 opacity-0 blur-2xl transition group-hover:opacity-100" />
+                    <div className="flex items-start justify-between">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">{r.name}</h3>
+                      <ArrowRight className="h-5 w-5 flex-shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-500" />
+                    </div>
+                    {r.blurb && <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{r.blurb}</p>}
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </div>

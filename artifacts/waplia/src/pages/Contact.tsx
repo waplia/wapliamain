@@ -93,12 +93,12 @@ export default function Contact() {
                 Monday – Saturday, 10:00 – 19:00 IST
               </ContactRow>
             </div>
-            <div className="flex gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={COMPANY.social.facebook}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-900"
+                className="shine-on-hover focus-glow rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
               >
                 Facebook
               </a>
@@ -106,7 +106,7 @@ export default function Contact() {
                 href={COMPANY.social.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-900"
+                className="shine-on-hover focus-glow rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-fuchsia-400 hover:text-fuchsia-600 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-fuchsia-400/60 dark:hover:text-fuchsia-300"
               >
                 Instagram
               </a>
@@ -114,7 +114,7 @@ export default function Contact() {
                 href={COMPANY.social.pinterest}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-900"
+                className="shine-on-hover focus-glow rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-rose-400 hover:text-rose-600 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-rose-400/60 dark:hover:text-rose-300"
               >
                 Pinterest
               </a>

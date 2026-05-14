@@ -92,14 +92,19 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {OFFICES.map((o) => (
+          {OFFICES.map((o, i) => (
             <div
               key={o.key}
-              className="group rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+              className="shine-on-hover group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/10 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:hover:border-cyan-400/60 gradient-border"
+              style={{ animationDelay: `${i * 60}ms` }}
             >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-cyan-400/20 to-fuchsia-500/20 opacity-0 blur-2xl transition group-hover:opacity-100"
+              />
               <div className="mb-3 flex items-center justify-between">
-                <span className="text-3xl" aria-hidden>{FLAGS[o.countryCode] || "🌐"}</span>
-                <span className="rounded-full bg-cyan-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-300">
+                <span className="text-3xl drop-shadow-sm transition group-hover:-rotate-6 group-hover:scale-110" aria-hidden>{FLAGS[o.countryCode] || "🌐"}</span>
+                <span className="rounded-full bg-gradient-to-br from-cyan-50 to-fuchsia-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-700 ring-1 ring-cyan-200/60 dark:from-cyan-500/10 dark:to-fuchsia-500/10 dark:text-cyan-300 dark:ring-cyan-400/20">
                   {o.type}
                 </span>
               </div>
@@ -110,7 +115,7 @@ export function LocationCards({ variant = "section", className = "" }: Props) {
                 <span className="leading-relaxed">{o.full}</span>
               </div>
               {o.phone && (
-                <a href={`tel:${o.phone.replace(/\s/g, "")}`} className="mt-3 block text-sm font-semibold text-cyan-600 hover:text-cyan-700">
+                <a href={`tel:${o.phone.replace(/\s/g, "")}`} className="focus-glow mt-3 inline-flex rounded text-sm font-semibold text-cyan-600 transition hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300">
                   {o.phone}
                 </a>
               )}

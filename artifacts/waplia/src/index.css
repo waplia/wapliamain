@@ -207,11 +207,20 @@
   .animate-shimmer,
   .animate-orbit,
   .animate-orbit-rev,
+  .animate-pulse-soft,
+  .animate-tilt,
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin,
   .aurora-blob--a,
   .aurora-blob--b,
   .aurora-blob--c,
   .text-gradient-brand {
     animation: none !important;
+  }
+  .shine-on-hover::after {
+    transition: none !important;
   }
 }
 

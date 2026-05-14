@@ -316,11 +316,15 @@ export function Navbar() {
             >
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
+                className="group relative flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
                 onClick={close}
               >
                 {item.label}
-                {item.mega && <ChevronDown className="h-3.5 w-3.5" />}
+                {item.mega && <ChevronDown className="h-3.5 w-3.5 transition group-hover:rotate-180" />}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-cyan-500 transition-transform duration-300 group-hover:scale-x-100"
+                />
               </Link>
             </div>
           ))}
