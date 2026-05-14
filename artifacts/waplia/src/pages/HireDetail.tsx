@@ -1,6 +1,6 @@
 import { useRoute, Link } from "wouter";
 import { SEO } from "@/components/SEO";
-import { ImportedPageBody } from "@/components/ImportedPageBody";
+import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { HIRE_DEVELOPERS } from "@/data/canonical";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
@@ -15,10 +15,23 @@ export default function HireDetail() {
   if (loading) return <RouteSkeleton />;
   if (!page) return <Missing />;
 
+  const idx = HIRE_DEVELOPERS.findIndex((s) => s.slug === slug);
+  const related: RelatedItem[] = HIRE_DEVELOPERS
+    .filter((_, i) => i !== idx)
+    .slice(0, 6)
+    .map((s) => ({ slug: s.slug, name: s.name, href: `/hire/${s.slug}` }));
+
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Hire Developers" kickerHref="/hire-developers" ctaLabel="Hire developers" />
+      <DetailPageTemplate
+        page={page}
+        kicker="Hire Developers"
+        kickerHref="/hire-developers"
+        ctaLabel={`Hire ${item.name}`}
+        related={related}
+        relatedHeading="Other developers you can hire"
+      />
     </>
   );
 }

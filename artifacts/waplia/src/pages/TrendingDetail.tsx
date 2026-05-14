@@ -1,6 +1,6 @@
 import { useRoute, Link } from "wouter";
 import { SEO } from "@/components/SEO";
-import { ImportedPageBody } from "@/components/ImportedPageBody";
+import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { TRENDING_SOLUTIONS } from "@/data/canonical";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
@@ -15,10 +15,23 @@ export default function TrendingDetail() {
   if (loading) return <RouteSkeleton />;
   if (!page) return <Missing />;
 
+  const idx = TRENDING_SOLUTIONS.findIndex((s) => s.slug === slug);
+  const related: RelatedItem[] = TRENDING_SOLUTIONS
+    .filter((_, i) => i !== idx)
+    .slice(Math.max(0, idx - 3), Math.max(0, idx - 3) + 6)
+    .map((s) => ({ slug: s.slug, name: s.name, href: `/trending-solutions/${s.slug}` }));
+
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Trending Solutions" kickerHref="/trending-solutions" />
+      <DetailPageTemplate
+        page={page}
+        kicker="Trending Solutions"
+        kickerHref="/trending-solutions"
+        ctaLabel={`Build ${item.name}`}
+        related={related}
+        relatedHeading="More trending solutions"
+      />
     </>
   );
 }

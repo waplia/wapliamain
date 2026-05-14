@@ -24,6 +24,17 @@ On top of the 1:1 import, the site received a premium UI/conversion upgrade:
   6 key industries + "View All", a Company column, plus a legal row and a
   gradient CTA band. Full taxonomy remains accessible via the mega menus
   and the dedicated index pages.
+- **Detail-page template** (`src/components/sections/DetailPageTemplate.tsx`):
+  every Service / Industry / Trending / Hire / Portfolio detail page now
+  renders an explicit, named multi-section structure — Hero, Overview,
+  Offerings (capabilities), Benefits (Why Waplia), Process, Technologies,
+  Use cases (cross-links), any extra imported sections, FAQs, Related items,
+  and the Quote form. Imported JSON sections are deterministically
+  classified by heading keywords; missing sections fall back to canonical
+  defaults so every detail page has the full structure even when the
+  source page was thin. Service pages cross-link to industries and other
+  services; industry pages cross-link to services and other industries;
+  trending / hire / portfolio cross-link to neighbours in their own list.
 - **Reusable `ContactQuoteForm`** (`src/components/sections/ContactQuoteForm.tsx`):
   validated form with name/email/phone/company/service/budget/message, success
   state, stub `POST /api/contact` for future CRM wiring, and a fallback

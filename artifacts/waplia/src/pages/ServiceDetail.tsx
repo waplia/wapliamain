@@ -1,8 +1,8 @@
 import { useRoute, Link } from "wouter";
 import { SEO } from "@/components/SEO";
-import { ImportedPageBody } from "@/components/ImportedPageBody";
+import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
-import { ALL_SERVICES } from "@/data/canonical";
+import { ALL_SERVICES, INDUSTRIES } from "@/data/canonical";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 
 export default function ServiceDetail() {
@@ -11,9 +11,22 @@ export default function ServiceDetail() {
   const item = ALL_SERVICES.find((s) => s.slug === slug);
   const { page, loading } = useImportedPage("services", slug);
 
-  if (!item) return <NotInList type="Service" backHref="/services" backLabel="Browse all services" />;
+  if (!item) return <NotInList />;
   if (loading) return <RouteSkeleton />;
-  if (!page) return <NotInList type="Service" backHref="/services" backLabel="Browse all services" />;
+  if (!page) return <NotInList />;
+
+  // Related = other services (deterministic — pick neighbours), Use cases = industries
+  const idx = ALL_SERVICES.findIndex((s) => s.slug === slug);
+  const related: RelatedItem[] = ALL_SERVICES
+    .filter((_, i) => i !== idx)
+    .slice(Math.max(0, idx - 3), Math.max(0, idx - 3) + 6)
+    .map((s) => ({ slug: s.slug, name: s.name, href: `/services/${s.slug}` }));
+  const useCases: RelatedItem[] = INDUSTRIES.slice(0, 6).map((i) => ({
+    slug: i.slug,
+    name: i.name,
+    href: `/industries/${i.slug}`,
+    blurb: `Apply ${item.name.toLowerCase()} to ${i.name.toLowerCase()}.`,
+  }));
 
   return (
     <>
@@ -29,17 +42,26 @@ export default function ServiceDetail() {
           provider: { "@type": "Organization", name: "Waplia Digital Solutions" },
         }}
       />
-      <ImportedPageBody page={page} kicker="Services" kickerHref="/services" />
+      <DetailPageTemplate
+        page={page}
+        kicker="Services"
+        kickerHref="/services"
+        ctaLabel={`Get a quote for ${item.name}`}
+        related={related}
+        relatedHeading="Other services you may need"
+        useCases={useCases}
+        useCasesHeading={`Industries we serve with ${item.name}`}
+      />
     </>
   );
 }
 
-function NotInList({ type, backHref, backLabel }: { type: string; backHref: string; backLabel: string }) {
+function NotInList() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-      <h1 className="text-3xl font-bold">{type} not found</h1>
-      <Link href={backHref} className="mt-6 inline-block text-cyan-600 underline">
-        {backLabel}
+      <h1 className="text-3xl font-bold">Service not found</h1>
+      <Link href="/services" className="mt-6 inline-block text-cyan-600 underline">
+        Browse all services
       </Link>
     </div>
   );

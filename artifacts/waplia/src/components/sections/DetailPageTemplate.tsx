@@ -1,0 +1,524 @@
+import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Helmet } from "react-helmet-async";
+import {
+  CheckCircle2,
+  Sparkles,
+  Rocket,
+  Shield,
+  Users,
+  Award,
+  Globe2,
+  Headphones,
+  ArrowRight,
+} from "lucide-react";
+import type { ImportedPage } from "@/lib/importedContent";
+import { COMPANY } from "@/data/companyInfo";
+import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
+
+export interface RelatedItem {
+  slug: string;
+  name: string;
+  href: string;
+  blurb?: string;
+}
+
+interface Props {
+  page: ImportedPage;
+  kicker: string;
+  kickerHref: string;
+  ctaLabel?: string;
+  /** Items shown in the "Related" cross-link grid at the bottom. */
+  related?: RelatedItem[];
+  relatedHeading?: string;
+  /** Items shown in the "Use cases / industries served" grid above related. */
+  useCases?: RelatedItem[];
+  useCasesHeading?: string;
+}
+
+const SITE = "https://waplia.com";
+
+const DEFAULT_BENEFITS = [
+  { icon: Rocket, title: "Faster time-to-market", desc: "Agile sprints, weekly demos and a delivery-first culture." },
+  { icon: Shield, title: "Enterprise-grade security", desc: "Secure-by-design architecture, code reviews, compliance baked in." },
+  { icon: Users, title: "Senior dedicated team", desc: "Senior engineers, designers and PMs assigned to you end-to-end." },
+  { icon: Award, title: "Award-winning quality", desc: "10+ years shipping award-winning products for startups and enterprises." },
+  { icon: Globe2, title: "Global delivery", desc: `Teams across ${COMPANY.regions.join(", ")} serving ${COMPANY.countriesServed}+ countries.` },
+  { icon: Headphones, title: "24/7 ongoing support", desc: "Always-on monitoring and round-the-clock support after launch." },
+];
+
+const DEFAULT_PROCESS = [
+  { step: "01", title: "Discover", desc: "Free consultation, requirements workshop and a clear scope document." },
+  { step: "02", title: "Design", desc: "Wireframes, UX flows and pixel-perfect UI prototypes for sign-off." },
+  { step: "03", title: "Develop", desc: "Agile sprints with weekly demos, transparent timelines and code reviews." },
+  { step: "04", title: "Deploy & Support", desc: "QA, launch and 24/7 ongoing monitoring, maintenance and growth support." },
+];
+
+const DEFAULT_TECH = [
+  "React", "Next.js", "Node.js", "Python", "Django", "Laravel", "Flutter", "React Native",
+  "Swift", "Kotlin", "AWS", "GCP", "Azure", "PostgreSQL", "MongoDB", "Redis",
+  "TensorFlow", "OpenAI", "WordPress", "Shopify",
+];
+
+type ImportedSection = ImportedPage["sections"][number];
+
+interface Bucketed {
+  overview: ImportedSection[];
+  offerings: ImportedSection[];
+  benefits: ImportedSection[];
+  process: ImportedSection[];
+  technologies: ImportedSection[];
+  useCases: ImportedSection[];
+  more: ImportedSection[];
+}
+
+/**
+ * Deterministically classify each imported section into one of the named
+ * template buckets by matching the section heading. Anything we can't
+ * classify falls into "more" so no source content is lost.
+ */
+function bucketSections(sections: ImportedSection[]): Bucketed {
+  const out: Bucketed = {
+    overview: [],
+    offerings: [],
+    benefits: [],
+    process: [],
+    technologies: [],
+    useCases: [],
+    more: [],
+  };
+  for (const s of sections) {
+    const h = (s.heading || "").toLowerCase();
+    if (!h) {
+      out.more.push(s);
+      continue;
+    }
+    if (/(overview|introduction|about|what is|why .+ matters)/.test(h)) out.overview.push(s);
+    else if (/(service|offering|feature|what we (do|offer|provide)|solution we|deliverable|module)/.test(h))
+      out.offerings.push(s);
+    else if (/(benefit|advantage|why choose|why waplia|value)/.test(h)) out.benefits.push(s);
+    else if (/(process|approach|methodolog|how we work|workflow|step)/.test(h)) out.process.push(s);
+    else if (/(tech|stack|tool|framework|platform|language)/.test(h)) out.technologies.push(s);
+    else if (/(use case|case stud|application|industries served|sectors|who.+for|client)/.test(h))
+      out.useCases.push(s);
+    else out.more.push(s);
+  }
+  return out;
+}
+
+export function DetailPageTemplate({
+  page,
+  kicker,
+  kickerHref,
+  ctaLabel = "Discuss your project",
+  related = [],
+  relatedHeading = "Related",
+  useCases = [],
+  useCasesHeading = "Where this fits",
+}: Props) {
+  const headline = page.h1 || page.title;
+  const path = typeof window !== "undefined" ? window.location.pathname : "/";
+  const buckets = bucketSections(page.sections);
+
+  // Pull a list of bullet items for the offerings/benefits/tech blocks. We
+  // prefer real imported items and fall back to deterministic defaults.
+  const offeringItems = (() => {
+    const items = buckets.offerings.flatMap((s) => s.items).filter(Boolean);
+    if (items.length >= 4) return items.slice(0, 12);
+    // Fallback — derive from intro paragraphs / use a generic set.
+    return [
+      `${headline} strategy and discovery`,
+      "Architecture and solution design",
+      "End-to-end engineering and integration",
+      "Quality assurance and security testing",
+      "Launch, deployment and DevOps",
+      "Ongoing support and growth optimisation",
+    ];
+  })();
+
+  const benefitItems = buckets.benefits.flatMap((s) => s.items).filter(Boolean);
+  const processItems = (() => {
+    const items = buckets.process.flatMap((s) => s.items).filter(Boolean);
+    if (items.length >= 3) {
+      return items.slice(0, 6).map((t, i) => ({
+        step: String(i + 1).padStart(2, "0"),
+        title: t.split(/[:\-–]/)[0].trim().slice(0, 40) || `Step ${i + 1}`,
+        desc: t,
+      }));
+    }
+    return DEFAULT_PROCESS;
+  })();
+  const techChips = (() => {
+    const items = buckets.technologies.flatMap((s) => s.items).filter(Boolean);
+    return items.length >= 4 ? items.slice(0, 30) : DEFAULT_TECH;
+  })();
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: kicker, item: `${SITE}${kickerHref}` },
+      { "@type": "ListItem", position: 3, name: headline, item: `${SITE}${path}` },
+    ],
+  };
+  const faqLd =
+    page.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: page.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }
+      : null;
+
+  return (
+    <>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+        {faqLd && <script type="application/ld+json">{JSON.stringify(faqLd)}</script>}
+      </Helmet>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
+        <div className="absolute inset-0 -z-0 opacity-30">
+          <div className="absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/30 blur-3xl" />
+          <div className="absolute top-20 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-[1.2fr_1fr]">
+          <div>
+            <Link
+              href={kickerHref}
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.2em] text-cyan-300 hover:bg-white/10"
+            >
+              ← {kicker}
+            </Link>
+            <h1 className="mt-6 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-4xl font-bold leading-tight text-transparent md:text-5xl">
+              {headline}
+            </h1>
+            {page.intro[0] && <p className="mt-6 text-lg leading-relaxed text-slate-300">{page.intro[0]}</p>}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#quote-form"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-500 px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl"
+              >
+                <Sparkles className="h-4 w-4" /> {ctaLabel}
+              </a>
+              <a
+                href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`}
+                className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                Call {COMPANY.phones[0]}
+              </a>
+            </div>
+          </div>
+          {page.hero && (
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+              <img
+                src={page.hero}
+                alt={headline}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* OVERVIEW */}
+      <section className="bg-white py-16 dark:bg-slate-950">
+        <div className="mx-auto max-w-4xl px-6">
+          <SectionKicker label="Overview" />
+          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">About {headline}</h2>
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+            {(buckets.overview[0]?.paragraphs && buckets.overview[0].paragraphs.length > 0
+              ? buckets.overview[0].paragraphs
+              : page.intro.length > 1
+                ? page.intro.slice(1)
+                : [
+                    `At ${COMPANY.shortName}, we help ambitious teams plan, design, build and scale ${headline.toLowerCase()} that drive measurable business outcomes — from idea to launch and beyond.`,
+                  ]
+            ).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OFFERINGS */}
+      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionKicker label="What we offer" />
+          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Our {kicker.toLowerCase()} capabilities</h2>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {offeringItems.map((it, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: i * 0.03 }}
+                className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-cyan-500" />
+                <span className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">{it}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BENEFITS */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionKicker label="Why Waplia" />
+          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Benefits of working with us</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {benefitItems.length >= 3
+              ? benefitItems.slice(0, 6).map((b, i) => (
+                  <BenefitCard key={i} title={b.split(/[:\-–]/)[0].trim().slice(0, 40) || `Benefit ${i + 1}`} desc={b} icon={DEFAULT_BENEFITS[i % DEFAULT_BENEFITS.length].icon} />
+                ))
+              : DEFAULT_BENEFITS.map((b, i) => (
+                  <BenefitCard key={i} title={b.title} desc={b.desc} icon={b.icon} />
+                ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="bg-slate-50 py-20 dark:bg-slate-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionKicker label="Our process" />
+          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">How we deliver</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {processItems.map((p, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: i * 0.05 }}
+                className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950"
+              >
+                <div className="bg-gradient-to-br from-fuchsia-500 to-cyan-500 bg-clip-text text-4xl font-bold text-transparent">
+                  {p.step}
+                </div>
+                <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TECHNOLOGIES */}
+      <section className="bg-white py-20 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl px-6 text-center">
+          <SectionKicker label="Technologies" />
+          <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">Modern stack we work with</h2>
+          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+            {techChips.map((t, i) => (
+              <span
+                key={`${t}-${i}`}
+                className="rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* USE CASES / CROSS-LINKS */}
+      {useCases.length > 0 && (
+        <section className="bg-slate-50 py-20 dark:bg-slate-900">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionKicker label="Use cases" />
+            <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{useCasesHeading}</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {useCases.map((u) => (
+                <Link
+                  key={u.slug}
+                  href={u.href}
+                  className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-lg dark:border-slate-800 dark:bg-slate-950"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">{u.name}</span>
+                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-500" />
+                  </div>
+                  {u.blurb && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{u.blurb}</p>}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ANY EXTRA IMPORTED CONTENT we couldn't classify (preserves source) */}
+      {buckets.more.length > 0 && (
+        <section className="bg-white py-20 dark:bg-slate-950">
+          <div className="mx-auto max-w-5xl space-y-10 px-6">
+            {buckets.more.map((s, i) => (
+              <div
+                key={i}
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-900"
+              >
+                {s.heading && (
+                  <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-white">{s.heading}</h2>
+                )}
+                {s.paragraphs.map((p, j) => (
+                  <p key={j} className="mb-3 leading-relaxed text-slate-700 dark:text-slate-300">
+                    {p}
+                  </p>
+                ))}
+                {s.items.length > 0 && (
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {s.items.map((it, k) => (
+                      <li key={k} className="flex items-start gap-2 text-slate-700 dark:text-slate-300">
+                        <span className="mt-1.5 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyan-500" />
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* FAQs */}
+      {page.faqs.length > 0 && (
+        <section className="bg-slate-50 py-20 dark:bg-slate-900">
+          <div className="mx-auto max-w-4xl px-6">
+            <SectionKicker label="FAQ" />
+            <h2 className="mt-2 mb-8 text-3xl font-bold text-slate-900 dark:text-white">Frequently asked questions</h2>
+            <div className="space-y-3">
+              {page.faqs.map((f, i) => (
+                <details
+                  key={i}
+                  className="group rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950"
+                >
+                  <summary className="cursor-pointer text-base font-semibold text-slate-900 dark:text-white">
+                    {f.question}
+                  </summary>
+                  <p className="mt-3 text-slate-700 dark:text-slate-300">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* RELATED CROSS-LINKS */}
+      {related.length > 0 && (
+        <section className="bg-white py-20 dark:bg-slate-950">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionKicker label="Related" />
+            <h2 className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{relatedHeading}</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <Link
+                  key={r.slug}
+                  href={r.href}
+                  className="group block rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+                >
+                  <div className="flex items-start justify-between">
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{r.name}</h3>
+                    <ArrowRight className="h-5 w-5 flex-shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-500" />
+                  </div>
+                  {r.blurb && <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{r.blurb}</p>}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* QUOTE FORM */}
+      <section
+        id="quote-form"
+        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white scroll-mt-24"
+      >
+        <div className="absolute inset-0 -z-0 opacity-30">
+          <div className="absolute -top-32 left-0 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
+          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <SectionKicker label="Get a free quote" tone="dark" />
+            <h2 className="mt-2 bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
+              Talk to {COMPANY.shortName} about {headline}
+            </h2>
+            <p className="mt-4 text-white/85">
+              Share your requirements and we'll come back with a tailored proposal — scope, timeline and indicative
+              pricing — within one business day.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-white/85">
+              <li>✓ Free 30-minute consultation</li>
+              <li>✓ Transparent pricing &amp; clear milestones</li>
+              <li>✓ NDA available on request</li>
+              <li>✓ Dedicated team across {COMPANY.regions.join(", ")}</li>
+            </ul>
+            <div className="mt-6 space-y-1 text-sm">
+              <a href={`mailto:${COMPANY.email}`} className="block text-cyan-300 hover:underline">
+                {COMPANY.email}
+              </a>
+              <a href={`tel:${COMPANY.phones[0].replace(/\s/g, "")}`} className="block text-cyan-300 hover:underline">
+                {COMPANY.phones[0]}
+              </a>
+            </div>
+          </div>
+          <ContactQuoteForm
+            variant="panel"
+            heading={`Request a free quote — ${ctaLabel}`}
+            subheading={`Tell us about your ${kicker.toLowerCase()} requirements`}
+            defaultService={kicker}
+          />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SectionKicker({ label, tone = "light" }: { label: string; tone?: "light" | "dark" }) {
+  return (
+    <span
+      className={`text-xs font-bold uppercase tracking-[0.2em] ${
+        tone === "dark" ? "text-cyan-300" : "text-cyan-600"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
+function BenefitCard({
+  title,
+  desc,
+  icon: Icon,
+}: {
+  title: string;
+  desc: string;
+  icon: React.ComponentType<{ className?: string }>;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.35 }}
+      className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400 hover:shadow-xl dark:border-slate-800 dark:from-slate-900 dark:to-slate-950"
+    >
+      <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-fuchsia-500/30">
+        <Icon className="h-5 w-5" />
+      </div>
+      <h3 className="text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
+    </motion.div>
+  );
+}

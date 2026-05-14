@@ -1,6 +1,6 @@
 import { useRoute, Link } from "wouter";
 import { SEO } from "@/components/SEO";
-import { ImportedPageBody } from "@/components/ImportedPageBody";
+import { DetailPageTemplate, type RelatedItem } from "@/components/sections/DetailPageTemplate";
 import { useImportedPage } from "@/lib/importedContent";
 import { PORTFOLIO } from "@/data/canonical";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
@@ -15,10 +15,23 @@ export default function PortfolioDetail() {
   if (loading) return <RouteSkeleton />;
   if (!page) return <Missing />;
 
+  const idx = PORTFOLIO.findIndex((p) => p.slug === slug);
+  const related: RelatedItem[] = PORTFOLIO
+    .filter((_, i) => i !== idx)
+    .slice(0, 6)
+    .map((p) => ({ slug: p.slug, name: p.name, href: `/portfolio/${p.slug}` }));
+
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Portfolio" kickerHref="/portfolio" />
+      <DetailPageTemplate
+        page={page}
+        kicker="Portfolio"
+        kickerHref="/portfolio"
+        ctaLabel="Discuss a similar project"
+        related={related}
+        relatedHeading="More from our portfolio"
+      />
     </>
   );
 }
