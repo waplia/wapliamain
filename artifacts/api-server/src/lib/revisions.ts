@@ -1,7 +1,7 @@
 import { db, contentRevisions } from "@workspace/db";
 import { eq, and, desc } from "drizzle-orm";
 
-export type RevisionEntity = "cms_page" | "blog_post" | "page";
+export type RevisionEntity = "cms_page" | "blog_post";
 
 export async function snapshotRevision(
   entity: RevisionEntity,

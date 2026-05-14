@@ -21,7 +21,17 @@ export default function BlogPost() {
   useEffect(() => {
     if (!slug) return;
     let cancelled = false;
-    fetch(`${import.meta.env.BASE_URL}api/blogs/${encodeURIComponent(slug)}`)
+    // Forward `?preview=<token>` so editors can view unpublished /
+    // future-scheduled posts. The site-config endpoint accepts the
+    // preview token and returns the draft row. Public visitors without
+    // a valid token still get the published-only behavior.
+    const previewToken = typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("preview")
+      : null;
+    const url = previewToken
+      ? `${import.meta.env.BASE_URL}api/site-config/blogs/${encodeURIComponent(slug)}?preview=${encodeURIComponent(previewToken)}`
+      : `${import.meta.env.BASE_URL}api/blogs/${encodeURIComponent(slug)}`;
+    fetch(url)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data: { blog: LiveBlog }) => { if (!cancelled) setLive(data.blog || null); })
       .catch(() => { if (!cancelled) setLive(null); });

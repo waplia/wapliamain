@@ -1,4 +1,4 @@
-import { db, adminUsers, siteSettings, cmsPages } from "@workspace/db";
+import { db, adminUsers, siteSettings, cmsPages, blogPosts, blogCategories, blogTags } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { hashPassword } from "./auth";
 import { logger } from "./logger";
@@ -17,14 +17,23 @@ export async function bootstrap() {
 // catalog the moment the API boots. Idempotent — `seedCms` is a no-op when
 // the rows already exist (it only refreshes cached metadata).
 async function maybeAutoSeedCms() {
-  const [hasAnyCms] = await db.select({ id: cmsPages.id }).from(cmsPages).limit(1);
-  if (hasAnyCms) {
-    logger.info("CMS pages already seeded; skipping auto-seed");
+  // Trigger auto-seed when ANY of cms_pages / blog_posts / taxonomy is empty,
+  // so an editor who deletes one corpus (e.g. all blog posts) gets the
+  // bundled fallback re-imported on next boot. seedCms is idempotent — it
+  // never overwrites manual rows or non-empty bodies.
+  const [[cmsRow], [blogRow], [catRow], [tagRow]] = await Promise.all([
+    db.select({ id: cmsPages.id }).from(cmsPages).limit(1),
+    db.select({ id: blogPosts.id }).from(blogPosts).limit(1),
+    db.select({ id: blogCategories.id }).from(blogCategories).limit(1),
+    db.select({ id: blogTags.id }).from(blogTags).limit(1),
+  ]);
+  if (cmsRow && blogRow && catRow && tagRow) {
+    logger.info("CMS / blog / taxonomy already seeded; skipping auto-seed");
     return;
   }
   try {
     const result = await seedCms();
-    logger.info({ result }, "Auto-seeded CMS from imported/**");
+    logger.info({ result }, "Auto-seeded CMS / blog / taxonomy from imported/**");
   } catch (err) {
     logger.warn({ err }, "Auto-seed CMS failed (will retry on next boot)");
   }

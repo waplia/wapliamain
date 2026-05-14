@@ -7,7 +7,7 @@ import { cleanHtml } from "../../lib/sanitize";
 
 const router: IRouter = Router();
 
-const ENTITIES = new Set<RevisionEntity>(["cms_page", "blog_post", "page"]);
+const ENTITIES = new Set<RevisionEntity>(["cms_page", "blog_post"]);
 
 // IMPORTANT: declare the literal `/snapshot/:id` route BEFORE the dynamic
 // `/:entity/:id` route — otherwise Express would match `/snapshot/:id` against
