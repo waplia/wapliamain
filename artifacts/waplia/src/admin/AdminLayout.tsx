@@ -31,6 +31,7 @@ const NAV: NavGroup[] = [
       { href: "/khandelwalservicemain/menus", label: "Navigation menus" },
       { href: "/khandelwalservicemain/contact", label: "Contact info" },
       { href: "/khandelwalservicemain/footer", label: "Footer" },
+      { href: "/khandelwalservicemain/branding", label: "Branding & social" },
       { href: "/khandelwalservicemain/testimonials", label: "Testimonials" },
       { href: "/khandelwalservicemain/faqs", label: "FAQs" },
       { href: "/khandelwalservicemain/media", label: "Media" },

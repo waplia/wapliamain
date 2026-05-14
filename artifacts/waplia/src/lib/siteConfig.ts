@@ -47,3 +47,14 @@ export function settingString(cfg: SiteConfig | null, key: string, fallback: str
   const v = cfg?.settings?.[key];
   return typeof v === "string" && v.length > 0 ? v : fallback;
 }
+
+// Returns the stored value if the key is *present* (even an empty
+// string), or undefined when no override has been set at all. This is
+// the right helper for fields where blank carries explicit meaning —
+// e.g. social URLs, where "" means "hide this icon" and missing means
+// "use the bundled default".
+export function settingPresent(cfg: SiteConfig | null, key: string): string | undefined {
+  const v = cfg?.settings?.[key];
+  if (v === undefined || v === null) return undefined;
+  return typeof v === "string" ? v : "";
+}

@@ -546,6 +546,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/db':
+        specifier: workspace:*
+        version: link:../../lib/db
       cheerio:
         specifier: ^1.2.0
         version: 1.2.0

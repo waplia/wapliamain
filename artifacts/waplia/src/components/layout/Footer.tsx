@@ -1,13 +1,19 @@
 import { Link } from "wouter";
-import { Mail, Phone, MapPin, ArrowRight, Facebook, Instagram, Globe2 } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, Facebook, Instagram, Globe2, Linkedin, Twitter, Youtube, Github, MessageCircle } from "lucide-react";
 import { COMPANY, OFFICES } from "@/data/companyInfo";
-import { useSiteConfig, settingString } from "@/lib/siteConfig";
+import { useSiteConfig, settingString, settingPresent } from "@/lib/siteConfig";
+import { SOCIAL_FIELDS } from "@/lib/brandingKeys";
 import { FloatingShape } from "@/components/visuals/FloatingShape";
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   Facebook,
   Instagram,
+  LinkedIn: Linkedin,
+  "X / Twitter": Twitter,
+  YouTube: Youtube,
   Pinterest: Globe2,
+  WhatsApp: MessageCircle,
+  GitHub: Github,
 };
 
 const CORE_SERVICES = [
@@ -37,11 +43,30 @@ export function Footer() {
   const email = settingString(cfg, "contact.email", COMPANY.email);
   const phones = COMPANY.phones;
   const address = settingString(cfg, "contact.address", COMPANY.address.full);
+  const siteName = settingString(cfg, "site.name", COMPANY.legalName);
+  const shortName = settingString(cfg, "site.shortName", COMPANY.shortName);
+  const logoUrl = settingString(cfg, "branding.logoDark", settingString(cfg, "branding.logo", ""));
   const footerText = settingString(
     cfg,
-    "footer.text",
-    `© ${new Date().getFullYear()} ${COMPANY.legalName}. All rights reserved.`,
+    "footer.copyright",
+    settingString(cfg, "footer.text", `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`),
   );
+  const socialLinks = SOCIAL_FIELDS
+    .map((f) => {
+      const override = settingPresent(cfg, f.key);
+      const href = override !== undefined ? override : f.fallback;
+      return { label: f.label, href };
+    })
+    .filter((s) => s.href);
+  // Pick up arbitrary social.* keys configured in admin that aren't part
+  // of the known list, so editors can add networks beyond the default set.
+  const knownSocialKeys = new Set(SOCIAL_FIELDS.map((f) => f.key));
+  const extraSocialLinks = Object.entries(cfg?.settings || {})
+    .filter(([k, v]) => k.startsWith("social.") && !knownSocialKeys.has(k) && typeof v === "string" && v)
+    .map(([k, v]) => ({
+      label: k.replace(/^social\./, "").replace(/(^|\s)\S/g, (c) => c.toUpperCase()),
+      href: String(v),
+    }));
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-950 to-[#0a0a1f] text-slate-300">
       {/* Glowing animated top border accent */}
@@ -77,13 +102,19 @@ export function Footer() {
           {/* Brand column */}
           <div>
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white">
-                W
-              </div>
-              <div>
-                <div className="text-base font-bold text-white">{COMPANY.shortName}</div>
-                <div className="text-[10px] uppercase tracking-widest text-slate-500">Digital Solutions</div>
-              </div>
+              {logoUrl ? (
+                <img src={logoUrl} alt={siteName} className="h-10 max-w-[180px] object-contain" />
+              ) : (
+                <>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white">
+                    W
+                  </div>
+                  <div>
+                    <div className="text-base font-bold text-white">{shortName}</div>
+                    <div className="text-[10px] uppercase tracking-widest text-slate-500">Digital Solutions</div>
+                  </div>
+                </>
+              )}
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
               International technology &amp; digital transformation partner — web, mobile, AI, eCommerce and cloud
@@ -111,10 +142,10 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="mt-5 flex gap-3">
-              <SocialLink href={COMPANY.social.facebook} label="Facebook" />
-              <SocialLink href={COMPANY.social.instagram} label="Instagram" />
-              <SocialLink href={COMPANY.social.pinterest} label="Pinterest" />
+            <div className="mt-5 flex flex-wrap gap-3">
+              {[...socialLinks, ...extraSocialLinks].map((s) => (
+                <SocialLink key={s.label} href={s.href} label={s.label} />
+              ))}
             </div>
           </div>
 

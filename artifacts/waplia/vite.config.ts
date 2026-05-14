@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+import { injectSiteConfig } from "./vite-plugins/inject-site-config";
 
 const rawPort = process.env.PORT;
 const isServe = process.argv.includes("serve") || process.argv.includes("dev") || process.argv.includes("preview");
@@ -24,6 +25,7 @@ const basePath = process.env.BASE_PATH ?? "/";
 export default defineConfig({
   base: basePath,
   plugins: [
+    injectSiteConfig(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

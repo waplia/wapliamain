@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, siteSettings } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
+import { clearSiteConfigCache } from "../site-config";
 
 const router: IRouter = Router();
 
@@ -27,11 +28,13 @@ router.put("/", async (req, res) => {
     target: siteSettings.key,
     set: { value: parsed.data.value, updatedAt: new Date() },
   }).returning();
+  clearSiteConfigCache();
   res.json({ setting: row });
 });
 
 router.delete("/:key", async (req, res) => {
   await db.delete(siteSettings).where(eq(siteSettings.key, req.params.key));
+  clearSiteConfigCache();
   res.json({ ok: true });
 });
 

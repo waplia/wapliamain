@@ -1,6 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { useEffect, useState } from "react";
 import { COMPANY, OFFICES } from "@/data/companyInfo";
+import { useSiteConfig, settingString, settingPresent } from "@/lib/siteConfig";
+import { SOCIAL_FIELDS } from "@/lib/brandingKeys";
 
 interface SeoOverride {
   title?: string;
@@ -45,25 +47,42 @@ interface SEOProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const ORG_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: COMPANY.legalName,
-  url: COMPANY.url,
-  logo: `${COMPANY.url}/favicon.svg`,
-  email: COMPANY.email,
-  telephone: COMPANY.phones,
-  address: OFFICES.map((o) => ({
-    "@type": "PostalAddress",
-    streetAddress: [o.line1, o.line2].filter(Boolean).join(", "),
-    addressLocality: o.city,
-    addressRegion: o.region,
-    postalCode: o.postal,
-    addressCountry: o.countryCode,
-  })),
-  sameAs: [COMPANY.social.facebook, COMPANY.social.instagram, COMPANY.social.pinterest],
-  description: COMPANY.description,
-};
+function buildOrgJsonLd(cfg: ReturnType<typeof useSiteConfig>) {
+  const siteName = settingString(cfg, "site.name", COMPANY.legalName);
+  const description = settingString(cfg, "site.description", COMPANY.description);
+  const logoRel = settingString(cfg, "branding.logo", "/favicon.svg");
+  const logoUrl = /^https?:/i.test(logoRel) ? logoRel : `${COMPANY.url}${logoRel.startsWith("/") ? "" : "/"}${logoRel}`;
+  const sameAs = SOCIAL_FIELDS
+    .map((f) => {
+      const override = settingPresent(cfg, f.key);
+      return override !== undefined ? override : f.fallback;
+    })
+    .filter(Boolean);
+  // Include arbitrary social.* keys configured in admin.
+  const knownSocialKeys = new Set(SOCIAL_FIELDS.map((f) => f.key));
+  for (const [k, v] of Object.entries(cfg?.settings || {})) {
+    if (k.startsWith("social.") && !knownSocialKeys.has(k) && typeof v === "string" && v) sameAs.push(v);
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteName,
+    url: COMPANY.url,
+    logo: logoUrl,
+    email: COMPANY.email,
+    telephone: COMPANY.phones,
+    address: OFFICES.map((o) => ({
+      "@type": "PostalAddress",
+      streetAddress: [o.line1, o.line2].filter(Boolean).join(", "),
+      addressLocality: o.city,
+      addressRegion: o.region,
+      postalCode: o.postal,
+      addressCountry: o.countryCode,
+    })),
+    sameAs,
+    description,
+  };
+}
 
 const LOCAL_BUSINESS_BLOCKS = OFFICES.map((o) => ({
   "@context": "https://schema.org",
@@ -95,16 +114,20 @@ export function SEO({ title, description, image, url, preloadImage, jsonLd }: SE
   const path = typeof window !== 'undefined' ? window.location.pathname : '/';
   // CMS overrides win over per-page props; per-page props win over defaults.
   const ov = useSeoOverride(path);
+  const cfg = useSiteConfig();
+  const siteName = settingString(cfg, "site.name", COMPANY.legalName);
+  const defaultOg = settingString(cfg, "branding.ogImage", "/opengraph.jpg");
   const effTitle = ov?.title || title;
-  const effDescription = ov?.description || description;
-  const fullTitle = /waplia/i.test(effTitle) ? effTitle : `${effTitle} | Waplia Digital Solutions`;
+  const effDescription = ov?.description || description || settingString(cfg, "site.description", COMPANY.description);
+  const brandToken = (siteName.split(/\s+/)[0] || "waplia").replace(/[^a-zA-Z0-9]/g, "");
+  const fullTitle = brandToken && new RegExp(brandToken, "i").test(effTitle) ? effTitle : `${effTitle} | ${siteName}`;
   const canonicalUrl =
     ov?.canonical ||
     url ||
     (path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path.replace(/\/$/, '')}`);
-  const imageUrl = ov?.ogImage || image || '/opengraph.jpg';
+  const imageUrl = ov?.ogImage || image || defaultOg;
 
-  const blocks: Record<string, unknown>[] = [ORG_JSON_LD, SITE_JSON_LD, ...LOCAL_BUSINESS_BLOCKS];
+  const blocks: Record<string, unknown>[] = [buildOrgJsonLd(cfg), { ...SITE_JSON_LD, name: siteName }, ...LOCAL_BUSINESS_BLOCKS];
   if (jsonLd) {
     if (Array.isArray(jsonLd)) blocks.push(...jsonLd);
     else blocks.push(jsonLd);

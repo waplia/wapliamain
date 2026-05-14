@@ -8,6 +8,10 @@ const router: IRouter = Router();
 let cache: { data: unknown; at: number } | null = null;
 const TTL_MS = 30_000;
 
+export function clearSiteConfigCache() {
+  cache = null;
+}
+
 router.get("/", async (_req, res) => {
   if (cache && Date.now() - cache.at < TTL_MS) {
     res.json(cache.data);

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
 import { COMPANY } from "@/data/companyInfo";
 import { cn } from "@/lib/utils";
-import { useSiteConfig } from "@/lib/siteConfig";
+import { useSiteConfig, settingString } from "@/lib/siteConfig";
 
 type MegaKey = "services" | "industries" | "trending" | "hire";
 
@@ -303,14 +303,24 @@ export function Navbar() {
       </span>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:h-20 lg:px-6">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-          <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white shadow-lg shadow-fuchsia-500/30">
-            <span className="absolute inset-0 -z-10 animate-pulse bg-gradient-to-tr from-cyan-400/40 to-fuchsia-500/40 blur-md" />
-            W
-          </div>
-          <div className="leading-tight">
-            <div className="text-base font-bold text-slate-900 dark:text-white">{COMPANY.shortName}</div>
-            <div className="text-[10px] uppercase tracking-widest text-slate-500">Digital Solutions</div>
-          </div>
+          {(() => {
+            const logoUrl = (() => { const v = cfg?.settings?.["branding.logo"]; return typeof v === "string" && v ? v : ""; })();
+            if (logoUrl) {
+              return <img src={logoUrl} alt={settingString(cfg, "site.name", COMPANY.legalName)} className="h-10 max-w-[160px] object-contain" />;
+            }
+            return (
+              <>
+                <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white shadow-lg shadow-fuchsia-500/30">
+                  <span className="absolute inset-0 -z-10 animate-pulse bg-gradient-to-tr from-cyan-400/40 to-fuchsia-500/40 blur-md" />
+                  W
+                </div>
+                <div className="leading-tight">
+                  <div className="text-base font-bold text-slate-900 dark:text-white">{settingString(cfg, "site.shortName", COMPANY.shortName)}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-slate-500">Digital Solutions</div>
+                </div>
+              </>
+            );
+          })()}
         </Link>
 
         <nav className="hidden items-center gap-0.5 lg:flex">

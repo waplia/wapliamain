@@ -17,7 +17,80 @@
     <meta name="twitter:title" content="Waplia Digital Solutions" />
     <meta name="twitter:description" content="A global engineering studio building mobile, AI, cloud, and enterprise software for ambitious companies." />
     <meta name="twitter:image" content="/opengraph.jpg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" id="site-favicon" />
+    <link rel="apple-touch-icon" href="/favicon.svg" id="site-apple-icon" />
+    <!-- Optional server-injected branding blob. A future request-time
+         template step can populate this <script id="site-config"> JSON
+         so search crawlers see configured values without waiting for the
+         async fetch below. The bundled defaults above (title, meta,
+         favicon, og/twitter tags) remain the no-JS fallback. -->
+    <script id="site-config" type="application/json">null</script>
+    <script>
+      // Hydrate the <head> from CMS branding settings before React mounts so
+      // the browser tab title, favicon, and social share tags reflect admin
+      // values (not the bundled defaults) on first paint.
+      // 1. If a server-injected <script id="site-config"> blob is present,
+      //    apply it synchronously (zero round-trip — fastest path).
+      // 2. Otherwise asynchronously fetch /api/site-config and apply when it
+      //    resolves. Falls back silently if the API is unreachable.
+      (function () {
+        function apply(d) {
+          if (!d || !d.settings) return;
+          var s = d.settings;
+          function str(k) { return typeof s[k] === 'string' && s[k] ? s[k] : ''; }
+          function setMeta(sel, attr, val) {
+            if (!val) return;
+            var el = document.head.querySelector(sel);
+            if (el) el.setAttribute(attr, val);
+          }
+          var name = str('site.name');
+          var desc = str('site.description');
+          var fav = str('branding.favicon');
+          var apple = str('branding.appleIcon');
+          var og = str('branding.ogImage');
+          var theme = str('branding.themeColor');
+          if (name && (/Waplia Digital Solutions/.test(document.title) || document.title === '')) {
+            document.title = document.title.replace(/Waplia Digital Solutions/, name) || name;
+          }
+          if (desc) setMeta('meta[name="description"]', 'content', desc);
+          if (fav) {
+            var ico = document.getElementById('site-favicon');
+            if (ico) ico.setAttribute('href', fav);
+          }
+          if (apple) {
+            var ai = document.getElementById('site-apple-icon');
+            if (ai) ai.setAttribute('href', apple);
+          }
+          if (og) {
+            setMeta('meta[property="og:image"]', 'content', og);
+            setMeta('meta[name="twitter:image"]', 'content', og);
+          }
+          if (theme) setMeta('meta[name="theme-color"]', 'content', theme);
+          if (name) {
+            setMeta('meta[property="og:title"]', 'content', name);
+            setMeta('meta[property="og:site_name"]', 'content', name);
+            setMeta('meta[name="twitter:title"]', 'content', name);
+          }
+          if (desc) {
+            setMeta('meta[property="og:description"]', 'content', desc);
+            setMeta('meta[name="twitter:description"]', 'content', desc);
+          }
+        }
+        try {
+          var blob = document.getElementById('site-config');
+          if (blob && blob.textContent && blob.textContent.trim() !== 'null') {
+            try { apply(JSON.parse(blob.textContent)); return; } catch (e) {}
+          }
+          var base = document.querySelector('base');
+          var basePath = base && base.getAttribute('href') || '/';
+          var url = basePath.replace(/\/$/, '') + '/api/site-config';
+          fetch(url, { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(apply)
+            .catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">

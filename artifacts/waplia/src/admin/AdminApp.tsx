@@ -11,6 +11,7 @@ import {
 } from "./pages/Misc";
 import { ServicesList, ServiceEditor, IndustriesList, IndustryEditor, TrendingList, TrendingEditor, HireList, HireEditor } from "./pages/CmsPages";
 import { BlogTaxonomyPage } from "./pages/BlogTaxonomy";
+import { BrandingPage } from "./pages/Branding";
 
 function Routes() {
   const { user, loading } = useAdminAuth();
@@ -41,6 +42,7 @@ function Routes() {
       <Route path="/khandelwalservicemain/media" component={MediaPage} />
       <Route path="/khandelwalservicemain/contact" component={ContactInfoPage} />
       <Route path="/khandelwalservicemain/footer" component={FooterPage} />
+      <Route path="/khandelwalservicemain/branding" component={BrandingPage} />
       <Route path="/khandelwalservicemain/crm" component={CrmPage} />
       <Route path="/khandelwalservicemain/settings" component={SettingsPage} />
       <Route path="/khandelwalservicemain/users" component={UsersPage} />
