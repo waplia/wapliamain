@@ -33,7 +33,9 @@ async function collectUrls() {
       .from(blogPosts).where(and(eq(blogPosts.isPublished, true), or(isNull(blogPosts.scheduledAt), sql`${blogPosts.scheduledAt} <= now()`))),
     db.select({ slug: pages.slug, updatedAt: pages.updatedAt }).from(pages).where(eq(pages.isPublished, true)),
   ]);
-  const KIND_PREFIX: Record<string, string> = { service: "/services/", industry: "/industries/", trending: "/trending-solutions/", hire: "/hire-developers/" };
+  // Must match the public app routes in artifacts/waplia/src/App.tsx —
+  // /trending-solutions/:slug and /hire/:slug (NOT /hire-developers/:slug).
+  const KIND_PREFIX: Record<string, string> = { service: "/services/", industry: "/industries/", trending: "/trending-solutions/", hire: "/hire/" };
   const dynamic = [
     ...allCms.map((r) => ({ loc: `${SITE}${KIND_PREFIX[r.kind] || "/"}${r.slug}`, changefreq: "monthly", priority: "0.7", lastmod: r.updatedAt?.toISOString().slice(0, 10) })),
     ...allBlogs.map((r) => ({ loc: `${SITE}/blog/${r.slug}`, changefreq: "monthly", priority: "0.6", lastmod: r.updatedAt?.toISOString().slice(0, 10) })),

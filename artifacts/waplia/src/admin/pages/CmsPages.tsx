@@ -48,7 +48,7 @@ interface CmsPage {
 const KIND_LABEL: Record<string, { single: string; plural: string; previewHref: (slug: string) => string }> = {
   service: { single: "Service", plural: "Services", previewHref: (s) => `/services/${s}` },
   industry: { single: "Industry", plural: "Industries", previewHref: (s) => `/industries/${s}` },
-  trending: { single: "Trending solution", plural: "Trending solutions", previewHref: (s) => `/trending/${s}` },
+  trending: { single: "Trending solution", plural: "Trending solutions", previewHref: (s) => `/trending-solutions/${s}` },
   hire: { single: "Hire page", plural: "Hire pages", previewHref: (s) => `/hire/${s}` },
 };
 
@@ -141,12 +141,14 @@ function buildEditor(kind: string) {
     const [introText, setIntroText] = useState("");
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
+    const [previewToken, setPreviewToken] = useState<string>("");
 
     useEffect(() => {
       if (isNew) return;
-      api.get<{ page: CmsPage }>(`/admin/cms/${kind}/${params?.id}`).then((d) => {
+      api.get<{ page: CmsPage; previewToken?: string }>(`/admin/cms/${kind}/${params?.id}`).then((d) => {
         setP(d.page);
         setIntroText((d.page.intro || []).join("\n\n"));
+        if (d.previewToken) setPreviewToken(d.previewToken);
       });
     }, [params?.id, isNew]);
 
@@ -172,10 +174,12 @@ function buildEditor(kind: string) {
         const intro = introText.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
         const payload = { ...p, intro, source: "manual" };
         if (isNew) {
-          const { page } = await api.post<{ page: CmsPage }>(`/admin/cms/${kind}`, payload);
-          navigate(`/admin/cms/${kind}/${page.id}`);
+          const r = await api.post<{ page: CmsPage; previewToken?: string }>(`/admin/cms/${kind}`, payload);
+          if (r.previewToken) setPreviewToken(r.previewToken);
+          navigate(`/admin/cms/${kind}/${r.page.id}`);
         } else {
-          await api.patch(`/admin/cms/${kind}/${params?.id}`, payload);
+          const r = await api.patch<{ page: CmsPage; previewToken?: string }>(`/admin/cms/${kind}/${params?.id}`, payload);
+          if (r.previewToken) setPreviewToken(r.previewToken);
         }
       } catch (e) {
         setError(e instanceof Error ? e.message : "Save failed");
@@ -195,7 +199,13 @@ function buildEditor(kind: string) {
           action={
             <div className="flex gap-2">
               {!isNew && p.slug && (
-                <a href={meta.previewHref(p.slug)} target="_blank" rel="noreferrer" className={btnGhost}>↗ Preview</a>
+                <a
+                  href={`${meta.previewHref(p.slug)}${!p.isPublished && previewToken ? `?preview=${previewToken}` : ""}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={btnGhost}
+                  title={!p.isPublished && previewToken ? "Draft preview link (token expires in 30 min)" : "Open public page"}
+                >↗ Preview</a>
               )}
               <Link href={`/admin/cms/${kind}`} className={btnGhost}>Cancel</Link>
               {!isNew && <button onClick={del} className={btnDanger}>Delete</button>}

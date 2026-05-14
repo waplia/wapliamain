@@ -98,13 +98,16 @@ export async function seedCms(): Promise<SeedResult> {
     for (const { slug, data } of rows) {
       const norm = normaliseCmsRow(slug, data);
       const [existing] = await db
-        .select({ id: cmsPages.id })
+        .select({ id: cmsPages.id, source: cmsPages.source })
         .from(cmsPages)
         .where(and(eq(cmsPages.kind, kind), eq(cmsPages.slug, slug)))
         .limit(1);
       if (!existing) {
         await db.insert(cmsPages).values({ kind, ...norm }).onConflictDoNothing();
         cmsInserted[kind]++;
+      } else if (existing.source !== "imported") {
+        // Manual rows are owned by the editor — never touched by re-import.
+        continue;
       } else {
         // Soft refresh: only metadata-ish fields, never body content.
         await db
