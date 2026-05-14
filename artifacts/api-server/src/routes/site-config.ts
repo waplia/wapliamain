@@ -17,7 +17,10 @@ router.get("/", async (_req, res) => {
     db.select().from(siteSettings),
     db.select().from(navMenus),
     db.select().from(testimonials).where(eq(testimonials.isPublished, true)).orderBy(asc(testimonials.sortOrder)),
-    db.select().from(faqs).where(eq(faqs.isPublished, true)).orderBy(asc(faqs.sortOrder)),
+    // Root site-config returns ONLY global FAQs; placement-scoped rows are
+    // surfaced via GET /api/site-config/faqs?placement=… so they do not
+    // bleed into pages that don't expect them.
+    db.select().from(faqs).where(and(eq(faqs.isPublished, true), or(eq(faqs.placement, ""), eq(faqs.placement, "global"), isNull(faqs.placement)))).orderBy(asc(faqs.sortOrder)),
   ]);
   const settings: Record<string, unknown> = {};
   for (const r of settingsRows) settings[r.key] = r.value;
