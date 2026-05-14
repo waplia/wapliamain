@@ -82,7 +82,7 @@ export const COMPANY = {
   regions: ["USA", "UK", "Hong Kong", "India"],
   social: {
     facebook: "https://www.facebook.com/waplia",
-    instagram: "https://www.instagram.com/wapliaa",
+    instagram: "https://www.instagram.com/wapliadigital",
     pinterest: "https://in.pinterest.com/Waplia_Digital_Solutions",
     twitter: "https://twitter.com/",
   },
