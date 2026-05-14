@@ -21,6 +21,7 @@ import {
   Pencil,
   Wrench,
   ShieldCheck,
+  Palette,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from "@/data/canonical";
@@ -72,7 +73,17 @@ const FEATURED_SERVICES = [
   "ecommerce-development-services",
   "saas-application-development",
   "digital-marketing-services",
+  "graphic-design-services",
 ];
+
+// Inline name/description fallbacks for slugs that aren't in canonical SERVICE_GROUPS yet.
+const FEATURED_OVERRIDES: Record<string, { name: string; description: string }> = {
+  "graphic-design-services": {
+    name: "Graphic Design Services",
+    description:
+      "Brand identity, marketing creatives, UI illustrations and print collateral crafted to make your product look unmistakably premium.",
+  },
+};
 
 const SERVICE_VISUALS: Record<string, { icon: typeof Brain; grad: string }> = {
   "ai-development": { icon: Brain, grad: "from-violet-500 to-fuchsia-500" },
@@ -83,6 +94,7 @@ const SERVICE_VISUALS: Record<string, { icon: typeof Brain; grad: string }> = {
   "ecommerce-development-services": { icon: ShoppingBag, grad: "from-pink-500 to-violet-500" },
   "saas-application-development": { icon: Cloud, grad: "from-cyan-400 to-fuchsia-500" },
   "digital-marketing-services": { icon: Megaphone, grad: "from-orange-500 to-fuchsia-500" },
+  "graphic-design-services": { icon: Palette, grad: "from-rose-500 to-amber-400" },
 };
 
 const INDUSTRY_GRADIENTS = [
@@ -98,9 +110,13 @@ export default function Home() {
   const reduce = useReducedMotion();
   const T = <B extends { duration: number; delay?: number }>(base: B) =>
     reduce ? { duration: 0 } : base;
-  const featured = FEATURED_SERVICES.map((slug) =>
-    SERVICE_GROUPS.flatMap((g) => g.items).find((it) => it.slug === slug),
-  ).filter(Boolean) as { slug: string; name: string }[];
+  const featured = FEATURED_SERVICES.map((slug) => {
+    const canonical = SERVICE_GROUPS.flatMap((g) => g.items).find((it) => it.slug === slug);
+    if (canonical) return { slug: canonical.slug, name: canonical.name };
+    const override = FEATURED_OVERRIDES[slug];
+    if (override) return { slug, name: override.name };
+    return null;
+  }).filter(Boolean) as { slug: string; name: string }[];
 
   return (
     <>
@@ -246,7 +262,7 @@ export default function Home() {
                       {s.name}
                     </h3>
                     <p className="mt-3 line-clamp-3 text-sm text-slate-600 dark:text-slate-400">
-                      {SERVICE_DESCRIPTIONS[s.slug] || ""}
+                      {SERVICE_DESCRIPTIONS[s.slug] || FEATURED_OVERRIDES[s.slug]?.description || ""}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-600">
                       Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
