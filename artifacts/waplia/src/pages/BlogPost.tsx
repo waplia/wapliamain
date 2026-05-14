@@ -15,6 +15,22 @@ export default function BlogPost() {
   if (loading) return <RouteSkeleton />;
   if (!page) return <Missing />;
 
+  // Pick 3 related posts based on shared significant words in the title.
+  const stop = new Set(["the", "a", "and", "for", "to", "of", "in", "on", "with", "guide", "complete"]);
+  const titleWords = new Set(
+    post.title.toLowerCase().split(/\W+/).filter((w) => w.length > 3 && !stop.has(w)),
+  );
+  const related = BLOG_POSTS
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => {
+      const words = p.title.toLowerCase().split(/\W+/);
+      const score = words.reduce((s, w) => s + (titleWords.has(w) ? 1 : 0), 0);
+      return { p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => x.p);
+
   return (
     <>
       <SEO
@@ -27,10 +43,56 @@ export default function BlogPost() {
           headline: post.title,
           description: post.excerpt,
           image: page.hero,
-          author: { "@type": "Organization", name: "Waplia Digital Solutions" },
+          author: {
+            "@type": "Organization",
+            name: "Waplia Digital Solutions",
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Waplia Digital Solutions",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://waplia.com/favicon.svg",
+            },
+          },
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": `https://waplia.com/blog/${post.slug}`,
+          },
         }}
       />
       <ImportedPageBody page={page} kicker="Blog" kickerHref="/blog" ctaLabel="Discuss your project" />
+
+      {related.length > 0 && (
+        <section className="bg-slate-50 py-16 dark:bg-slate-900">
+          <div className="mx-auto max-w-7xl px-6">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">Related posts</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {related.map((r) => (
+                <Link
+                  key={r.slug}
+                  href={`/blog/${r.slug}`}
+                  className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950"
+                >
+                  {r.hero && (
+                    <img
+                      src={r.hero}
+                      alt={r.title}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover transition group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                    />
+                  )}
+                  <div className="p-5">
+                    <h3 className="line-clamp-2 text-base font-semibold group-hover:text-cyan-600">{r.title}</h3>
+                    <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{r.excerpt}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

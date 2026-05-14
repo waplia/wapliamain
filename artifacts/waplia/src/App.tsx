@@ -1,5 +1,5 @@
-import { Suspense, lazy } from "react";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Suspense, lazy, useEffect } from "react";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -21,6 +21,7 @@ const About = lazy(() => import("@/pages/About"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const Contact = lazy(() => import("@/pages/Contact"));
+const Career = lazy(() => import("@/pages/Career"));
 const Portfolio = lazy(() => import("@/pages/Portfolio"));
 const PortfolioDetail = lazy(() => import("@/pages/PortfolioDetail"));
 const PrivacyPolicy = lazy(() => import("@/pages/legal/PrivacyPolicy"));
@@ -31,6 +32,20 @@ const CookiePolicy = lazy(() => import("@/pages/legal/CookiePolicy"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient();
+
+/**
+ * Legacy `/careers` URL handler. The canonical career page is `/career`.
+ * Server-side this should be a 301 (see `src/data/redirects.ts` and
+ * `SEO_MIGRATION_AUDIT.md`); on the SPA we replace history client-side
+ * so neither the user nor crawlers running JS see `/careers` indexed.
+ */
+function CareersRedirect() {
+  const [, navigate] = useLocation();
+  useEffect(() => {
+    navigate("/career", { replace: true });
+  }, [navigate]);
+  return null;
+}
 
 function Router() {
   return (
@@ -51,6 +66,8 @@ function Router() {
         <Route path="/portfolio" component={Portfolio} />
         <Route path="/portfolio/:slug" component={PortfolioDetail} />
         <Route path="/contact" component={Contact} />
+        <Route path="/career" component={Career} />
+        <Route path="/careers" component={CareersRedirect} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-and-conditions" component={TermsAndConditions} />
         <Route path="/refund-policy" component={RefundPolicy} />

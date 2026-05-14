@@ -9,6 +9,8 @@ import { COMPANY } from "@/data/companyInfo";
 import { SERVICE_DESCRIPTIONS } from "@/data/serviceDescriptions";
 import { PORTFOLIO_MEDIA } from "@/data/portfolioMedia";
 import { ContactQuoteForm } from "@/components/sections/ContactQuoteForm";
+import { TechStackTabs } from "@/components/sections/TechStackTabs";
+import { LocationCards } from "@/components/sections/LocationCards";
 
 // Editable headline metrics shown in the hero stats band. Update these
 // numbers here when company milestones change. `countriesServed` is sourced
@@ -34,12 +36,6 @@ const PROCESS = [
   { step: "02", title: "Design", desc: "Wireframes, UX flows and pixel-perfect UI prototypes for sign-off." },
   { step: "03", title: "Develop", desc: "Agile sprints with weekly demos, transparent timelines and code reviews." },
   { step: "04", title: "Deploy & Support", desc: "QA, launch, and 24/7 ongoing monitoring, maintenance and growth support." },
-];
-
-const TECH = [
-  "React", "Next.js", "Node.js", "Python", "Django", "Laravel", "Flutter", "React Native",
-  "Swift", "Kotlin", "AWS", "GCP", "Azure", "PostgreSQL", "MongoDB", "Redis",
-  "TensorFlow", "OpenAI", "Solidity", "WordPress", "Shopify", "Magento",
 ];
 
 const FEATURED_SERVICES = [
@@ -330,28 +326,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TECH STACK */}
-      <section className="bg-white py-20 dark:bg-slate-950">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-600">Technology</span>
-          <h2 className="mt-3 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-            We work with the modern stack
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-400">
-            Production experience across the languages, frameworks and clouds powering today's best products.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
-            {TECH.map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-slate-200 bg-gradient-to-br from-slate-50 to-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-800 dark:from-slate-900 dark:to-slate-950 dark:text-slate-200"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* TECH STACK (tabbed) */}
+      <TechStackTabs />
+
+      {/* GLOBAL OFFICES */}
+      <LocationCards />
 
       {/* INLINE QUOTE FORM */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-20 text-white">

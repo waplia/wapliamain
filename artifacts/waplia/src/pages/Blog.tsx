@@ -4,11 +4,43 @@ import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { BLOG_POSTS } from "@/data/blogIndex";
 
+// Derive lightweight tag suggestions from post titles. The imported blog
+// metadata doesn't include explicit tags, so we infer a small canonical
+// set of category keywords and surface any that appear in each post title.
+const CATEGORY_KEYWORDS = [
+  "AI",
+  "Mobile",
+  "Web",
+  "Blockchain",
+  "Cloud",
+  "eCommerce",
+  "SaaS",
+  "Healthcare",
+  "Education",
+  "Fintech",
+  "Hire",
+  "App Development",
+  "Software",
+];
+
+function categoriesFor(title: string): string[] {
+  const lc = title.toLowerCase();
+  return CATEGORY_KEYWORDS.filter((k) => lc.includes(k.toLowerCase()));
+}
+
 export default function Blog() {
   const [q, setQ] = useState("");
+  const [category, setCategory] = useState<string>("");
+
   const filtered = useMemo(
-    () => BLOG_POSTS.filter((p) => (p.title + " " + p.excerpt).toLowerCase().includes(q.toLowerCase())),
-    [q],
+    () =>
+      BLOG_POSTS.filter((p) => {
+        const matchesQ = (p.title + " " + p.excerpt).toLowerCase().includes(q.toLowerCase());
+        const matchesCat =
+          !category || categoriesFor(p.title).map((c) => c.toLowerCase()).includes(category.toLowerCase());
+        return matchesQ && matchesCat;
+      }),
+    [q, category],
   );
   return (
     <>
@@ -28,8 +60,34 @@ export default function Blog() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search articles…"
+            aria-label="Search articles"
             className="mx-auto mt-8 block w-full max-w-xl rounded-full border border-white/30 bg-white/10 px-6 py-3 text-white placeholder:text-white/70 backdrop-blur focus:border-white focus:outline-none"
           />
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <button
+              onClick={() => setCategory("")}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                category === ""
+                  ? "bg-white text-slate-900"
+                  : "border border-white/30 text-white hover:bg-white/10"
+              }`}
+            >
+              All
+            </button>
+            {CATEGORY_KEYWORDS.map((c) => (
+              <button
+                key={c}
+                onClick={() => setCategory(c)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  category === c
+                    ? "bg-white text-slate-900"
+                    : "border border-white/30 text-white hover:bg-white/10"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

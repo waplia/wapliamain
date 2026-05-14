@@ -6,23 +6,22 @@ import { SERVICE_GROUPS, INDUSTRIES, TRENDING_SOLUTIONS, HIRE_DEVELOPERS } from 
 import { COMPANY } from "@/data/companyInfo";
 import { cn } from "@/lib/utils";
 
-// Slim primary nav per spec: Services / Industries / Portfolio / About / Blog / Contact + Get Quote.
-// Trending and Hire are surfaced inside the Services mega menu (with their own
-// dedicated index links) so the top bar stays focused while still exposing the
-// full taxonomy at one click of depth.
-const NAV_ITEMS: Array<{ label: string; href: string; mega?: "services" | "industries" }> = [
+type MegaKey = "services" | "industries" | "trending" | "hire";
+
+const NAV_ITEMS: Array<{ label: string; href: string; mega?: MegaKey }> = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services", mega: "services" },
   { label: "Industries", href: "/industries", mega: "industries" },
+  { label: "Trending", href: "/trending-solutions", mega: "trending" },
+  { label: "Hire", href: "/hire-developers", mega: "hire" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
+  { label: "Career", href: "/career" },
   { label: "Contact", href: "/contact" },
 ];
 
 // Group industries into thematic clusters for a grouped dropdown.
-// Every slug below MUST exist in INDUSTRIES (not TRENDING_SOLUTIONS) — any
-// unmatched slugs would silently disappear from the menu.
 const INDUSTRY_GROUPS: Array<{ group: string; slugs: string[] }> = [
   {
     group: "Education & Public Sector",
@@ -62,11 +61,155 @@ const INDUSTRY_GROUPS: Array<{ group: string; slugs: string[] }> = [
   },
 ];
 
+// Group Trending Solutions into thematic columns for the mega menu.
+// Every canonical TRENDING_SOLUTIONS slug must appear in exactly one bucket
+// here OR fall through to the auto-generated "Other" bucket below.
+const TRENDING_GROUPS: Array<{ group: string; slugs: string[] }> = [
+  {
+    group: "On-Demand & Lifestyle",
+    slugs: [
+      "taxi-booking-app-development",
+      "on-demand-app-development",
+      "home-services-app-development",
+      "laundry-app-development",
+      "salon-app-development",
+      "massage-app-development",
+      "dating-app-development",
+      "matrimonial-app-development",
+      "fitness-app-development",
+      "yoga-app-development",
+      "lifestyle-app-development",
+      "dog-walking-app-development",
+      "pest-control-app-development",
+      "car-wash-app-development",
+      "car-service-app-development-company",
+      "car-rental-software-development",
+      "e-scooter-app-development",
+      "ev-charging-station-finder-app-development",
+      "driver-app-development",
+      "courier-delivery-app-development-company",
+      "packers-movers-app-development",
+      "fuel-delivery-app-development",
+      "party-planner-app-development",
+      "photographer-booking-app-development",
+      "piano-trainer-booking-app-development",
+      "flower-app-development",
+      "astrology-app-development-company",
+    ],
+  },
+  {
+    group: "Healthcare & Education",
+    slugs: [
+      "doctor-appointment-app-development",
+      "healthcare-app-development",
+      "medicine-delivery-app-development",
+      "lawyer-app-development-solutions",
+      "legal-software-development-company",
+      "kids-learning-app-development",
+      "tutor-app-development",
+      "school-management-software-development",
+      "childcare-management-software-development",
+      "baby-tracking-app-development",
+    ],
+  },
+  {
+    group: "Commerce, Retail & Finance",
+    slugs: [
+      "shopping-app-development",
+      "fashion-ecommerce-website-development-company",
+      "grocery-app-development",
+      "food-restaurant-app-development",
+      "food-donation-app-development-company",
+      "food-truck-website-development",
+      "cloud-kitchen-management-software-development",
+      "drive-thru-restaurant-pos-system-development",
+      "supermarket-billing-software-development",
+      "ewallet-app-development",
+      "expense-management-app-development",
+      "invoice-software-development",
+      "trading-software-development-company",
+      "loyalty-app-development",
+      "online-bookkeeping-app-development",
+      "crowdfunding-app-development",
+      "auction-app-development",
+      "classified-app-development",
+      "rental-website-development",
+      "service-marketplace-app-development",
+      "business-service-marketplace",
+      "business-app-development-company",
+      "startup-app-development",
+      "franchise-management-software-development",
+      "warehouse-management-software-development",
+      "fleet-management-app-development",
+      "gps-tracking-solutions",
+      "railway-tracking-app-development",
+      "real-estate-property-app-development",
+      "job-portal-development",
+      "influencer-marketing-app-development",
+    ],
+  },
+  {
+    group: "Travel, Media, Sports & Social",
+    slugs: [
+      "hotel-booking-app-development",
+      "travel-tours-development",
+      "ott-app-development",
+      "music-streaming-app-development",
+      "video-streaming-app-development",
+      "video-editing-app-development",
+      "short-video-app-development",
+      "podcast-app-development-company",
+      "social-media-app-development",
+      "messaging-application-development",
+      "news-app-development",
+      "developing-a-news-application",
+      "webcomic-website-development-company",
+      "sports-software-development",
+      "sports-event-booking-development",
+      "sports-betting-app-development-company",
+      "live-cricket-score-app-development",
+      "fantasy-app-development",
+      "fantasy-basketball-app-development",
+      "fantasy-football-app-development",
+      "fantasy-golf-app-development-company",
+      "fantasy-hockey-app-development",
+    ],
+  },
+];
+
+const HIRE_GROUPS: Array<{ group: string; slugs: string[] }> = [
+  {
+    group: "Mobile",
+    slugs: [
+      "hire-mobile-app-developer",
+      "hire-iphone-app-developer",
+      "hire-android-app-developer",
+      "hire-flutter-developer",
+      "hire-ionic-developer",
+      "hire-hybrid-app-developer",
+      "hire-xamarin-developer",
+      "hire-app-developers",
+    ],
+  },
+  {
+    group: "Web & Backend",
+    slugs: ["hire-software-developer", "hire-django-developer", "hire-cakephp-developer", "hire-saas-developers"],
+  },
+  {
+    group: "Emerging Tech",
+    slugs: ["hire-ai-developers", "hire-blockchain-developers"],
+  },
+  {
+    group: "Engagement Models",
+    slugs: ["hire-developers", "hire-offshore-developers"],
+  },
+];
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<MegaKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSection, setMobileSection] = useState<string | null>(null);
+  const [mobileSection, setMobileSection] = useState<MegaKey | null>(null);
   const [, navigate] = useLocation();
 
   useEffect(() => {
@@ -84,8 +227,6 @@ export function Navbar() {
     setMobileSection(null);
   };
 
-  // Build grouped industry list, with any uncategorised industries placed in
-  // a final "Other industries" group so nothing is hidden from the menu.
   const groupedIndustrySlugs = new Set(INDUSTRY_GROUPS.flatMap((g) => g.slugs));
   const industryLookup = new Map(INDUSTRIES.map((i) => [i.slug, i]));
   const otherIndustries = INDUSTRIES.filter((i) => !groupedIndustrySlugs.has(i.slug));
@@ -95,6 +236,28 @@ export function Navbar() {
       items: g.slugs.map((s) => industryLookup.get(s)).filter((x): x is NonNullable<typeof x> => Boolean(x)),
     })),
     ...(otherIndustries.length ? [{ group: "Other industries", items: otherIndustries }] : []),
+  ];
+
+  const trendingLookup = new Map(TRENDING_SOLUTIONS.map((i) => [i.slug, i]));
+  const groupedTrendingSlugs = new Set(TRENDING_GROUPS.flatMap((g) => g.slugs));
+  const otherTrending = TRENDING_SOLUTIONS.filter((i) => !groupedTrendingSlugs.has(i.slug));
+  const trendingColumns = [
+    ...TRENDING_GROUPS.map((g) => ({
+      group: g.group,
+      items: g.slugs.map((s) => trendingLookup.get(s)).filter((x): x is NonNullable<typeof x> => Boolean(x)),
+    })),
+    ...(otherTrending.length ? [{ group: "More solutions", items: otherTrending }] : []),
+  ];
+
+  const hireLookup = new Map(HIRE_DEVELOPERS.map((i) => [i.slug, i]));
+  const groupedHireSlugs = new Set(HIRE_GROUPS.flatMap((g) => g.slugs));
+  const otherHire = HIRE_DEVELOPERS.filter((i) => !groupedHireSlugs.has(i.slug));
+  const hireColumns = [
+    ...HIRE_GROUPS.map((g) => ({
+      group: g.group,
+      items: g.slugs.map((s) => hireLookup.get(s)).filter((x): x is NonNullable<typeof x> => Boolean(x)),
+    })),
+    ...(otherHire.length ? [{ group: "Other roles", items: otherHire }] : []),
   ];
 
   return (
@@ -107,7 +270,7 @@ export function Navbar() {
       )}
       onMouseLeave={close}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 lg:h-20 lg:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:h-20 lg:px-6">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
           <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-400 text-base font-bold text-white shadow-lg shadow-fuchsia-500/30">
             <span className="absolute inset-0 -z-10 animate-pulse bg-gradient-to-tr from-cyan-400/40 to-fuchsia-500/40 blur-md" />
@@ -129,7 +292,7 @@ export function Navbar() {
             >
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
+                className="flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
                 onClick={close}
               >
                 {item.label}
@@ -139,7 +302,7 @@ export function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:shadow-xl hover:shadow-fuchsia-500/40"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:shadow-xl hover:shadow-fuchsia-500/40"
           >
             <Sparkles className="h-4 w-4" />
             Get Quote
@@ -184,52 +347,6 @@ export function Navbar() {
                       </ul>
                     </div>
                   ))}
-                  <div>
-                    <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-orange-600">Trending Solutions</h4>
-                    <ul className="space-y-1.5">
-                      {TRENDING_SOLUTIONS.slice(0, 8).map((it) => (
-                        <li key={it.slug}>
-                          <button
-                            onClick={() => go(`/trending-solutions/${it.slug}`)}
-                            className="text-left text-sm text-slate-700 hover:text-orange-600 dark:text-slate-300"
-                          >
-                            {it.name}
-                          </button>
-                        </li>
-                      ))}
-                      <li>
-                        <button
-                          onClick={() => go("/trending-solutions")}
-                          className="text-left text-sm font-semibold text-orange-600"
-                        >
-                          View all trending →
-                        </button>
-                      </li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-fuchsia-600">Hire Developers</h4>
-                    <ul className="space-y-1.5">
-                      {HIRE_DEVELOPERS.slice(0, 8).map((it) => (
-                        <li key={it.slug}>
-                          <button
-                            onClick={() => go(`/hire/${it.slug}`)}
-                            className="text-left text-sm text-slate-700 hover:text-fuchsia-600 dark:text-slate-300"
-                          >
-                            {it.name}
-                          </button>
-                        </li>
-                      ))}
-                      <li>
-                        <button
-                          onClick={() => go("/hire-developers")}
-                          className="text-left text-sm font-semibold text-fuchsia-600"
-                        >
-                          View all hiring →
-                        </button>
-                      </li>
-                    </ul>
-                  </div>
                 </div>
               </div>
             )}
@@ -252,6 +369,68 @@ export function Navbar() {
                     </ul>
                   </div>
                 ))}
+              </div>
+            )}
+            {open === "trending" && (
+              <div className="mx-auto max-w-7xl px-6 py-10">
+                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+                  {trendingColumns.map((col) => (
+                    <div key={col.group}>
+                      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-orange-600">{col.group}</h4>
+                      <ul className="space-y-1.5">
+                        {col.items.map((it) => (
+                          <li key={it.slug}>
+                            <button
+                              onClick={() => go(`/trending-solutions/${it.slug}`)}
+                              className="text-left text-sm text-slate-700 hover:text-orange-600 dark:text-slate-300"
+                            >
+                              {it.name}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 text-right">
+                  <button
+                    onClick={() => go("/trending-solutions")}
+                    className="text-sm font-semibold text-orange-600 hover:text-orange-700"
+                  >
+                    View all {TRENDING_SOLUTIONS.length} trending solutions →
+                  </button>
+                </div>
+              </div>
+            )}
+            {open === "hire" && (
+              <div className="mx-auto max-w-7xl px-6 py-10">
+                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+                  {hireColumns.map((col) => (
+                    <div key={col.group}>
+                      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-fuchsia-600">{col.group}</h4>
+                      <ul className="space-y-1.5">
+                        {col.items.map((it) => (
+                          <li key={it.slug}>
+                            <button
+                              onClick={() => go(`/hire/${it.slug}`)}
+                              className="text-left text-sm text-slate-700 hover:text-fuchsia-600 dark:text-slate-300"
+                            >
+                              {it.name}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 text-right">
+                  <button
+                    onClick={() => go("/hire-developers")}
+                    className="text-sm font-semibold text-fuchsia-600 hover:text-fuchsia-700"
+                  >
+                    View all hiring options →
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>
@@ -295,66 +474,23 @@ export function Navbar() {
                               >
                                 View all →
                               </button>
-                              {it.mega === "services" && (
-                                <>
-                                  {SERVICE_GROUPS.map((g) => (
-                                    <div key={g.group} className="mt-2">
-                                      <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                        {g.group}
-                                      </div>
-                                      {g.items.map((s) => (
-                                        <button
-                                          key={s.slug}
-                                          onClick={() => go(`/services/${s.slug}`)}
-                                          className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
-                                        >
-                                          {s.name}
-                                        </button>
-                                      ))}
+                              {it.mega === "services" &&
+                                SERVICE_GROUPS.map((g) => (
+                                  <div key={g.group} className="mt-2">
+                                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                      {g.group}
                                     </div>
-                                  ))}
-                                  <div className="mt-2">
-                                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-orange-600">
-                                      Trending Solutions
-                                    </div>
-                                    {TRENDING_SOLUTIONS.slice(0, 8).map((s) => (
+                                    {g.items.map((s) => (
                                       <button
                                         key={s.slug}
-                                        onClick={() => go(`/trending-solutions/${s.slug}`)}
+                                        onClick={() => go(`/services/${s.slug}`)}
                                         className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
                                       >
                                         {s.name}
                                       </button>
                                     ))}
-                                    <button
-                                      onClick={() => go("/trending-solutions")}
-                                      className="block w-full py-1.5 text-left text-sm font-semibold text-orange-600"
-                                    >
-                                      View all trending →
-                                    </button>
                                   </div>
-                                  <div className="mt-2">
-                                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-600">
-                                      Hire Developers
-                                    </div>
-                                    {HIRE_DEVELOPERS.slice(0, 8).map((s) => (
-                                      <button
-                                        key={s.slug}
-                                        onClick={() => go(`/hire/${s.slug}`)}
-                                        className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
-                                      >
-                                        {s.name}
-                                      </button>
-                                    ))}
-                                    <button
-                                      onClick={() => go("/hire-developers")}
-                                      className="block w-full py-1.5 text-left text-sm font-semibold text-fuchsia-600"
-                                    >
-                                      View all hiring →
-                                    </button>
-                                  </div>
-                                </>
-                              )}
+                                ))}
                               {it.mega === "industries" &&
                                 industryColumns.map((col) => (
                                   <div key={col.group} className="mt-2">
@@ -365,6 +501,40 @@ export function Navbar() {
                                       <button
                                         key={s.slug}
                                         onClick={() => go(`/industries/${s.slug}`)}
+                                        className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
+                                      >
+                                        {s.name}
+                                      </button>
+                                    ))}
+                                  </div>
+                                ))}
+                              {it.mega === "trending" &&
+                                trendingColumns.map((col) => (
+                                  <div key={col.group} className="mt-2">
+                                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                                      {col.group}
+                                    </div>
+                                    {col.items.map((s) => (
+                                      <button
+                                        key={s.slug}
+                                        onClick={() => go(`/trending-solutions/${s.slug}`)}
+                                        className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
+                                      >
+                                        {s.name}
+                                      </button>
+                                    ))}
+                                  </div>
+                                ))}
+                              {it.mega === "hire" &&
+                                hireColumns.map((col) => (
+                                  <div key={col.group} className="mt-2">
+                                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-600">
+                                      {col.group}
+                                    </div>
+                                    {col.items.map((s) => (
+                                      <button
+                                        key={s.slug}
+                                        onClick={() => go(`/hire/${s.slug}`)}
                                         className="block w-full py-1.5 text-left text-sm text-slate-700 dark:text-slate-300"
                                       >
                                         {s.name}

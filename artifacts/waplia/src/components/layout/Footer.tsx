@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
-import { COMPANY } from "@/data/companyInfo";
+import { COMPANY, OFFICES } from "@/data/companyInfo";
 
 const CORE_SERVICES = [
   { slug: "web-development-services", name: "Web Development" },
@@ -138,9 +138,26 @@ export function Footer() {
               <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
               <li><Link href="/hire-developers" className="hover:text-white">Hire Developers</Link></li>
               <li><Link href="/trending-solutions" className="hover:text-white">Trending Solutions</Link></li>
+              <li><Link href="/career" className="hover:text-white">Career</Link></li>
               <li><Link href="/contact" className="hover:text-white">Contact Us</Link></li>
               <li><a href="/sitemap.xml" className="hover:text-white">Sitemap</a></li>
             </ul>
+          </div>
+        </div>
+
+        {/* Global offices row */}
+        <div className="mt-12 border-t border-slate-800 pt-8">
+          <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Global Offices</h4>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {OFFICES.map((o) => (
+              <div key={o.key} className="text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-white">{o.city}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-cyan-400">{o.type}</span>
+                </div>
+                <p className="mt-1 leading-snug text-slate-400">{o.full}</p>
+              </div>
+            ))}
           </div>
         </div>
 

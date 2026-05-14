@@ -40,11 +40,15 @@ export function ContactQuoteForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   function buildMailto(d: FormData) {
-    const subject = encodeURIComponent(`Project enquiry — ${d.get("name") || "(no name)"}`);
+    const subjectField = String(d.get("subject") || "").trim();
+    const subject = encodeURIComponent(
+      subjectField || `Project enquiry — ${d.get("name") || "(no name)"}`,
+    );
     const body = encodeURIComponent(
       `Name: ${d.get("name") || ""}\nEmail: ${d.get("email") || ""}\nPhone: ${d.get("phone") || ""}\n` +
-        `Company: ${d.get("company") || ""}\nService: ${d.get("service") || ""}\nBudget: ${d.get("budget") || ""}\n\n` +
-        `${d.get("message") || ""}`,
+        `Company: ${d.get("company") || ""}\nWebsite: ${d.get("website") || ""}\n` +
+        `Service: ${d.get("service") || ""}\nBudget: ${d.get("budget") || ""}\n` +
+        `Subject: ${subjectField || "(none)"}\n\n${d.get("message") || ""}`,
     );
     return `mailto:${COMPANY.email}?subject=${subject}&body=${body}`;
   }
@@ -179,6 +183,15 @@ export function ContactQuoteForm({
           error={errors.phone}
         />
         <Field uid={uid} label="Company" name="company" inputCls={inputCls} labelCls={labelCls} />
+        <Field
+          uid={uid}
+          label="Website link"
+          name="website"
+          type="url"
+          inputCls={inputCls}
+          labelCls={labelCls}
+        />
+        <Field uid={uid} label="Subject" name="subject" inputCls={inputCls} labelCls={labelCls} />
         <div>
           <label htmlFor={`${uid}-service`} className={labelCls}>
             Service interested in
@@ -277,6 +290,11 @@ export function ContactQuoteForm({
 
       <p className={`mt-3 text-xs ${variant === "panel" ? "text-white/60" : "text-slate-500 dark:text-slate-400"}`}>
         We typically respond within one business day. Submissions are sent to {COMPANY.email}.
+      </p>
+      <p className={`mt-2 text-xs ${variant === "panel" ? "text-white/60" : "text-slate-500 dark:text-slate-400"}`}>
+        Your information is kept private and is never shared with third parties. By submitting this form
+        you agree to our{" "}
+        <a href="/privacy-policy" className="underline hover:text-cyan-500">privacy policy</a>.
       </p>
     </motion.form>
   );
