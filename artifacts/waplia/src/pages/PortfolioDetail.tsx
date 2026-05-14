@@ -18,7 +18,7 @@ export default function PortfolioDetail() {
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Portfolio" />
+      <ImportedPageBody page={page} kicker="Portfolio" kickerHref="/portfolio" />
     </>
   );
 }

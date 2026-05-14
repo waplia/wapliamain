@@ -30,7 +30,7 @@ export default function BlogPost() {
           author: { "@type": "Organization", name: "Waplia Digital Solutions" },
         }}
       />
-      <ImportedPageBody page={page} kicker="Blog" ctaLabel="Discuss your project" />
+      <ImportedPageBody page={page} kicker="Blog" kickerHref="/blog" ctaLabel="Discuss your project" />
     </>
   );
 }

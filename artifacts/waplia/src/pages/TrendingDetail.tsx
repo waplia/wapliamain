@@ -18,7 +18,7 @@ export default function TrendingDetail() {
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Trending Solutions" />
+      <ImportedPageBody page={page} kicker="Trending Solutions" kickerHref="/trending-solutions" />
     </>
   );
 }

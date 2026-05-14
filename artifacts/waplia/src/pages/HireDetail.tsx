@@ -18,7 +18,7 @@ export default function HireDetail() {
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Hire Developers" ctaLabel="Hire developers" />
+      <ImportedPageBody page={page} kicker="Hire Developers" kickerHref="/hire-developers" ctaLabel="Hire developers" />
     </>
   );
 }

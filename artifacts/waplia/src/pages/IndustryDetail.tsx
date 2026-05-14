@@ -18,7 +18,7 @@ export default function IndustryDetail() {
   return (
     <>
       <SEO title={item.name} description={page.description} image={page.hero} />
-      <ImportedPageBody page={page} kicker="Industries" />
+      <ImportedPageBody page={page} kicker="Industries" kickerHref="/industries" />
     </>
   );
 }

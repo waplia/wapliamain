@@ -1,19 +1,51 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { Helmet } from "react-helmet-async";
 import type { ImportedPage } from "@/lib/importedContent";
 import { COMPANY } from "@/data/companyInfo";
 
 interface Props {
   page: ImportedPage;
   kicker?: string;
+  kickerHref?: string;
   ctaLabel?: string;
 }
 
-export function ImportedPageBody({ page, kicker, ctaLabel = "Discuss your project" }: Props) {
+const SITE = "https://waplia.com";
+
+export function ImportedPageBody({ page, kicker, kickerHref, ctaLabel = "Discuss your project" }: Props) {
   const headline = page.h1 || page.title;
+  const path = typeof window !== "undefined" ? window.location.pathname : "/";
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      ...(kicker
+        ? [{ "@type": "ListItem", position: 2, name: kicker, item: `${SITE}${kickerHref ?? path.split("/").slice(0, 2).join("/")}` }]
+        : []),
+      { "@type": "ListItem", position: kicker ? 3 : 2, name: headline, item: `${SITE}${path}` },
+    ],
+  };
+  const faqLd =
+    page.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: page.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }
+      : null;
 
   return (
     <>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+        {faqLd && <script type="application/ld+json">{JSON.stringify(faqLd)}</script>}
+      </Helmet>
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 py-24 text-white">
         <div className="absolute inset-0 -z-0 opacity-30">
           <div className="absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/30 blur-3xl" />

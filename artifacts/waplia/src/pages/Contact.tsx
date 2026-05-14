@@ -2,27 +2,47 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { COMPANY } from "@/data/companyInfo";
+import { useImportedPage } from "@/lib/importedContent";
 
 export default function Contact() {
+  const { page } = useImportedPage("static", "contact");
+  const headline = page?.h1 || "Contact";
+  const intro = page?.intro?.[0] || "";
+
   return (
     <>
       <SEO
         title="Contact"
-        description={`Get in touch with Waplia Digital Solutions. Call ${COMPANY.phones[0]} or email ${COMPANY.email}. Office in ${COMPANY.address.city}, India — serving ${COMPANY.countriesServed}+ countries.`}
+        description={
+          page?.description ||
+          `Get in touch with Waplia Digital Solutions. Call ${COMPANY.phones[0]} or email ${COMPANY.email}.`
+        }
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Contact Waplia Digital Solutions",
+          mainEntity: {
+            "@type": "Organization",
+            name: COMPANY.legalName,
+            email: COMPANY.email,
+            telephone: COMPANY.phones,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: COMPANY.address.line1,
+              addressLocality: COMPANY.address.city,
+              addressRegion: COMPANY.address.state,
+              postalCode: COMPANY.address.postal,
+              addressCountry: COMPANY.address.country,
+            },
+          },
         }}
       />
       <section className="bg-gradient-to-br from-slate-950 via-cyan-950 to-indigo-950 py-24 text-white">
         <div className="mx-auto max-w-5xl px-6 text-center">
           <h1 className="bg-gradient-to-br from-white to-cyan-200 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
-            Let's build something exceptional
+            {headline}
           </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">
-            Get in touch with our expert team to discuss your ideas and turn them into powerful digital solutions.
-          </p>
+          {intro && <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">{intro}</p>}
         </div>
       </section>
 
@@ -30,10 +50,11 @@ export default function Contact() {
         <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Contact information</h2>
-            <p className="text-slate-600 dark:text-slate-400">
-              Have an idea or project in mind? We'd love to hear from you. Connect with us today and start your journey
-              with our growing team across {COMPANY.regions.join(", ")}.
-            </p>
+            {page?.sections?.[0]?.paragraphs?.map((p, i) => (
+              <p key={i} className="text-slate-600 dark:text-slate-400">
+                {p}
+              </p>
+            ))}
             <div className="space-y-4">
               <ContactRow icon={<MapPin />} label="Office">
                 {COMPANY.address.full}

@@ -29,7 +29,7 @@ export default function ServiceDetail() {
           provider: { "@type": "Organization", name: "Waplia Digital Solutions" },
         }}
       />
-      <ImportedPageBody page={page} kicker="Services" />
+      <ImportedPageBody page={page} kicker="Services" kickerHref="/services" />
     </>
   );
 }
