@@ -85,7 +85,7 @@ function buildList(kind: string) {
           action={
             <div className="flex gap-2">
               <button onClick={reseed} disabled={reseeding} className={btnGhost}>{reseeding ? "Re-seeding…" : "Re-import from JSON"}</button>
-              <Link href={`/admin/cms/${kind}/new`} className={btnPrimary}>+ New</Link>
+              <Link href={`/khandelwalservicemain/cms/${kind}/new`} className={btnPrimary}>+ New</Link>
             </div>
           }
         />
@@ -105,7 +105,7 @@ function buildList(kind: string) {
             <tbody>
               {filtered.map((b) => (
                 <tr key={b.id} className="border-t border-slate-800 hover:bg-slate-800/40">
-                  <td className="px-4 py-2"><Link href={`/admin/cms/${kind}/${b.id}`} className="text-cyan-300 hover:underline">{b.title}</Link></td>
+                  <td className="px-4 py-2"><Link href={`/khandelwalservicemain/cms/${kind}/${b.id}`} className="text-cyan-300 hover:underline">{b.title}</Link></td>
                   <td className="px-4 py-2 text-slate-400 text-xs font-mono">{b.slug}</td>
                   <td className="px-4 py-2 text-slate-400 text-xs">{b.source}</td>
                   <td className="px-4 py-2"><span className={`px-2 py-0.5 rounded text-xs ${b.isPublished ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{b.isPublished ? "Published" : "Draft"}</span></td>
@@ -133,7 +133,7 @@ const emptyPage: Partial<CmsPage> = {
 
 function buildEditor(kind: string) {
   return function CmsEdit() {
-    const [, params] = useRoute<{ id: string }>(`/admin/cms/${kind}/:id`);
+    const [, params] = useRoute<{ id: string }>(`/khandelwalservicemain/cms/${kind}/:id`);
     const [, navigate] = useLocation();
     const meta = KIND_LABEL[kind];
     const isNew = params?.id === "new";
@@ -176,7 +176,7 @@ function buildEditor(kind: string) {
         if (isNew) {
           const r = await api.post<{ page: CmsPage; previewToken?: string }>(`/admin/cms/${kind}`, payload);
           if (r.previewToken) setPreviewToken(r.previewToken);
-          navigate(`/admin/cms/${kind}/${r.page.id}`);
+          navigate(`/khandelwalservicemain/cms/${kind}/${r.page.id}`);
         } else {
           const r = await api.patch<{ page: CmsPage; previewToken?: string }>(`/admin/cms/${kind}/${params?.id}`, payload);
           if (r.previewToken) setPreviewToken(r.previewToken);
@@ -189,7 +189,7 @@ function buildEditor(kind: string) {
     async function del() {
       if (!confirm(`Delete this ${meta.single.toLowerCase()}?`)) return;
       await api.del(`/admin/cms/${kind}/${params?.id}`);
-      navigate(`/admin/cms/${kind}`);
+      navigate(`/khandelwalservicemain/cms/${kind}`);
     }
 
     return (
@@ -207,7 +207,7 @@ function buildEditor(kind: string) {
                   title={!p.isPublished && previewToken ? "Draft preview link (token expires in 30 min)" : "Open public page"}
                 >↗ Preview</a>
               )}
-              <Link href={`/admin/cms/${kind}`} className={btnGhost}>Cancel</Link>
+              <Link href={`/khandelwalservicemain/cms/${kind}`} className={btnGhost}>Cancel</Link>
               {!isNew && <button onClick={del} className={btnDanger}>Delete</button>}
               <button onClick={save} disabled={saving} className={btnPrimary}>{saving ? "Saving…" : "Save"}</button>
             </div>

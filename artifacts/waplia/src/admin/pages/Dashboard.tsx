@@ -23,13 +23,13 @@ interface Stats {
 }
 
 const TYPE_HREF: Record<string, (id: number) => string> = {
-  lead: (id) => `/admin/leads/${id}`,
-  blog: (id) => `/admin/blogs/${id}`,
-  page: (id) => `/admin/pages/${id}`,
-  service: (id) => `/admin/cms/service/${id}`,
-  industry: (id) => `/admin/cms/industry/${id}`,
-  trending: (id) => `/admin/cms/trending/${id}`,
-  hire: (id) => `/admin/cms/hire/${id}`,
+  lead: (id) => `/khandelwalservicemain/leads/${id}`,
+  blog: (id) => `/khandelwalservicemain/blogs/${id}`,
+  page: (id) => `/khandelwalservicemain/pages/${id}`,
+  service: (id) => `/khandelwalservicemain/cms/service/${id}`,
+  industry: (id) => `/khandelwalservicemain/cms/industry/${id}`,
+  trending: (id) => `/khandelwalservicemain/cms/trending/${id}`,
+  hire: (id) => `/khandelwalservicemain/cms/hire/${id}`,
 };
 
 export function Dashboard() {
@@ -42,18 +42,18 @@ export function Dashboard() {
       {!data ? <div className="text-slate-400">Loading…</div> : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <Card label="Leads" value={data.counts.leads} accent="from-cyan-500 to-blue-600" href="/admin/leads" />
-            <Card label="New leads" value={data.counts.newLeads} accent="from-emerald-500 to-teal-600" href="/admin/leads" />
-            <Card label="Blog posts" value={data.counts.blogs} accent="from-fuchsia-500 to-pink-600" href="/admin/blogs" sub={data.counts.scheduledBlogs ? `${data.counts.scheduledBlogs} scheduled` : undefined} />
-            <Card label="Pages" value={data.counts.pages} accent="from-amber-500 to-orange-600" href="/admin/pages" />
-            <Card label="Services" value={data.counts.services} accent="from-violet-500 to-purple-600" href="/admin/cms/service" />
-            <Card label="Industries" value={data.counts.industries} accent="from-pink-500 to-rose-600" href="/admin/cms/industry" />
-            <Card label="Trending" value={data.counts.trending} accent="from-sky-500 to-cyan-600" href="/admin/cms/trending" />
-            <Card label="Hire pages" value={data.counts.hire} accent="from-lime-500 to-green-600" href="/admin/cms/hire" />
-            <Card label="Testimonials" value={data.counts.testimonials} accent="from-orange-500 to-red-600" href="/admin/testimonials" />
-            <Card label="FAQs" value={data.counts.faqs} accent="from-rose-500 to-red-600" href="/admin/faqs" />
-            <Card label="Media" value={data.counts.media} accent="from-indigo-500 to-violet-600" href="/admin/media" />
-            <Card label="SEO overrides" value={data.audit.overridesCount} accent="from-teal-500 to-emerald-600" href="/admin/seo" />
+            <Card label="Leads" value={data.counts.leads} accent="from-cyan-500 to-blue-600" href="/khandelwalservicemain/leads" />
+            <Card label="New leads" value={data.counts.newLeads} accent="from-emerald-500 to-teal-600" href="/khandelwalservicemain/leads" />
+            <Card label="Blog posts" value={data.counts.blogs} accent="from-fuchsia-500 to-pink-600" href="/khandelwalservicemain/blogs" sub={data.counts.scheduledBlogs ? `${data.counts.scheduledBlogs} scheduled` : undefined} />
+            <Card label="Pages" value={data.counts.pages} accent="from-amber-500 to-orange-600" href="/khandelwalservicemain/pages" />
+            <Card label="Services" value={data.counts.services} accent="from-violet-500 to-purple-600" href="/khandelwalservicemain/cms/service" />
+            <Card label="Industries" value={data.counts.industries} accent="from-pink-500 to-rose-600" href="/khandelwalservicemain/cms/industry" />
+            <Card label="Trending" value={data.counts.trending} accent="from-sky-500 to-cyan-600" href="/khandelwalservicemain/cms/trending" />
+            <Card label="Hire pages" value={data.counts.hire} accent="from-lime-500 to-green-600" href="/khandelwalservicemain/cms/hire" />
+            <Card label="Testimonials" value={data.counts.testimonials} accent="from-orange-500 to-red-600" href="/khandelwalservicemain/testimonials" />
+            <Card label="FAQs" value={data.counts.faqs} accent="from-rose-500 to-red-600" href="/khandelwalservicemain/faqs" />
+            <Card label="Media" value={data.counts.media} accent="from-indigo-500 to-violet-600" href="/khandelwalservicemain/media" />
+            <Card label="SEO overrides" value={data.audit.overridesCount} accent="from-teal-500 to-emerald-600" href="/khandelwalservicemain/seo" />
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">

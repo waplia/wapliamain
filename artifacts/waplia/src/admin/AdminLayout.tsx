@@ -9,45 +9,45 @@ const NAV: NavGroup[] = [
   {
     group: "Overview",
     items: [
-      { href: "/admin", label: "Dashboard" },
-      { href: "/admin/leads", label: "Leads" },
+      { href: "/khandelwalservicemain", label: "Dashboard" },
+      { href: "/khandelwalservicemain/leads", label: "Leads" },
     ],
   },
   {
     group: "Content",
     items: [
-      { href: "/admin/blogs", label: "Blog posts" },
-      { href: "/admin/blog-taxonomy", label: "Blog categories & tags" },
-      { href: "/admin/pages", label: "Static pages" },
-      { href: "/admin/cms/service", label: "Services" },
-      { href: "/admin/cms/industry", label: "Industries" },
-      { href: "/admin/cms/trending", label: "Trending solutions" },
-      { href: "/admin/cms/hire", label: "Hire developers" },
+      { href: "/khandelwalservicemain/blogs", label: "Blog posts" },
+      { href: "/khandelwalservicemain/blog-taxonomy", label: "Blog categories & tags" },
+      { href: "/khandelwalservicemain/pages", label: "Static pages" },
+      { href: "/khandelwalservicemain/cms/service", label: "Services" },
+      { href: "/khandelwalservicemain/cms/industry", label: "Industries" },
+      { href: "/khandelwalservicemain/cms/trending", label: "Trending solutions" },
+      { href: "/khandelwalservicemain/cms/hire", label: "Hire developers" },
     ],
   },
   {
     group: "Site chrome",
     items: [
-      { href: "/admin/menus", label: "Navigation menus" },
-      { href: "/admin/contact", label: "Contact info" },
-      { href: "/admin/footer", label: "Footer" },
-      { href: "/admin/testimonials", label: "Testimonials" },
-      { href: "/admin/faqs", label: "FAQs" },
-      { href: "/admin/media", label: "Media" },
+      { href: "/khandelwalservicemain/menus", label: "Navigation menus" },
+      { href: "/khandelwalservicemain/contact", label: "Contact info" },
+      { href: "/khandelwalservicemain/footer", label: "Footer" },
+      { href: "/khandelwalservicemain/testimonials", label: "Testimonials" },
+      { href: "/khandelwalservicemain/faqs", label: "FAQs" },
+      { href: "/khandelwalservicemain/media", label: "Media" },
     ],
   },
   {
     group: "SEO & integrations",
     items: [
-      { href: "/admin/seo", label: "SEO overrides" },
-      { href: "/admin/crm", label: "CRM webhook" },
-      { href: "/admin/settings", label: "Site settings" },
+      { href: "/khandelwalservicemain/seo", label: "SEO overrides" },
+      { href: "/khandelwalservicemain/crm", label: "CRM webhook" },
+      { href: "/khandelwalservicemain/settings", label: "Site settings" },
     ],
   },
   {
     group: "System",
     items: [
-      { href: "/admin/users", label: "Admin users" },
+      { href: "/khandelwalservicemain/users", label: "Admin users" },
     ],
   },
 ];
@@ -60,14 +60,14 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex">
       <aside className="w-64 shrink-0 border-r border-slate-800 bg-slate-900/60 p-4 flex flex-col">
         <div className="px-2 py-3">
-          <Link href="/admin" className="text-lg font-bold text-white">Waplia Admin</Link>
+          <Link href="/khandelwalservicemain" className="text-lg font-bold text-white">Waplia Admin</Link>
         </div>
         <nav className="mt-2 flex-1 overflow-y-auto">
           {NAV.map((grp) => (
             <div key={grp.group} className="mb-3">
               <div className="px-3 mb-1 text-[10px] uppercase tracking-widest text-slate-500 font-semibold">{grp.group}</div>
               {grp.items.map((item) => {
-                const active = location === item.href || (item.href !== "/admin" && location.startsWith(item.href));
+                const active = location === item.href || (item.href !== "/khandelwalservicemain" && location.startsWith(item.href));
                 return (
                   <Link
                     key={item.href}

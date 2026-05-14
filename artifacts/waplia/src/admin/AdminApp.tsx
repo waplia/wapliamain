@@ -18,32 +18,32 @@ function Routes() {
   if (!user) return <AdminLogin />;
   return (
     <Switch>
-      <Route path="/admin" component={Dashboard} />
-      <Route path="/admin/leads" component={LeadsList} />
-      <Route path="/admin/leads/:id" component={LeadDetail} />
-      <Route path="/admin/blogs" component={BlogsList} />
-      <Route path="/admin/blogs/:id" component={BlogEditor} />
-      <Route path="/admin/blog-taxonomy" component={BlogTaxonomyPage} />
-      <Route path="/admin/pages" component={PagesList} />
-      <Route path="/admin/pages/:id" component={PageEditor} />
-      <Route path="/admin/cms/service" component={ServicesList} />
-      <Route path="/admin/cms/service/:id" component={ServiceEditor} />
-      <Route path="/admin/cms/industry" component={IndustriesList} />
-      <Route path="/admin/cms/industry/:id" component={IndustryEditor} />
-      <Route path="/admin/cms/trending" component={TrendingList} />
-      <Route path="/admin/cms/trending/:id" component={TrendingEditor} />
-      <Route path="/admin/cms/hire" component={HireList} />
-      <Route path="/admin/cms/hire/:id" component={HireEditor} />
-      <Route path="/admin/seo" component={SeoPage} />
-      <Route path="/admin/menus" component={MenusPage} />
-      <Route path="/admin/testimonials" component={TestimonialsPage} />
-      <Route path="/admin/faqs" component={FaqsPage} />
-      <Route path="/admin/media" component={MediaPage} />
-      <Route path="/admin/contact" component={ContactInfoPage} />
-      <Route path="/admin/footer" component={FooterPage} />
-      <Route path="/admin/crm" component={CrmPage} />
-      <Route path="/admin/settings" component={SettingsPage} />
-      <Route path="/admin/users" component={UsersPage} />
+      <Route path="/khandelwalservicemain" component={Dashboard} />
+      <Route path="/khandelwalservicemain/leads" component={LeadsList} />
+      <Route path="/khandelwalservicemain/leads/:id" component={LeadDetail} />
+      <Route path="/khandelwalservicemain/blogs" component={BlogsList} />
+      <Route path="/khandelwalservicemain/blogs/:id" component={BlogEditor} />
+      <Route path="/khandelwalservicemain/blog-taxonomy" component={BlogTaxonomyPage} />
+      <Route path="/khandelwalservicemain/pages" component={PagesList} />
+      <Route path="/khandelwalservicemain/pages/:id" component={PageEditor} />
+      <Route path="/khandelwalservicemain/cms/service" component={ServicesList} />
+      <Route path="/khandelwalservicemain/cms/service/:id" component={ServiceEditor} />
+      <Route path="/khandelwalservicemain/cms/industry" component={IndustriesList} />
+      <Route path="/khandelwalservicemain/cms/industry/:id" component={IndustryEditor} />
+      <Route path="/khandelwalservicemain/cms/trending" component={TrendingList} />
+      <Route path="/khandelwalservicemain/cms/trending/:id" component={TrendingEditor} />
+      <Route path="/khandelwalservicemain/cms/hire" component={HireList} />
+      <Route path="/khandelwalservicemain/cms/hire/:id" component={HireEditor} />
+      <Route path="/khandelwalservicemain/seo" component={SeoPage} />
+      <Route path="/khandelwalservicemain/menus" component={MenusPage} />
+      <Route path="/khandelwalservicemain/testimonials" component={TestimonialsPage} />
+      <Route path="/khandelwalservicemain/faqs" component={FaqsPage} />
+      <Route path="/khandelwalservicemain/media" component={MediaPage} />
+      <Route path="/khandelwalservicemain/contact" component={ContactInfoPage} />
+      <Route path="/khandelwalservicemain/footer" component={FooterPage} />
+      <Route path="/khandelwalservicemain/crm" component={CrmPage} />
+      <Route path="/khandelwalservicemain/settings" component={SettingsPage} />
+      <Route path="/khandelwalservicemain/users" component={UsersPage} />
       <Route>
         <div className="min-h-screen bg-slate-950 text-slate-400 flex items-center justify-center">Page not found</div>
       </Route>

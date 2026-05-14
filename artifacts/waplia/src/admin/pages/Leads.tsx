@@ -74,7 +74,7 @@ export function LeadsList() {
               <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No leads yet.</td></tr>
             ) : leads.map((l) => (
               <tr key={l.id} className="border-t border-slate-800 hover:bg-slate-800/40">
-                <td className="px-4 py-2"><Link href={`/admin/leads/${l.id}`} className="text-cyan-300 hover:underline">{l.name}</Link></td>
+                <td className="px-4 py-2"><Link href={`/khandelwalservicemain/leads/${l.id}`} className="text-cyan-300 hover:underline">{l.name}</Link></td>
                 <td className="px-4 py-2 text-slate-300">{l.email}</td>
                 <td className="px-4 py-2 text-slate-300 truncate max-w-xs">{l.subject || "—"}</td>
                 <td className="px-4 py-2 text-slate-400">{l.service || "—"}</td>
@@ -91,7 +91,7 @@ export function LeadsList() {
 }
 
 export function LeadDetail() {
-  const [, params] = useRoute<{ id: string }>("/admin/leads/:id");
+  const [, params] = useRoute<{ id: string }>("/khandelwalservicemain/leads/:id");
   const id = Number(params?.id);
   const [data, setData] = useState<{ lead: Lead; crmLogs: Array<{ id: number; success: boolean; statusCode: number | null; createdAt: string; errorMessage: string | null }> } | null>(null);
   const [status, setStatus] = useState("new");
@@ -117,7 +117,7 @@ export function LeadDetail() {
   async function del() {
     if (!confirm("Delete this lead?")) return;
     await api.del(`/admin/leads/${id}`);
-    window.location.href = "/admin/leads";
+    window.location.href = "/khandelwalservicemain/leads";
   }
 
   if (!data) return <AdminLayout><div className="text-slate-400">Loading…</div></AdminLayout>;
@@ -125,7 +125,7 @@ export function LeadDetail() {
   return (
     <AdminLayout>
       <PageHeader title={`Lead #${l.id}`} action={
-        <Link href="/admin/leads" className={btnGhost}>← Back</Link>
+        <Link href="/khandelwalservicemain/leads" className={btnGhost}>← Back</Link>
       } />
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">

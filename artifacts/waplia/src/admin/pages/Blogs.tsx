@@ -43,7 +43,7 @@ export function BlogsList() {
   const filtered = q ? items.filter((b) => (b.title + " " + b.slug + " " + (b.category || "")).toLowerCase().includes(q.toLowerCase())) : items;
   return (
     <AdminLayout>
-      <PageHeader title="Blogs" action={<Link href="/admin/blogs/new" className={btnPrimary}>+ New post</Link>} />
+      <PageHeader title="Blogs" action={<Link href="/khandelwalservicemain/blogs/new" className={btnPrimary}>+ New post</Link>} />
       <input placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} className={`${inputCls} max-w-md mb-4`} />
       <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
         <table className="w-full text-sm">
@@ -53,7 +53,7 @@ export function BlogsList() {
           <tbody>
             {filtered.map((b) => (
               <tr key={b.id} className="border-t border-slate-800 hover:bg-slate-800/40">
-                <td className="px-4 py-2"><Link href={`/admin/blogs/${b.id}`} className="text-cyan-300 hover:underline">{b.title}</Link></td>
+                <td className="px-4 py-2"><Link href={`/khandelwalservicemain/blogs/${b.id}`} className="text-cyan-300 hover:underline">{b.title}</Link></td>
                 <td className="px-4 py-2 text-slate-400 text-xs">{b.slug}</td>
                 <td className="px-4 py-2 text-slate-400">{b.category || "—"}</td>
                 <td className="px-4 py-2"><span className={`px-2 py-0.5 rounded text-xs ${b.isPublished ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{b.isPublished ? "Published" : "Draft"}</span></td>
@@ -71,7 +71,7 @@ export function BlogsList() {
 const empty: Partial<Blog> = { title: "", slug: "", excerpt: "", content: "", coverImage: "", category: "", tags: [], author: "Waplia Team", isPublished: true, scheduledAt: null, showToc: false, metaTitle: "", metaDescription: "", ogImage: "", readingMinutes: 5 };
 
 export function BlogEditor() {
-  const [, params] = useRoute<{ id: string }>("/admin/blogs/:id");
+  const [, params] = useRoute<{ id: string }>("/khandelwalservicemain/blogs/:id");
   const [, navigate] = useLocation();
   const isNew = params?.id === "new";
   const [b, setB] = useState<Partial<Blog>>(empty);
@@ -106,7 +106,7 @@ export function BlogEditor() {
       const payload = { ...b, tags, scheduledAt };
       if (isNew) {
         const { blog } = await api.post<{ blog: Blog }>("/admin/blogs", payload);
-        navigate(`/admin/blogs/${blog.id}`);
+        navigate(`/khandelwalservicemain/blogs/${blog.id}`);
       } else {
         await api.patch(`/admin/blogs/${params?.id}`, payload);
       }
@@ -118,14 +118,14 @@ export function BlogEditor() {
   async function del() {
     if (!confirm("Delete this post?")) return;
     await api.del(`/admin/blogs/${params?.id}`);
-    navigate("/admin/blogs");
+    navigate("/khandelwalservicemain/blogs");
   }
 
   return (
     <AdminLayout>
       <PageHeader title={isNew ? "New blog post" : "Edit blog post"} action={
         <div className="flex gap-2">
-          <Link href="/admin/blogs" className={btnGhost}>Cancel</Link>
+          <Link href="/khandelwalservicemain/blogs" className={btnGhost}>Cancel</Link>
           {!isNew && <button onClick={del} className={btnDanger}>Delete</button>}
           <button onClick={save} disabled={saving} className={btnPrimary}>{saving ? "Saving…" : "Save"}</button>
         </div>

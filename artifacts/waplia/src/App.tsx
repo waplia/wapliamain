@@ -87,7 +87,7 @@ function PublicRouter() {
  */
 function RootRouter() {
   const [location] = useLocation();
-  if (location === "/admin" || location.startsWith("/admin/")) {
+  if (location === "/khandelwalservicemain" || location.startsWith("/khandelwalservicemain/")) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-slate-950 text-slate-400 flex items-center justify-center">Loading admin…</div>}>
         <AdminApp />

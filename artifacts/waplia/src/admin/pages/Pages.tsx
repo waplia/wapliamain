@@ -15,14 +15,14 @@ export function PagesList() {
   useEffect(() => { api.get<{ pages: Page[] }>("/admin/pages").then((d) => setItems(d.pages)); }, []);
   return (
     <AdminLayout>
-      <PageHeader title="Pages" action={<Link href="/admin/pages/new" className={btnPrimary}>+ New page</Link>} />
+      <PageHeader title="Pages" action={<Link href="/khandelwalservicemain/pages/new" className={btnPrimary}>+ New page</Link>} />
       <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-slate-900 text-xs uppercase text-slate-400"><tr><th className="text-left px-4 py-2">Title</th><th className="text-left px-4 py-2">Slug</th><th className="text-left px-4 py-2">Status</th></tr></thead>
           <tbody>
             {items.map((p) => (
               <tr key={p.id} className="border-t border-slate-800 hover:bg-slate-800/40">
-                <td className="px-4 py-2"><Link href={`/admin/pages/${p.id}`} className="text-cyan-300 hover:underline">{p.title}</Link></td>
+                <td className="px-4 py-2"><Link href={`/khandelwalservicemain/pages/${p.id}`} className="text-cyan-300 hover:underline">{p.title}</Link></td>
                 <td className="px-4 py-2 text-slate-400 text-xs">/{p.slug}</td>
                 <td className="px-4 py-2"><span className={`px-2 py-0.5 rounded text-xs ${p.isPublished ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{p.isPublished ? "Published" : "Draft"}</span></td>
               </tr>
@@ -36,7 +36,7 @@ export function PagesList() {
 }
 
 export function PageEditor() {
-  const [, params] = useRoute<{ id: string }>("/admin/pages/:id");
+  const [, params] = useRoute<{ id: string }>("/khandelwalservicemain/pages/:id");
   const [, navigate] = useLocation();
   const isNew = params?.id === "new";
   const [p, setP] = useState<Partial<Page>>(empty);
@@ -46,16 +46,16 @@ export function PageEditor() {
   async function save() {
     setError("");
     try {
-      if (isNew) { const { page } = await api.post<{ page: Page }>("/admin/pages", p); navigate(`/admin/pages/${page.id}`); }
+      if (isNew) { const { page } = await api.post<{ page: Page }>("/admin/pages", p); navigate(`/khandelwalservicemain/pages/${page.id}`); }
       else await api.patch(`/admin/pages/${params?.id}`, p);
     } catch (e) { setError(e instanceof Error ? e.message : "Save failed"); }
   }
-  async function del() { if (!confirm("Delete this page?")) return; await api.del(`/admin/pages/${params?.id}`); navigate("/admin/pages"); }
+  async function del() { if (!confirm("Delete this page?")) return; await api.del(`/admin/pages/${params?.id}`); navigate("/khandelwalservicemain/pages"); }
   return (
     <AdminLayout>
       <PageHeader title={isNew ? "New page" : "Edit page"} action={
         <div className="flex gap-2">
-          <Link href="/admin/pages" className={btnGhost}>Cancel</Link>
+          <Link href="/khandelwalservicemain/pages" className={btnGhost}>Cancel</Link>
           {!isNew && <button onClick={del} className={btnDanger}>Delete</button>}
           <button onClick={save} className={btnPrimary}>Save</button>
         </div>
