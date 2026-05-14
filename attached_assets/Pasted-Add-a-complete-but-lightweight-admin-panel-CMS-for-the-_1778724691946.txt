@@ -1,0 +1,574 @@
+Add a complete but lightweight admin panel / CMS for the current Waplia website.
+
+IMPORTANT:
+Do NOT break the current website.
+Do NOT redesign frontend again.
+Do NOT remove existing pages.
+Keep the current website working exactly as it is, and add admin panel functionality on top of it.
+
+Goal:
+Create an admin panel where I can manage the website content, pages, blogs, SEO, contact leads, forms, footer/header content, and CRM API integration.
+
+The admin panel should not be overcomplicated, but it should be complete enough to manage this website properly.
+
+TECHNOLOGY REQUIREMENT
+
+Use the best suitable technology based on the current project stack.
+
+If the project is Next.js:
+
+* Create admin panel inside `/admin`
+* Use protected routes
+* Use database for dynamic content
+* Use server actions/API routes where suitable
+
+Database options:
+
+* PostgreSQL preferred if already available
+* MongoDB acceptable if already configured
+* SQLite acceptable for local/simple setup only
+* Use Prisma ORM if using SQL database
+
+Authentication:
+
+* Admin login required
+* Use secure authentication
+* Admin session management
+* No public access to admin pages
+
+ADMIN PANEL MODULES
+
+Create these admin sections:
+
+1. Dashboard
+   Show:
+
+* Total contact leads
+* New leads
+* Total pages
+* Total blogs
+* Recent form submissions
+* Quick actions
+* Website health summary
+* SEO missing metadata count if possible
+
+2. Leads / Contact Form Submissions
+   Create leads management system.
+
+Every contact form submission from the website should be stored in admin panel.
+
+Lead fields:
+
+* Full Name
+* Email
+* Phone / WhatsApp
+* Company Name
+* Website Link
+* Service Interested In
+* Budget Range
+* Subject
+* Message
+* Page URL where form was submitted
+* Source page
+* IP address if available
+* User agent if available
+* Date/time
+* Status: New, Contacted, Qualified, Converted, Rejected
+* Notes
+
+Admin should be able to:
+
+* View all leads
+* Search leads
+* Filter by status
+* Filter by service
+* Filter by date
+* Open lead details
+* Update status
+* Add internal notes
+* Delete spam leads
+* Export leads as CSV
+
+3. CRM API Integration
+   Add a settings page where I can connect my CRM.
+
+Admin should allow:
+
+* Enable/disable CRM forwarding
+* Add CRM webhook URL
+* Add API key/token
+* Select request method: POST
+* Select headers if needed
+* Map website lead fields to CRM fields
+* Test CRM connection
+* Send test lead
+* View last CRM sync status
+* Retry failed CRM push
+
+When a new lead is submitted:
+
+* Store lead in database first
+* Then send lead data to CRM webhook/API if enabled
+* If CRM API fails, keep lead stored and mark sync failed
+* Allow retry from admin
+
+Add CRM logs:
+
+* Lead ID
+* CRM response
+* Status: success/failed
+* Timestamp
+* Error message if failed
+
+4. Page Manager
+   Create a page management section.
+
+Admin should be able to:
+
+* View all website pages
+* Edit page title
+* Edit slug only carefully
+* Edit hero title
+* Edit hero subtitle
+* Edit page sections
+* Edit CTA text
+* Edit button text/link
+* Edit FAQs
+* Edit page image/visual if applicable
+* Enable/disable page
+* Preview page
+* Save draft
+* Publish changes
+
+Page types:
+
+* Home
+* About
+* Services
+* Individual service pages
+* Industries
+* Individual industry pages
+* Trending solution pages
+* Hire developer pages
+* Contact
+* Legal pages
+
+Important:
+Do not make a complicated page builder unless required.
+A structured content editor is enough.
+
+Use repeatable sections:
+
+* Hero
+* Rich text section
+* Feature cards
+* Benefits
+* Process steps
+* FAQ
+* CTA
+* Contact section
+* Related links
+
+5. Blog Manager
+   Create complete blog management.
+
+Admin should be able to:
+
+* Add blog post
+* Edit blog post
+* Delete blog post
+* Save draft
+* Publish/unpublish
+* Add title
+* Add slug
+* Add featured image
+* Add excerpt
+* Add main content with rich text editor / markdown editor
+* Add category
+* Add tags
+* Add author
+* Add publish date
+* Add SEO title
+* Add SEO description
+* Add OG image
+* Preview blog
+* Manage related posts if possible
+
+Blog listing on frontend should use admin-managed blogs.
+
+6. SEO Manager
+   Create SEO management for every page.
+
+Admin should be able to edit:
+
+* Meta title
+* Meta description
+* Canonical URL
+* OpenGraph title
+* OpenGraph description
+* OpenGraph image
+* Twitter title
+* Twitter description
+* Twitter image
+* Robots setting: index/noindex, follow/nofollow
+* Schema JSON if needed
+* Focus keyword optional
+
+SEO manager should show:
+
+* Missing meta title warning
+* Missing meta description warning
+* Duplicate title warning if possible
+* Long/short meta title warning
+* Long/short meta description warning
+
+Important:
+Preserve current SEO.
+Do not remove existing metadata.
+Admin should edit SEO safely.
+
+7. Menu / Navigation Manager
+   Create simple navigation management.
+
+Admin should be able to:
+
+* Edit header menu labels
+* Edit header menu links
+* Manage services mega menu important links
+* Manage industries mega menu important links
+* Manage trending solution menu links
+* Manage footer important links
+* Choose which services appear in footer
+* Choose which industries appear in footer
+* Keep footer compact
+
+Do not list every service in footer automatically.
+Footer should show only selected important items.
+
+8. Footer Manager
+   Create footer content manager.
+
+Admin should edit:
+
+* Company short description
+* Email
+* Phone numbers
+* WhatsApp number
+* Jaipur address
+* Hong Kong address
+* England address
+* USA address
+* Social media links
+* Core services links
+* Important industries links
+* Company links
+* Legal links
+* Footer CTA text
+* Footer CTA button link
+* Copyright text
+
+9. Contact Information Manager
+   Create dedicated contact settings.
+
+Admin should edit:
+
+* Primary phone
+* Secondary phone
+* WhatsApp number
+* Email
+* Office addresses
+* Google Map embed link
+* Business hours
+* Social links
+
+These details should update everywhere on the website.
+
+10. Media Manager
+    Create basic media management.
+
+Admin should be able to:
+
+* Upload images
+* View uploaded images
+* Delete unused image
+* Copy image URL
+* Add alt text
+* Use image in blog/page/SEO
+
+If full media manager is too much, create a simple upload system.
+
+11. Testimonials Manager
+    If testimonials exist, create manager for them.
+
+Admin should be able to:
+
+* Add testimonial
+* Edit testimonial
+* Delete testimonial
+* Name
+* Company
+* Designation
+* Rating
+* Message
+* Image optional
+* Show/hide on homepage
+
+Do not create fake testimonials by default.
+
+12. FAQ Manager
+    Create FAQ management.
+
+Admin should be able to:
+
+* Add FAQ
+* Edit FAQ
+* Delete FAQ
+* Assign FAQ to page
+* Assign FAQ to service/category
+* Reorder FAQs
+* Publish/unpublish
+
+FAQ should support SEO FAQ schema.
+
+13. Settings
+    Create website settings page.
+
+Settings should include:
+
+* Website name
+* Logo
+* Favicon
+* Primary color
+* Accent color
+* Default SEO title
+* Default SEO description
+* Default OG image
+* Admin email
+* Lead notification email placeholder
+* CRM settings shortcut
+* Sitemap regenerate button if possible
+
+14. Sitemap / Robots Manager
+    Create basic SEO technical settings.
+
+Admin should be able to:
+
+* View sitemap URL
+* Regenerate sitemap
+* Edit robots.txt content carefully
+* View all indexed pages list
+* See missing metadata report
+
+15. User / Admin Management
+    Create simple admin user management.
+
+Features:
+
+* Admin login
+* Change password
+* Add another admin user if needed
+* Roles optional:
+
+  * Super Admin
+  * Editor
+  * Viewer
+
+Keep roles simple.
+
+SECURITY REQUIREMENTS
+
+* Admin panel must be protected
+* Use secure password hashing
+* Do not expose API keys publicly
+* CRM API token must be stored securely
+* Validate all form inputs
+* Sanitize rich text
+* Prevent unauthorized access
+* Add CSRF protection if applicable
+* Rate limit contact form if possible
+* Admin APIs must require authentication
+
+FRONTEND CONNECTION
+
+Make current frontend dynamic where needed.
+
+Pages should load content from admin/database where practical:
+
+* Blogs should be fully dynamic
+* Contact details should come from settings
+* Footer should come from settings
+* SEO metadata should come from SEO manager
+* Contact forms should submit to leads table
+* Page content can be dynamic through page manager
+
+Do not break static SEO pages.
+Use SSG/SSR/ISR depending on current stack to keep performance and SEO strong.
+
+CONTACT FORM API
+
+Create working API endpoint for all contact forms.
+
+Endpoint should:
+
+* Validate data
+* Store lead in database
+* Send lead to CRM if enabled
+* Return success/failure response
+* Log CRM sync status
+* Protect against spam/rate abuse
+
+Add frontend success/error states.
+
+ADMIN UI STYLE
+
+Admin panel should look clean and professional.
+
+Use:
+
+* Sidebar layout
+* Dashboard cards
+* Tables
+* Filters
+* Search
+* Status badges
+* Forms
+* Tabs
+* Modal confirmations
+* Clean responsive layout
+
+Admin menu:
+
+* Dashboard
+* Leads
+* Pages
+* Blogs
+* SEO
+* Menus
+* Footer
+* Contact Info
+* Media
+* Testimonials
+* FAQs
+* CRM Integration
+* Settings
+* Admin Users
+
+Do not make the admin too fancy.
+It should be easy and fast to use.
+
+DATABASE MODELS NEEDED
+
+Create database models/tables for:
+
+* AdminUser
+* Lead
+* CrmIntegrationSetting
+* CrmSyncLog
+* Page
+* PageSection
+* BlogPost
+* BlogCategory
+* BlogTag
+* SEOSettings
+* NavigationMenu
+* FooterSettings
+* ContactSettings
+* MediaAsset
+* Testimonial
+* FAQ
+* WebsiteSettings
+
+Seed current website data into these tables where possible.
+
+MIGRATION / DATA SAFETY
+
+Important:
+Current frontend content should not disappear.
+
+Steps:
+
+1. Create database schema
+2. Create admin panel
+3. Seed existing website content into admin database
+4. Connect frontend gradually
+5. Verify all pages still work
+6. Verify SEO metadata still works
+7. Verify forms submit successfully
+
+Do not leave website blank if database is empty.
+Add fallback content from existing static data.
+
+QUALITY CHECK BEFORE COMPLETION
+
+Verify:
+
+Admin:
+
+* Admin login works
+* Dashboard works
+* Leads list works
+* Lead details work
+* Status update works
+* CSV export works
+* CRM settings save
+* CRM test works
+* CRM logs show
+* Page manager works
+* Blog manager works
+* SEO manager works
+* Footer manager works
+* Contact info manager works
+* FAQ manager works
+* Settings work
+
+Frontend:
+
+* Current website still works
+* Pages still load
+* Blog still works
+* Header still works
+* Footer still works
+* Contact forms submit to admin
+* Contact forms show success message
+* Contact details update from admin
+* SEO metadata still appears correctly
+* Sitemap still works
+* No broken routes
+
+Security:
+
+* Admin routes protected
+* API keys hidden
+* Passwords hashed
+* Admin APIs protected
+
+Documentation:
+Create ADMIN_PANEL_GUIDE.md with:
+
+* Admin login URL
+* How to manage pages
+* How to manage blogs
+* How to manage SEO
+* How to view leads
+* How to connect CRM API
+* How CRM field mapping works
+* How to update footer/contact details
+* How to regenerate sitemap
+* Any environment variables needed
+
+FINAL RESULT
+
+A complete lightweight admin panel should be added to the current Waplia website where I can:
+
+* Edit pages
+* Edit blogs
+* Edit SEO
+* Manage contact leads
+* Send leads to CRM API
+* Manage header/footer important links
+* Manage contact details
+* Manage FAQs/testimonials
+* Manage legal/footer content
+* Keep website SEO safe and working
+
+Do not mark complete until admin panel is working and current website still works.

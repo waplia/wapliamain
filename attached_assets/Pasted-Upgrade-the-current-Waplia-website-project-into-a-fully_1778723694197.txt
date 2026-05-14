@@ -1,0 +1,894 @@
+Upgrade the current Waplia website project into a fully modern, unique, colorful, attractive, premium, and SEO-safe production website.
+
+Do NOT rebuild from scratch.
+Do NOT remove existing pages.
+Do NOT change working URLs unless absolutely required.
+Improve the existing project deeply.
+
+This website will replace the live waplia.com website, so SEO must be preserved carefully. Organic traffic and Google ranking should not drop after migration.
+
+CURRENT PROBLEM
+
+The current Replit version is still not enough.
+
+Problems:
+
+* UI is not modern enough
+* Design is not unique enough
+* Website does not feel colorful, powerful, or premium
+* Some pages exist but content is incomplete
+* Many sections from waplia.com are missing
+* Contact details and locations are not fully copied
+* Blog is not properly shown in header
+* Service, industry, trending solution, and hire developer pages need better structure
+* Footer should be clean, not overloaded
+* SEO migration planning is missing
+* Website must be safe to replace current waplia.com without SEO loss
+
+MAIN GOAL
+
+Make the website look like a top-level modern IT/software/app development company website.
+
+The first impression should be:
+
+* Premium
+* Colorful
+* Modern
+* Unique
+* Trustworthy
+* Powerful
+* Conversion-focused
+* Suitable for international clients
+* Strong enough that clients immediately want to contact Waplia
+
+Use the existing waplia.com content as the source of truth, but redesign everything in a modern way.
+
+DESIGN STYLE
+
+Create a completely upgraded visual system.
+
+Design direction:
+
+* Modern SaaS + premium software agency style
+* Colorful but professional
+* Unique layouts, not basic template sections
+* Smooth animations
+* Clean spacing
+* Strong visual hierarchy
+* Premium typography
+* Beautiful gradients
+* Glassmorphism cards
+* Dark premium sections
+* Colorful light sections
+* 3D / abstract technology visuals
+* Interactive hover effects
+* Animated service cards
+* Scroll reveal animations
+* Floating CTA elements
+* Modern mega menu
+* Modern footer
+* Strong mobile design
+
+Use inspiration from:
+
+* Stripe
+* Vercel
+* Linear
+* Framer
+* Webflow
+* Locofy
+* Supabase
+* Modern enterprise software agency websites
+
+Do not make it plain white.
+Do not make it look like a WordPress template.
+Do not use boring repeated cards everywhere.
+Every main section should feel intentionally designed.
+
+COLOR SYSTEM
+
+Use a premium modern color palette:
+
+* Deep navy / black for premium sections
+* Electric blue
+* Purple
+* Cyan
+* Orange accent
+* Soft gradient backgrounds
+* Neon glow effects only where suitable
+* White sections for readability
+* Gradient borders for service cards
+* Colorful icon containers
+
+Make the UI more attractive and colorful while staying professional.
+
+HEADER / NAVIGATION
+
+Rebuild header properly.
+
+Header must include:
+
+* Logo
+* Home
+* About
+* Services mega menu
+* Industries mega menu
+* Trending Solutions mega menu
+* Hire Developers menu if pages exist
+* Portfolio
+* Blogs
+* Career
+* Contact
+* Get a Quote button
+
+Important:
+Blogs must be visible in the main header.
+Contact/Get Quote must be clear.
+Header must be sticky and modern.
+
+Mega menu requirements:
+
+* Do not show one long ugly list
+* Group services into categories
+* Use icons
+* Use short descriptions
+* Use columns
+* Add “View All Services”
+* Add “View All Industries”
+* Add “View All Trending Solutions”
+* Add “Hire Developers” group if available
+
+Mobile menu:
+
+* Must show all important sections
+* Must have expandable Services, Industries, Trending Solutions, Hire Developers
+* Must show Blog and Contact clearly
+* Must have Get Quote CTA
+
+FULL CONTENT COMPLETION
+
+Audit waplia.com and copy all important real content into the Replit website.
+
+Copy and complete:
+
+* Home page content
+* About content
+* Services content
+* Industry content
+* Trending solution content
+* Hire developer content
+* Blog content
+* Portfolio content if available
+* Contact details
+* FAQ content
+* Testimonials if available
+* Technology stack
+* Process section
+* Country/location serving content
+* Footer content
+* Legal pages
+* Images/alt text where useful
+
+Do not use dummy text.
+Do not leave lorem ipsum.
+Do not invent fake client names.
+Do not invent fake testimonials.
+Do not leave “0 K+” or empty stats unless editable and clearly marked.
+
+Real contact details that must be included if present on waplia.com:
+
+* +91 9257062022
+* +91 83060 20200
+* [info@waplia.com](mailto:info@waplia.com) / [Info@waplia.com](mailto:Info@waplia.com)
+* D-829, Sector 5, Malviya Nagar, Jaipur, Rajasthan 302017
+* Hong Kong office: SUITE 706A, 7/F., THE L. PLAZA, 367-375 QUEENS RD CENTRAL, SHEUNG WAN
+* England office: 5 BRAYFORD SQUARE LONDON ENGLAND E1 0SG
+* USA office: 30 N Gould St, Ste R Sheridan Wyoming 82801
+* Social media links if available
+
+HOME PAGE REQUIRED SECTIONS
+
+Redesign homepage with these sections:
+
+1. Premium Hero Section
+
+* Strong conversion headline
+* Subheadline explaining Waplia as a digital product, app, software, AI, and growth partner
+* CTA 1: Get Free Consultation
+* CTA 2: View Our Services
+* Animated gradient background
+* Floating service cards
+* App/dashboard/device mockup
+* Trust badges
+* Global delivery message
+
+2. Client / Brand Trust Strip
+   If real logos exist, use them.
+   If not, do not invent fake logos.
+
+3. Who We Are
+   Modern section explaining Waplia’s engineering, product, and business-first approach.
+
+4. Core Services
+   Show only key services on homepage, not every service.
+   Use colorful, premium cards.
+
+Core services:
+
+* Mobile Application Development
+* AI Development
+* Software Product Development
+* Full Stack Development
+* Custom Web Development
+* Blockchain Development
+* POS Development
+* ChatGPT / AI Integration
+
+Add “View All Services” button.
+
+5. Industries We Serve
+   Show important industries only.
+   Add “View All Industries” button.
+
+Include:
+
+* Real Estate
+* Education
+* Service Marketplace
+* Supply Chain
+* Asset Tracking
+* Healthcare
+* Automotive
+* Banking, Finance & Insurance
+* Travel & Tours
+* Food & Restaurant
+* Ecommerce / Retail / B2B
+
+6. Trending Solutions Preview
+   Add a modern colorful section for trending app/software solutions.
+
+Show only selected important trending solutions:
+
+* Doctor Appointment App
+* Medicine Delivery App
+* OTT App
+* Social Media App
+* Fleet Management App
+* eWallet App
+* Taxi Booking App
+* Grocery App
+* Fintech Software
+* Job Portal
+* School Management Software
+* Invoice Software
+* Startup App Development
+
+Add “View All Trending Solutions” button.
+
+7. Technology Stack
+   Create a beautiful tabbed/filtered tech stack section.
+
+Categories:
+
+* Frontend
+* Backend
+* AI
+* Mobile
+* DevOps
+* Cloud
+* Microsoft
+
+Use real technology names from waplia.com:
+React.js, Angular, Vue.js, Next.js, HTML5, JavaScript, Java, Python, PHP, Node.js, Go, OpenAI, Meta AI, Gemini, Mistral AI, Qdrant, Pinecone, LangChain, iOS, Android, Flutter, PWA, React Native, Swift, Docker, Kubernetes, SQL Server, Terraform, Ansible, Google Cloud, AWS, Azure, DigitalOcean, Dynamics, Microsoft SQL, Power Platform, SharePoint, Visual Studio.
+
+Fix spelling issues where needed:
+
+* “Grak” should be reviewed; if it means “Grok”, correct it only if confirmed.
+* “lonic” should likely be “Ionic”; correct if intended.
+
+8. Process Section
+   Use a modern timeline:
+
+* Discovery & Product Strategy
+* UX/UI Design
+* Technical Architecture & Planning
+* Agile Development
+* Testing & Quality Assurance
+* Launch & Ongoing Support
+
+9. Why Choose Waplia
+   Use premium cards:
+
+* Scalable architecture
+* Secure by design
+* Business-focused builds
+* Long-term support
+* Engineering excellence
+* Transparent communication
+
+10. FAQ Section
+    Use real FAQs from waplia.com.
+    Add FAQ schema.
+
+11. Testimonials
+    Use only real testimonials from waplia.com.
+    If testimonials look generic, still copy them but keep editable.
+    Do not create fake additional testimonials.
+
+12. Contact / Quote Section
+    Add a modern contact form on homepage.
+
+13. Blog Preview
+    Show latest blogs and link to Blogs page.
+
+14. Global Presence / Locations
+    Show serving countries and office locations in a clean modern section.
+
+15. Final CTA
+    Strong section:
+    “Let’s Build a Masterpiece Together”
+    CTA: Talk to Waplia
+
+SERVICE PAGES
+
+Every service page must be upgraded with unique page-specific layouts.
+
+Service categories from waplia.com must be supported:
+
+Mobile Application Development:
+
+* Mobile Application Development
+* React Native Development
+* iPhone App Development
+* IoT Application Development
+* Android App Development
+* Hybrid App Development
+* Wearable App Development
+* Mobile App Prototyping
+* Application Maintenance and Support
+* iPad App Development
+* Low Code Development
+* Progressive Web Apps Development
+* Mobile App Design
+
+AI Development:
+
+* AI Development
+* Generative AI Development
+* Predictive Analytics
+* Natural Language Processing
+* Machine Learning Development
+* ChatGPT Integration
+* Neural Network Development
+* AI Consulting
+* Deep Learning Development
+
+Software Product Development:
+
+* Software Product Development
+* Custom Software Development
+* SaaS Application Development
+* POS Development Solution
+* Startup Solutions
+* Enterprise Product Development
+* Software Testing Services
+* Medical Device Software Development
+* CRM Development Solution
+* Supermarket Billing Software Development
+* CMS Development
+
+Full Stack Development:
+
+* Full Stack Development
+* PHP Development
+* Laravel Development
+* CodeIgniter Development
+* Django Development
+* NodeJS Development
+* MEAN Stack Development
+* AngularJS Development
+* VueJS Development
+* Magento Development
+* Python Development
+* Web Design Company
+* Web Portal Development
+* CakePHP Development
+
+Custom Web Development:
+
+* Custom Web Development
+* Shopify App Development
+* Ecommerce Development Services
+* WordPress Development
+* Website Maintenance Services
+* Website Redesign Services
+* Web Development Consulting
+* Business Website Development
+* Website Migration Services
+
+For every service page:
+
+* Use real slug from waplia.com where possible
+* Use real page title/content
+* Add premium hero
+* Add overview
+* Add features
+* Add benefits
+* Add process
+* Add technologies
+* Add industries/use cases
+* Add FAQ
+* Add related services
+* Add contact form
+* Add SEO metadata
+* Add schema
+
+Do not leave thin pages.
+
+INDUSTRY PAGES
+
+Create/improve all industry pages from waplia.com:
+
+* Real Estate & Property
+* Education
+* Service Marketplace
+* Supply Chain Management Software Development
+* Asset Tracking Software Development
+* Healthcare
+* Automotives
+* Banking, Finance & Insurance
+* Cloud Computing Solutions
+* Entertainment App Development
+* Event & Tickets Platform Development
+* Travel & Tours
+* Food & Restaurant App Development
+* Ecommerce, Retail & B2B Development
+
+Each industry page must include:
+
+* Industry-specific hero
+* Real content
+* Challenges
+* Waplia solutions
+* Relevant services
+* Key features
+* Business benefits
+* Technology stack
+* FAQ
+* Contact form
+* Related industries
+* SEO metadata
+
+TRENDING SOLUTIONS
+
+Create/improve trending solution listing page and detail pages.
+
+Do not show all trending solutions in footer.
+They should be accessible through:
+
+* Header mega menu
+* Trending Solutions page
+* Sitemap
+* Internal links
+
+Trending solutions include pages such as:
+
+* On Demand Solution
+* Doctor Appointment App Development
+* Fitness App Development
+* Medicine Delivery App Development
+* Video Streaming App Development
+* OTT App Development
+* Social Media App Development
+* Dating App Development
+* Fleet Management App Development
+* eWallet Development
+* News App Development
+* EV Charging Station Finder App Development
+* Trading Software Development Company
+* Video Editing App Development
+* Party Planner App Development
+* Live Cricket Score App Development
+* Influencer Marketing App Development
+* Business App Development
+* Podcast App Development
+* Legal Software Development
+* Fashion Ecommerce Website Development
+* Car Service App Development
+* Grocery App Development
+* Home Services App Development
+* Laundry App Development
+* Loyalty App Development
+* Taxi Booking App Development
+* Courier Delivery App Development
+* Fintech Software Development
+* Hotel Booking App Development
+* Astrology App Development Company
+* Crowdfunding App Development
+* Shopping App Development
+* Expense Management App Development
+* Job Portal Development
+* School Management Software Development
+* Salon App Development
+* Agtech Solutions
+* Aviation Software Development
+* Matrimonial App Development
+* Online Bookkeeping App Development
+* Invoice Software Development
+* Cloud Kitchen Management Software Development
+* Startup App Development
+
+Important:
+Do not promote betting/gambling-focused services visually on homepage.
+If pages already exist from waplia.com, preserve them for SEO, but avoid highlighting them in main homepage/footer.
+
+HIRE DEVELOPERS
+
+Create/improve Hire Developers section/pages if they exist:
+
+* Hire iPhone App Developer
+* Hire Android App Developer
+* Hire Ionic Developer
+* Hire Blockchain Developers
+* Hire Offshore Developers
+* Hire SaaS Developers
+* Hire AI Developers
+* Hire CakePHP Developer
+* Hire Hybrid Developer
+* Hire Django Developer
+* Hire Software Developer
+* Hire Xamarin Developer
+* Hire Flutter Developer
+* Hire App Developer
+* Hire Mobile App Developers
+
+Each page should include:
+
+* Hero
+* Skills
+* Hiring models
+* Benefits
+* Process
+* Contact form
+* FAQ
+* SEO metadata
+
+BLOG
+
+Fix blog completely.
+
+Requirements:
+
+* Blog must appear in header
+* Blog listing page must work
+* Blog detail pages must work
+* Blog cards on homepage
+* Category/tag support if available
+* Search/filter if possible
+* Related posts
+* Author/date if available
+* SEO metadata for every blog
+* Blog schema
+* OpenGraph image
+
+CONTACT FORM
+
+Add a reusable modern contact/quote form.
+
+Place contact form on:
+
+* Homepage
+* About page
+* Every service page
+* Every industry page
+* Every trending solution page
+* Every hire developer page
+* Contact page
+* Portfolio/case study pages if available
+
+Form fields:
+
+* Full Name
+* Email Address
+* Phone / WhatsApp Number
+* Company Name
+* Website Link
+* Service Interested In
+* Budget Range
+* Subject
+* Message
+* Submit button
+
+Add:
+
+* Validation
+* Success message
+* Privacy note
+* API route or clear integration placeholder
+* Spam protection placeholder
+* Proper accessible labels
+
+FOOTER
+
+Footer must be clean, premium, and compact.
+
+Do NOT list every service.
+Do NOT list every industry.
+Do NOT list every trending solution.
+Do NOT make a huge overloaded footer.
+
+Footer should include:
+
+1. Brand Column
+
+* Logo
+* Short 2–3 line Waplia description
+* Email
+* Phone numbers
+* Jaipur address
+* Social icons
+
+2. Core Services
+   Show only 6–8 important services:
+
+* Mobile App Development
+* AI Development
+* Software Development
+* Full Stack Development
+* Custom Web Development
+* Blockchain Development
+* POS Development
+* ChatGPT Integration
+* View All Services
+
+3. Industries
+   Show only 5–6 important industries:
+
+* Real Estate
+* Education
+* Healthcare
+* Finance
+* Ecommerce
+* Travel
+* View All Industries
+
+4. Company
+
+* About
+* Portfolio
+* Blogs
+* Careers
+* Contact
+* Sitemap
+
+5. Legal
+
+* Privacy Policy
+* Terms and Conditions
+* Refund Policy
+* Disclaimer
+* Cookie Policy
+
+6. Locations / Global Presence
+   Short compact line or expandable block for:
+
+* Jaipur
+* Hong Kong
+* England
+* USA
+
+Footer should be premium, modern, compact, and mobile responsive.
+
+LEGAL PAGES
+
+Create/improve:
+
+* Privacy Policy
+* Terms and Conditions
+* Refund Policy
+* Disclaimer
+* Cookie Policy
+
+Legal content should be suitable for IT/software/digital services company.
+Do not include unrelated wording.
+Link legal pages in footer.
+
+SEO-SAFE MIGRATION — VERY IMPORTANT
+
+This website will replace current waplia.com, so SEO must not break.
+
+Before making changes:
+Create an SEO migration audit.
+
+Create file:
+SEO_MIGRATION_AUDIT.md
+
+Include:
+
+* Current waplia.com URL list
+* New Replit URL/path list
+* Status for each URL: same / redirected / missing
+* Existing meta title
+* Existing meta description
+* Existing H1
+* New meta title
+* New meta description
+* New H1
+* Canonical URL
+* Redirect required or not
+* Notes
+
+SEO rules:
+
+* Preserve all current slugs where possible
+* Do not delete any indexed page
+* If URL changes, create 301 redirects
+* Keep same or improved meta title
+* Keep same or improved meta description
+* Keep one H1 per page
+* Maintain internal links
+* Maintain blog URLs
+* Maintain service URLs
+* Maintain industry URLs
+* Maintain sitemap coverage
+* Maintain robots.txt
+* Add canonical URLs
+* Add OpenGraph tags
+* Add Twitter cards
+* Add image alt text
+* Add structured schema
+* Avoid noindex accidentally
+* Avoid broken links
+* Avoid duplicate pages
+* Avoid thin content pages
+* Avoid changing important page intent
+
+Required schema:
+
+* Organization schema
+* LocalBusiness schema
+* Website schema
+* Breadcrumb schema
+* Service schema
+* FAQ schema
+* BlogPosting schema
+* Article schema where needed
+
+Sitemap:
+
+* Generate sitemap.xml with all pages
+* Include services
+* Include industries
+* Include trending solutions
+* Include hire developer pages
+* Include blogs
+* Include legal pages
+
+Robots:
+
+* Create proper robots.txt
+* Allow crawling
+* Link sitemap
+
+Redirects:
+
+* Add redirect mapping for any changed URLs
+* Create redirects config depending on framework
+* Document redirects in SEO_MIGRATION_AUDIT.md
+
+Performance:
+
+* Optimize Core Web Vitals
+* Use lazy loading
+* Optimize images
+* Avoid heavy animation blocking performance
+* Use SSR/SSG where possible
+* Target Lighthouse 90+ performance
+* Target Lighthouse 95+ SEO
+
+DESIGN COMPONENTS TO CREATE / IMPROVE
+
+Create or improve these reusable components:
+
+* PremiumHeader
+* MegaMenu
+* MobileMenu
+* HeroSection
+* AnimatedGradientBackground
+* ServiceCard
+* IndustryCard
+* TrendingSolutionCard
+* HireDeveloperCard
+* ContactForm
+* CTASection
+* FAQSection
+* ProcessTimeline
+* TechStackTabs
+* BlogCard
+* TestimonialSlider
+* LocationCards
+* CompactPremiumFooter
+* LegalPageLayout
+* Breadcrumbs
+* FloatingWhatsAppButton
+* SEOHead
+* SchemaMarkup
+
+QUALITY CHECK BEFORE COMPLETION
+
+Before marking complete, verify:
+
+UI / Design:
+
+* Website looks fully modern
+* Website looks colorful and attractive
+* Website feels unique, not template-like
+* Homepage is visually powerful
+* Service pages are not basic
+* Industry pages are not basic
+* Mobile UI is excellent
+* Animations are smooth
+
+Content:
+
+* No dummy content
+* No lorem ipsum
+* Real waplia.com content copied where available
+* Contact details copied
+* Locations copied
+* Tech stack copied
+* FAQs copied
+* Testimonials copied if available
+
+Navigation:
+
+* Blog visible in header
+* Services mega menu works
+* Industries mega menu works
+* Trending Solutions menu works
+* Hire Developers menu works if pages exist
+* Mobile menu works
+* Footer is compact and not overloaded
+
+SEO:
+
+* All old URLs preserved or redirected
+* Sitemap includes all pages
+* Robots.txt is correct
+* Metadata exists for every page
+* Canonicals exist
+* Schema exists
+* No noindex on important pages
+* No broken links
+* No missing important pages
+
+Forms:
+
+* Contact form exists on important pages
+* Form validation works
+* Success message works
+* Privacy note included
+
+Audit files:
+
+* WEBSITE_IMPORT_AUDIT.md updated
+* SEO_MIGRATION_AUDIT.md created
+* Redirect mapping documented
+* Missing/review items documented honestly
+
+FINAL RESULT
+
+The final website should be ready to replace waplia.com with:
+
+* Better UI
+* Better conversion
+* Complete content
+* Full page coverage
+* Clean navigation
+* Compact footer
+* Contact forms everywhere important
+* Blog visible
+* SEO-safe migration
+* No organic traffic loss due to missing pages, broken URLs, missing metadata, or bad redirects
+
+Do not mark complete until all above items are verified.
