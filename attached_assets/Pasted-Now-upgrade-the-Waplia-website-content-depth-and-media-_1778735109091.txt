@@ -1,0 +1,407 @@
+Now upgrade the Waplia website content depth and media richness.
+
+IMPORTANT:
+Do NOT redesign the whole website from scratch.
+Do NOT change URLs.
+Do NOT damage SEO.
+Do NOT remove existing sections.
+Do NOT change admin logic unless needed for content/media support.
+
+Current issue:
+The design is okay now, but the website still feels light because:
+
+* There are very few images
+* There are very few animated graphics
+* There are no video/clip-style visual sections
+* Service pages have less content than original waplia.com
+* Solution/trending pages have less content than original waplia.com
+* Industry pages need more detailed sections
+* Many pages need richer visuals, icons, mockups, and animations
+* Original waplia.com content depth is not fully copied
+* Pages should feel complete, not thin
+
+Main goal:
+Make every important page feel complete, visually rich, media-rich, and conversion-focused.
+
+Use original waplia.com as the source of truth for content.
+Compare every current page with original waplia.com and add missing content/sections.
+
+CONTENT COMPLETION TASK
+
+Audit original waplia.com and current Replit website.
+
+For each page, check:
+
+* Is all original content copied?
+* Are headings missing?
+* Are paragraphs missing?
+* Are service details missing?
+* Are industry details missing?
+* Are FAQs missing?
+* Are testimonials missing?
+* Are process sections missing?
+* Are technology stack sections missing?
+* Are contact details missing?
+* Are CTA sections missing?
+* Are related pages missing?
+* Are internal links missing?
+
+Then complete the missing content.
+
+Do not use dummy content.
+Do not add lorem ipsum.
+Do not invent fake testimonials or fake clients.
+Use waplia.com content where available.
+If content is too short, improve it professionally while keeping the same business meaning.
+
+MEDIA-RICH PAGE REQUIREMENT
+
+Every important page should include enough visuals.
+
+Add to pages:
+
+* Hero visual
+* Service/solution illustration
+* Relevant icons
+* App mockup
+* Dashboard mockup
+* Website mockup
+* Mobile screen mockup
+* Animated SVG
+* Lottie-style animation if lightweight
+* Short video-style animated section if possible
+* Workflow graphic
+* Process visual
+* CTA visual
+* Contact visual
+
+Do not leave pages as text-only.
+
+HOMEPAGE MEDIA UPGRADE
+
+Add more visual storytelling on homepage.
+
+Add:
+
+* Hero dashboard/app mockup
+* Floating animated service cards
+* Animated software workflow graphic
+* Service section icons and illustrations
+* Industry icons and small visuals
+* Technology stack logo animation/marquee
+* Process timeline animation
+* FAQ/support illustration
+* Contact form visual
+* Global presence/map visual
+* Testimonials with avatar/logo style visuals
+* CTA animated background
+
+Homepage should feel rich, animated, and premium.
+
+SERVICE PAGES CONTENT + MEDIA UPGRADE
+
+Every service page should be expanded.
+
+Each service page must include:
+
+1. Hero section
+
+* Existing page title/content
+* Relevant service image/mockup
+* Animated background element
+
+2. Overview
+
+* Full content from original waplia.com
+* Improve weak content professionally
+
+3. What We Offer
+
+* 6–8 feature cards
+* Each card with icon
+
+4. Why This Service Matters
+
+* Business benefits
+* Use cases
+* ROI/value points
+
+5. Our Development Process
+
+* Step-by-step process
+* Animated timeline or visual workflow
+
+6. Technologies Used
+
+* Relevant tech icons/logos
+
+7. Visual Demo / Mockup Section
+   Add one of:
+
+* App screen mockup
+* Website mockup
+* Dashboard mockup
+* Automation workflow visual
+* Software architecture visual
+
+8. Industries Served
+
+* Link relevant industries
+
+9. FAQ Section
+
+* Copy real FAQs if available
+* Add useful service-specific FAQs if missing
+
+10. Contact/Quote Form
+
+* Modern form section
+
+11. Related Services
+
+* Link related service pages
+
+Service pages should not feel thin.
+Each service page should feel like a strong landing page.
+
+SOLUTION / TRENDING PAGES UPGRADE
+
+Every solution page should be expanded.
+
+Each solution page should include:
+
+* Hero with animated/app visual
+* Problem statement
+* Solution overview
+* Key features
+* User roles
+* Admin panel features if relevant
+* App/web modules
+* Monetization/business model if relevant
+* Technology stack
+* Development process
+* Estimated modules/phase structure
+* Visual mockup section
+* FAQ
+* CTA/contact form
+* Related solutions
+
+Examples:
+
+* Doctor Appointment App page should show patient app, doctor panel, appointment booking, payments, admin dashboard, notifications.
+* Medicine Delivery App page should show customer app, pharmacy panel, delivery panel, admin dashboard.
+* Taxi Booking App page should show rider app, driver app, admin panel, live tracking.
+* Job Portal page should show candidate panel, employer panel, admin panel.
+* School Management page should show student, teacher, parent, admin modules.
+* Invoice Software page should show dashboard, invoices, payments, reports.
+
+Do not keep solution pages generic.
+
+INDUSTRY PAGES CONTENT + MEDIA UPGRADE
+
+Every industry page should be expanded.
+
+Each industry page should include:
+
+* Industry hero visual
+* Industry challenges
+* Waplia solutions
+* Recommended services
+* Software/app modules for that industry
+* Key benefits
+* Case-use examples
+* Technology stack
+* Process
+* FAQ
+* Contact form
+* Related industries
+
+Add industry-specific icons and visuals.
+
+BLOG UPGRADE
+
+If blog pages exist:
+
+* Ensure blog is visible in header
+* Blog listing should have featured images
+* Blog detail pages should have clean article layout
+* Add table of contents if possible
+* Add related blogs
+* Add author/date/category
+* Add social share buttons
+* Add CTA inside blog
+* Add newsletter/contact CTA
+* Add SEO metadata
+* Add blog images where missing
+
+IMAGE / ANIMATION REQUIREMENTS
+
+Add more visuals everywhere.
+
+Use:
+
+* SVG illustrations
+* WebP images
+* Lottie animations if lightweight
+* CSS animated visuals
+* Framer Motion animations
+* Dashboard mockup cards
+* Mobile app mockups
+* Website mockups
+* Animated gradient backgrounds
+* Icon animations
+* Workflow diagrams
+* Process graphics
+* Video-style loop sections
+
+Avoid:
+
+* Heavy GIF files
+* Random stock people images
+* Low-quality icons
+* Broken images
+* Very large videos
+* Unoptimized assets
+
+If using video clips:
+
+* Use short optimized MP4/WebM clips
+* Lazy load videos
+* Muted autoplay loop only for decorative sections
+* Add poster image
+* Do not hurt performance
+* Do not use video where simple SVG/Lottie is better
+
+VISUAL PLACEMENT RULE
+
+Every long page should have visuals after every 1–2 major text sections.
+
+Do not create pages with:
+
+* Hero
+* Long text
+* Contact form only
+
+Instead use:
+
+* Text + image section
+* Feature cards
+* Mockup section
+* Animated workflow
+* FAQ
+* CTA
+
+CONTENT DEPTH RULE
+
+Each important service/solution/industry page should have enough meaningful content.
+
+Minimum page structure:
+
+* Hero
+* Overview
+* Features
+* Benefits
+* Process
+* Technologies
+* Visual/mockup section
+* FAQ
+* CTA/contact form
+* Related links
+
+SEO CONTENT RULE
+
+While adding content:
+
+* Preserve existing URLs
+* Preserve or improve meta titles
+* Preserve or improve meta descriptions
+* Keep one H1 per page
+* Add proper H2/H3 sections
+* Add image alt text
+* Add internal links
+* Add FAQ schema where FAQs exist
+* Add service/solution schema where relevant
+* Update sitemap if new pages/sections need it
+* Do not noindex any important page
+
+ADMIN/CMS SUPPORT
+
+If current admin supports page editing/media:
+
+* Make these new visuals/content manageable from admin where practical.
+* Add image/media fields for service, industry, solution, and blog pages.
+* Add section controls for mockups, animation, FAQ, CTA, and related links.
+
+If not practical now:
+
+* Keep content structured in reusable data files/components so it can be moved to admin later.
+
+PERFORMANCE REQUIREMENTS
+
+Even with more images/animations:
+
+* Keep website fast
+* Use optimized images
+* Prefer WebP/SVG
+* Lazy load below-fold media
+* Use responsive images
+* Avoid large GIFs
+* Avoid heavy videos
+* Use lightweight animations
+* Keep mobile smooth
+* Avoid layout shift
+
+QUALITY CHECK
+
+Before completing, verify:
+
+Content:
+
+* Original waplia.com content has been compared
+* Missing content added
+* Service pages are no longer thin
+* Solution pages are no longer generic
+* Industry pages are detailed
+* Contact details remain correct
+* No dummy/lorem ipsum content
+
+Media:
+
+* Homepage has more visuals
+* Service pages have images/mockups/icons
+* Solution pages have app/software visuals
+* Industry pages have industry visuals
+* Blog pages have images
+* Contact page has visual elements
+* Animations are visible but lightweight
+* No broken images/videos
+
+SEO:
+
+* URLs unchanged
+* Metadata preserved/improved
+* H1/H2/H3 structure correct
+* Image alt text added
+* Internal links added
+* Sitemap still works
+* No important page removed/noindexed
+
+Performance:
+
+* Images optimized
+* Videos lazy loaded
+* Animations smooth
+* Mobile layout clean
+* No horizontal scroll
+
+Create/update CONTENT_MEDIA_AUDIT.md with:
+
+* Pages reviewed
+* Missing content added
+* Images/animations added
+* Pages still needing manual review
+* SEO notes
+* Performance notes
+
+Final result:
+The Waplia website should now feel complete, content-rich, visually rich, animated, and professional across homepage, service pages, solution pages, industry pages, blogs, and contact pages.
