@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
-import { db, siteSettings, navMenus, testimonials, faqs, blogPosts, pages, seoOverrides } from "@workspace/db";
-import { eq, asc, desc, and } from "drizzle-orm";
+import { db, siteSettings, navMenus, testimonials, faqs, blogPosts, pages, seoOverrides, cmsPages } from "@workspace/db";
+import { eq, asc, desc, and, or, isNull, sql } from "drizzle-orm";
 
 const router: IRouter = Router();
 
@@ -32,13 +32,18 @@ router.get("/", async (_req, res) => {
   res.json(data);
 });
 
-router.get("/blogs", async (_req, res) => {
-  const rows = await db.select().from(blogPosts).where(eq(blogPosts.isPublished, true)).orderBy(desc(blogPosts.publishedAt));
-  res.json({ blogs: rows });
-});
-
 router.get("/blogs/:slug", async (req, res) => {
-  const [row] = await db.select().from(blogPosts).where(and(eq(blogPosts.slug, req.params.slug), eq(blogPosts.isPublished, true))).limit(1);
+  const [row] = await db
+    .select()
+    .from(blogPosts)
+    .where(
+      and(
+        eq(blogPosts.slug, req.params.slug),
+        eq(blogPosts.isPublished, true),
+        or(isNull(blogPosts.scheduledAt), sql`${blogPosts.scheduledAt} <= now()`),
+      ),
+    )
+    .limit(1);
   if (!row) {
     res.status(404).json({ error: "not_found" });
     return;
@@ -63,6 +68,75 @@ router.get("/seo", async (req, res) => {
   }
   const [row] = await db.select().from(seoOverrides).where(eq(seoOverrides.path, path)).limit(1);
   res.json({ override: row || null });
+});
+
+const KIND_MAP: Record<string, string> = {
+  service: "service",
+  industry: "industry",
+  trending: "trending",
+  hire: "hire",
+};
+
+// Public read for the structured cms_pages records. Returns the page in
+// the *same JSON shape* as the static `imported/**/<slug>.json` files so
+// the frontend `useImportedPage` hook can transparently swap a CMS row in
+// for the bundled static file when present.
+router.get("/cms/:kind/:slug", async (req, res) => {
+  const kind = KIND_MAP[req.params.kind];
+  if (!kind) {
+    res.status(404).json({ error: "unknown_kind" });
+    return;
+  }
+  const [row] = await db
+    .select()
+    .from(cmsPages)
+    .where(and(eq(cmsPages.kind, kind), eq(cmsPages.slug, req.params.slug), eq(cmsPages.isPublished, true)))
+    .limit(1);
+  if (!row) {
+    res.status(404).json({ error: "not_found" });
+    return;
+  }
+  res.json({
+    page: {
+      requestedSlug: row.slug,
+      title: row.title,
+      description: row.description || "",
+      h1: row.h1 || row.title,
+      hero: row.hero || "",
+      intro: row.intro || [],
+      sections: row.sections || [],
+      faqs: row.faqs || [],
+    },
+  });
+});
+
+// Lightweight FAQ filter by placement so any public page can pull
+// placement-scoped FAQs (e.g. ?placement=service:web-development).
+router.get("/faqs", async (req, res) => {
+  const placement = String(req.query.placement || "");
+  const where = placement
+    ? and(
+        eq(faqs.isPublished, true),
+        or(eq(faqs.placement, placement), eq(faqs.placement, ""), isNull(faqs.placement)),
+      )
+    : eq(faqs.isPublished, true);
+  const rows = await db.select().from(faqs).where(where).orderBy(asc(faqs.sortOrder));
+  res.json({ faqs: rows });
+});
+
+// Hide blog posts whose scheduledAt is still in the future.
+router.get("/blogs", async (_req, res) => {
+  const rows = await db
+    .select()
+    .from(blogPosts)
+    .where(
+      and(
+        eq(blogPosts.isPublished, true),
+        or(isNull(blogPosts.scheduledAt), sql`${blogPosts.scheduledAt} <= now()`),
+      ),
+    )
+    .orderBy(desc(blogPosts.publishedAt));
+  res.json({ blogs: rows });
 });
 
 export default router;

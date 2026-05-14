@@ -52,6 +52,31 @@ for (const [path, loader] of Object.entries(loaders)) {
 
 const cache: Record<string, ImportedPage | undefined> = {};
 
+// Groups whose content is also stored in the CMS (cms_pages). For these,
+// we try the API first and fall back to the bundled static JSON. Other
+// groups (portfolio, static, blog) stay file-only — the API has no rows
+// for them.
+const CMS_KIND_BY_GROUP: Partial<Record<ImportedGroup, string>> = {
+  services: "service",
+  industries: "industry",
+  trending: "trending",
+  hire: "hire",
+};
+
+async function fetchCmsPage(group: ImportedGroup, slug: string): Promise<ImportedPage | undefined> {
+  const kind = CMS_KIND_BY_GROUP[group];
+  if (!kind) return undefined;
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}api/site-config/cms/${kind}/${encodeURIComponent(slug)}`);
+    if (!res.ok) return undefined;
+    const data = (await res.json()) as { page?: ImportedPage };
+    return data.page;
+  } catch {
+    // Network / API down — caller falls back to the static JSON below.
+    return undefined;
+  }
+}
+
 export async function loadImportedPage(
   group: ImportedGroup | ImportedGroup[],
   slug: string,
@@ -59,6 +84,18 @@ export async function loadImportedPage(
   const groups = Array.isArray(group) ? group : [group];
   const key = `${groups.join("|")}/${slug}`;
   if (key in cache) return cache[key];
+  // Try the CMS first for groups that have an API equivalent. If absent or
+  // the network fails, fall through to the bundled static JSON so the
+  // public site never regresses.
+  for (const g of groups) {
+    if (CMS_KIND_BY_GROUP[g]) {
+      const live = await fetchCmsPage(g, slug);
+      if (live) {
+        cache[key] = live;
+        return live;
+      }
+    }
+  }
   for (const g of groups) {
     const loader = byGroupSlug[`${g}/${slug}`];
     if (loader) {

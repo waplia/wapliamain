@@ -127,10 +127,16 @@ export const blogPosts = pgTable(
     author: varchar("author", { length: 200 }).default("Waplia Team"),
     isPublished: boolean("is_published").notNull().default(true),
     publishedAt: timestamp("published_at", { withTimezone: true }).defaultNow(),
+    // When set in the future, the public read endpoint hides the post until
+    // the timestamp passes — a lightweight scheduling primitive.
+    scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
     metaTitle: varchar("meta_title", { length: 300 }).default(""),
     metaDescription: text("meta_description").default(""),
     ogImage: varchar("og_image", { length: 500 }).default(""),
     readingMinutes: integer("reading_minutes").default(5),
+    // Optional rich-text TOC enabled flag (renderer reads headings from
+    // content). False keeps the legacy linear post layout.
+    showToc: boolean("show_toc").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -210,9 +216,77 @@ export const faqs = pgTable("faqs", {
   category: varchar("category", { length: 120 }).default("general"),
   isPublished: boolean("is_published").notNull().default(true),
   sortOrder: integer("sort_order").notNull().default(0),
+  // Optional placement assignment so FAQs can be attached to a specific
+  // public location (e.g. "global", "service:web-development",
+  // "industry:education", "page:/about"). When NULL the FAQ is global.
+  placement: varchar("placement", { length: 200 }).default(""),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// Unified table backing the WordPress-style "structured" public pages —
+// services / industries / trending-solutions / hire-developers. Each row
+// matches the JSON shape produced by the static `imported/**` scrape so
+// the public site can transparently swap a CMS row in for the static file
+// when present, with full static fallback when absent.
+export const cmsPages = pgTable(
+  "cms_pages",
+  {
+    id: serial("id").primaryKey(),
+    kind: varchar("kind", { length: 32 }).notNull(), // 'service' | 'industry' | 'trending' | 'hire'
+    slug: varchar("slug", { length: 200 }).notNull(),
+    title: varchar("title", { length: 300 }).notNull(),
+    h1: varchar("h1", { length: 300 }).default(""),
+    description: text("description").default(""),
+    hero: varchar("hero", { length: 800 }).default(""),
+    intro: jsonb("intro").$type<string[]>().default([]),
+    sections: jsonb("sections")
+      .$type<Array<{ heading: string; paragraphs: string[]; items: string[] }>>()
+      .default([]),
+    faqs: jsonb("faqs").$type<Array<{ question: string; answer: string }>>().default([]),
+    groupName: varchar("group_name", { length: 200 }).default(""),
+    metaTitle: varchar("meta_title", { length: 300 }).default(""),
+    metaDescription: text("meta_description").default(""),
+    ogImage: varchar("og_image", { length: 500 }).default(""),
+    isPublished: boolean("is_published").notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+    source: varchar("source", { length: 32 }).notNull().default("manual"), // 'imported' | 'manual'
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    kindSlugUnique: uniqueIndex("cms_pages_kind_slug_unique").on(t.kind, t.slug),
+    kindIdx: index("cms_pages_kind_idx").on(t.kind, t.isPublished),
+  }),
+);
+
+// Blog taxonomy — categories and tags as first-class records so the admin
+// can manage them without re-typing strings on every post. The blog_posts
+// table keeps the legacy free-text `category` and `tags` columns as a
+// fallback / cache; the join tables below are the source of truth.
+export const blogCategories = pgTable(
+  "blog_categories",
+  {
+    id: serial("id").primaryKey(),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    name: varchar("name", { length: 200 }).notNull(),
+    description: text("description").default(""),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({ slugUnique: uniqueIndex("blog_categories_slug_unique").on(t.slug) }),
+);
+
+export const blogTags = pgTable(
+  "blog_tags",
+  {
+    id: serial("id").primaryKey(),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    name: varchar("name", { length: 200 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({ slugUnique: uniqueIndex("blog_tags_slug_unique").on(t.slug) }),
+);
 
 // ---------- Zod insert/select helpers ----------
 export const insertAdminUserSchema = createInsertSchema(adminUsers).omit({
@@ -257,3 +331,15 @@ export type InsertTestimonial = Omit<typeof testimonials.$inferInsert, "id" | "c
 export const insertFaqSchema = createInsertSchema(faqs).omit({ id: true, createdAt: true, updatedAt: true });
 export type Faq = typeof faqs.$inferSelect;
 export type InsertFaq = Omit<typeof faqs.$inferInsert, "id" | "createdAt" | "updatedAt">;
+
+export const insertCmsPageSchema = createInsertSchema(cmsPages).omit({ id: true, createdAt: true, updatedAt: true });
+export type CmsPage = typeof cmsPages.$inferSelect;
+export type InsertCmsPage = Omit<typeof cmsPages.$inferInsert, "id" | "createdAt" | "updatedAt">;
+
+export const insertBlogCategorySchema = createInsertSchema(blogCategories).omit({ id: true, createdAt: true });
+export type BlogCategory = typeof blogCategories.$inferSelect;
+export type InsertBlogCategory = Omit<typeof blogCategories.$inferInsert, "id" | "createdAt">;
+
+export const insertBlogTagSchema = createInsertSchema(blogTags).omit({ id: true, createdAt: true });
+export type BlogTag = typeof blogTags.$inferSelect;
+export type InsertBlogTag = Omit<typeof blogTags.$inferInsert, "id" | "createdAt">;

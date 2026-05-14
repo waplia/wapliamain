@@ -13,6 +13,9 @@ import mediaRouter from "./media";
 import usersRouter from "./users";
 import crmRouter from "./crm";
 import dashboardRouter from "./dashboard";
+import cmsPagesRouter from "./cms-pages";
+import blogTaxonomyRouter from "./blog-taxonomy";
+import seedRouter from "./seed";
 
 const router: IRouter = Router();
 
@@ -33,5 +36,8 @@ router.use("/faqs", faqsRouter);
 router.use("/media", mediaRouter);
 router.use("/users", usersRouter);
 router.use("/crm", crmRouter);
+router.use("/cms", cmsPagesRouter);
+router.use("/blog-taxonomy", blogTaxonomyRouter);
+router.use("/seed", seedRouter);
 
 export default router;

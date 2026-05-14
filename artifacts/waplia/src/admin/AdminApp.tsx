@@ -9,6 +9,8 @@ import {
   SeoPage, MenusPage, TestimonialsPage, FaqsPage, MediaPage,
   SettingsPage, ContactInfoPage, FooterPage, CrmPage, UsersPage,
 } from "./pages/Misc";
+import { ServicesList, ServiceEditor, IndustriesList, IndustryEditor, TrendingList, TrendingEditor, HireList, HireEditor } from "./pages/CmsPages";
+import { BlogTaxonomyPage } from "./pages/BlogTaxonomy";
 
 function Routes() {
   const { user, loading } = useAdminAuth();
@@ -21,8 +23,17 @@ function Routes() {
       <Route path="/admin/leads/:id" component={LeadDetail} />
       <Route path="/admin/blogs" component={BlogsList} />
       <Route path="/admin/blogs/:id" component={BlogEditor} />
+      <Route path="/admin/blog-taxonomy" component={BlogTaxonomyPage} />
       <Route path="/admin/pages" component={PagesList} />
       <Route path="/admin/pages/:id" component={PageEditor} />
+      <Route path="/admin/cms/service" component={ServicesList} />
+      <Route path="/admin/cms/service/:id" component={ServiceEditor} />
+      <Route path="/admin/cms/industry" component={IndustriesList} />
+      <Route path="/admin/cms/industry/:id" component={IndustryEditor} />
+      <Route path="/admin/cms/trending" component={TrendingList} />
+      <Route path="/admin/cms/trending/:id" component={TrendingEditor} />
+      <Route path="/admin/cms/hire" component={HireList} />
+      <Route path="/admin/cms/hire/:id" component={HireEditor} />
       <Route path="/admin/seo" component={SeoPage} />
       <Route path="/admin/menus" component={MenusPage} />
       <Route path="/admin/testimonials" component={TestimonialsPage} />

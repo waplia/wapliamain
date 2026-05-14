@@ -1,17 +1,33 @@
-import { db, adminUsers, blogPosts, siteSettings } from "@workspace/db";
+import { db, adminUsers, siteSettings, cmsPages } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { hashPassword } from "./auth";
 import { logger } from "./logger";
-import fs from "fs";
-import path from "path";
-
-const BLOG_SEED_DIR = path.resolve(process.cwd(), "../waplia/src/data/imported/blog");
+import { seedCms } from "./seed";
 
 export async function bootstrap() {
   await migrateLegacyRoles();
   await ensureSuperAdmin();
-  await seedBlogPosts();
   await ensureDefaultSettings();
+  await maybeAutoSeedCms();
+}
+
+// On a brand-new database the cms_pages / blog_posts / categories / tags
+// tables would be empty and the public site would silently fall back to
+// the bundled static JSON only. Auto-seed once so the admin sees the full
+// catalog the moment the API boots. Idempotent — `seedCms` is a no-op when
+// the rows already exist (it only refreshes cached metadata).
+async function maybeAutoSeedCms() {
+  const [hasAnyCms] = await db.select({ id: cmsPages.id }).from(cmsPages).limit(1);
+  if (hasAnyCms) {
+    logger.info("CMS pages already seeded; skipping auto-seed");
+    return;
+  }
+  try {
+    const result = await seedCms();
+    logger.info({ result }, "Auto-seeded CMS from imported/**");
+  } catch (err) {
+    logger.warn({ err }, "Auto-seed CMS failed (will retry on next boot)");
+  }
 }
 
 // One-shot migration for any rows from the previous role naming
@@ -51,51 +67,6 @@ async function ensureSuperAdmin() {
     isActive: true,
   });
   logger.info({ email }, "Seeded super-admin");
-}
-
-async function seedBlogPosts() {
-  const existing = await db.select({ id: blogPosts.id }).from(blogPosts).limit(1);
-  if (existing.length > 0) {
-    logger.info("Blog posts already seeded");
-    return;
-  }
-  if (!fs.existsSync(BLOG_SEED_DIR)) {
-    logger.warn({ BLOG_SEED_DIR }, "Blog seed dir not found, skipping seed");
-    return;
-  }
-  const files = fs.readdirSync(BLOG_SEED_DIR).filter((f) => f.endsWith(".json"));
-  let inserted = 0;
-  for (const f of files) {
-    try {
-      const raw = JSON.parse(fs.readFileSync(path.join(BLOG_SEED_DIR, f), "utf-8")) as Record<string, unknown>;
-      const slug = String(raw.slug || f.replace(/\.json$/, ""));
-      const title = String(raw.title || slug);
-      const excerpt = String(raw.excerpt || raw.description || "");
-      const content = String(raw.content || raw.body || "");
-      const cover = String(raw.coverImage || raw.image || "");
-      const category = String(raw.category || "");
-      const tags = Array.isArray(raw.tags) ? (raw.tags as string[]) : [];
-      const author = String(raw.author || "Waplia Team");
-      const publishedAt = raw.publishedAt ? new Date(String(raw.publishedAt)) : new Date();
-      await db.insert(blogPosts).values({
-        slug,
-        title,
-        excerpt,
-        content,
-        coverImage: cover,
-        category,
-        tags,
-        author,
-        isPublished: true,
-        publishedAt,
-        readingMinutes: Number(raw.readingMinutes || 5),
-      }).onConflictDoNothing();
-      inserted++;
-    } catch (err) {
-      logger.warn({ err, file: f }, "Failed to seed blog post");
-    }
-  }
-  logger.info({ inserted }, "Seeded blog posts");
 }
 
 async function ensureDefaultSettings() {

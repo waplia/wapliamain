@@ -28,6 +28,7 @@ export default function HireDetail() {
         page={page}
         kicker="Hire Developers"
         kickerHref="/hire-developers"
+        faqPlacement={`hire:${slug}`}
         ctaLabel={`Hire ${item.name}`}
         related={related}
         relatedHeading="Other developers you can hire"

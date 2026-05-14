@@ -28,6 +28,7 @@ export default function TrendingDetail() {
         page={page}
         kicker="Trending Solutions"
         kickerHref="/trending-solutions"
+        faqPlacement={`trending:${slug}`}
         ctaLabel={`Build ${item.name}`}
         related={related}
         relatedHeading="More trending solutions"

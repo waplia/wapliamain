@@ -46,3 +46,14 @@ _Populate as you build — sharp edges, "always run X before Y" rules._
 
 ## Admin panel
 Lightweight CMS lives at `/admin` of the waplia app. See `artifacts/waplia/ADMIN_README.md` for module overview, bootstrap credentials, and CRM webhook payload format. Backed by `@workspace/api-server` routes under `/api/admin/*`, `/api/leads`, and `/api/site-config/*`.
+
+### CMS pages (services / industries / trending / hire)
+- Stored in `cms_pages` (kind + slug unique). Each row mirrors the static `imported/**/<slug>.json` shape (intro paragraphs, sections, FAQs, hero, meta).
+- The api-server **auto-seeds** from `artifacts/waplia/src/data/imported/**` on first boot when the table is empty. The Re-import button under each list calls `POST /admin/seed/cms` (super-admin only) and is **idempotent**: it inserts new slugs and refreshes only metadata (title/h1/description/hero) on existing rows, **never overwriting manual body edits**. `source` field tracks `imported` vs `manual`.
+- Public site reads `GET /api/site-config/cms/:kind/:slug` first via `loadImportedPage` and falls back to bundled static JSON if the API is unreachable — SEO never regresses.
+
+### Blog scheduling, taxonomy & FAQ placement
+- `blog_posts.scheduledAt` hides posts from `/api/site-config/blogs` and the public list until the timestamp passes.
+- `blog_posts.showToc` toggles the in-article table of contents.
+- `blog_categories` / `blog_tags` are managed under `/admin/blog-taxonomy` and offered as datalist suggestions inside the blog editor (posts still store free-text `category` and `tags[]` for back-compat).
+- `faqs.placement` (e.g. `global`, `service:web-development-services`) lets the same FAQ table feed multiple page-scoped FAQ blocks via `GET /api/site-config/faqs?placement=…`.

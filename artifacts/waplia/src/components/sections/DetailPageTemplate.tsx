@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Helmet } from "react-helmet-async";
@@ -34,6 +35,13 @@ interface Props {
   /** Items shown in the "Use cases / industries served" grid above related. */
   useCases?: RelatedItem[];
   useCasesHeading?: string;
+  /**
+   * Optional scope key (e.g. `service:web-development-services`) used to
+   * fetch admin-managed FAQs from the CMS and merge them into the page's
+   * FAQ block. Falls through silently if the API is unreachable so the
+   * static fallbacks still render.
+   */
+  faqPlacement?: string;
 }
 
 const SITE = "https://waplia.com";
@@ -153,6 +161,7 @@ export function DetailPageTemplate({
   relatedHeading = "Related",
   useCases = [],
   useCasesHeading = "Where this fits",
+  faqPlacement,
 }: Props) {
   const headline = page.h1 || page.title;
   const path = typeof window !== "undefined" ? window.location.pathname : "/";
@@ -193,7 +202,28 @@ export function DetailPageTemplate({
 
   // FAQs — render unconditionally. Fall back to generic page-aware Q&A
   // when the imported page didn't include any structured FAQ entries.
-  const faqs = page.faqs.length > 0 ? page.faqs : buildFallbackFaqs(headline, kicker);
+  // Admin-managed FAQs scoped to this page (via `faqPlacement`) are
+  // appended; deduped by question text so manual page-FAQs always win.
+  const baseFaqs = page.faqs.length > 0 ? page.faqs : buildFallbackFaqs(headline, kicker);
+  const [extraFaqs, setExtraFaqs] = useState<ImportedPage["faqs"]>([]);
+  useEffect(() => {
+    if (!faqPlacement) { setExtraFaqs([]); return; }
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}api/site-config/faqs?placement=${encodeURIComponent(faqPlacement)}`)
+      .then((r) => (r.ok ? r.json() : { faqs: [] }))
+      .then((d: { faqs?: Array<{ question: string; answer: string; placement?: string }> }) => {
+        if (cancelled) return;
+        // Only show FAQs explicitly placed on this page (server returns
+        // global ones too because of the OR clause; filter them out so
+        // global FAQs don't blow up every detail page).
+        const scoped = (d.faqs || []).filter((f) => f.placement === faqPlacement);
+        setExtraFaqs(scoped.map((f) => ({ question: f.question, answer: f.answer })));
+      })
+      .catch(() => { if (!cancelled) setExtraFaqs([]); });
+    return () => { cancelled = true; };
+  }, [faqPlacement]);
+  const seen = new Set(baseFaqs.map((f) => f.question.toLowerCase().trim()));
+  const faqs = [...baseFaqs, ...extraFaqs.filter((f) => !seen.has(f.question.toLowerCase().trim()))];
 
   const breadcrumb = {
     "@context": "https://schema.org",

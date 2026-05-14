@@ -45,6 +45,7 @@ export default function IndustryDetail() {
         page={page}
         kicker="Industries"
         kickerHref="/industries"
+        faqPlacement={`industry:${slug}`}
         ctaLabel={`Discuss ${item.name}`}
         related={related}
         relatedHeading="Other industries we serve"

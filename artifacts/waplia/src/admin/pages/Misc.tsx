@@ -168,23 +168,33 @@ export function TestimonialsPage() {
 }
 
 // ---------- FAQs ----------
-interface Faq { id: number; question: string; answer: string; category: string; isPublished: boolean; sortOrder: number }
+interface Faq { id: number; question: string; answer: string; category: string; placement: string; isPublished: boolean; sortOrder: number }
+const PLACEMENT_HINTS = ["", "global", "page:/contact", "page:/about", "service:web-development-services", "industry:education", "trending:ai-development"];
 export function FaqsPage() {
   const [items, setItems] = useState<Faq[]>([]);
-  const [draft, setDraft] = useState<Partial<Faq>>({ question: "", answer: "", category: "general", isPublished: true, sortOrder: 0 });
+  const [draft, setDraft] = useState<Partial<Faq>>({ question: "", answer: "", category: "general", placement: "", isPublished: true, sortOrder: 0 });
   async function load() { const d = await api.get<{ faqs: Faq[] }>("/admin/faqs"); setItems(d.faqs); }
   useEffect(() => { load(); }, []);
-  async function add() { if (!draft.question || !draft.answer) return; await api.post("/admin/faqs", draft); setDraft({ question: "", answer: "", category: "general", isPublished: true, sortOrder: 0 }); load(); }
+  async function add() { if (!draft.question || !draft.answer) return; await api.post("/admin/faqs", draft); setDraft({ question: "", answer: "", category: "general", placement: "", isPublished: true, sortOrder: 0 }); load(); }
   async function update(f: Faq, patch: Partial<Faq>) { await api.patch(`/admin/faqs/${f.id}`, patch); load(); }
   async function del(id: number) { if (!confirm("Delete?")) return; await api.del(`/admin/faqs/${id}`); load(); }
   return (
     <AdminLayout>
       <PageHeader title="FAQs" />
+      <p className="text-sm text-slate-400 mb-4">
+        Use <strong>placement</strong> to scope an FAQ to a specific public page (e.g. <code className="text-cyan-300">service:web-development-services</code>) or leave blank / use <code className="text-cyan-300">global</code> for the site-wide FAQ block.
+      </p>
       <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 mb-6">
         <div className="grid gap-3">
           <input placeholder="Question *" value={draft.question || ""} onChange={(e) => setDraft((p) => ({ ...p, question: e.target.value }))} className={inputCls} />
           <textarea placeholder="Answer *" value={draft.answer || ""} onChange={(e) => setDraft((p) => ({ ...p, answer: e.target.value }))} rows={3} className={inputCls} />
-          <input placeholder="Category" value={draft.category || ""} onChange={(e) => setDraft((p) => ({ ...p, category: e.target.value }))} className={inputCls} />
+          <div className="grid md:grid-cols-2 gap-3">
+            <input placeholder="Category" value={draft.category || ""} onChange={(e) => setDraft((p) => ({ ...p, category: e.target.value }))} className={inputCls} />
+            <input placeholder="Placement (e.g. global, service:slug)" list="faq-placement-list" value={draft.placement || ""} onChange={(e) => setDraft((p) => ({ ...p, placement: e.target.value }))} className={inputCls} />
+            <datalist id="faq-placement-list">
+              {PLACEMENT_HINTS.map((p) => <option key={p} value={p} />)}
+            </datalist>
+          </div>
           <button onClick={add} className={btnPrimary}>Add FAQ</button>
         </div>
       </div>
@@ -195,9 +205,11 @@ export function FaqsPage() {
               <div className="flex-1">
                 <input defaultValue={f.question} onBlur={(e) => update(f, { question: e.target.value })} className={`${inputCls} font-semibold mb-2`} />
                 <textarea defaultValue={f.answer} onBlur={(e) => update(f, { answer: e.target.value })} rows={3} className={inputCls} />
-                <div className="flex flex-wrap gap-3 text-xs mt-2">
+                <div className="flex flex-wrap gap-3 text-xs mt-2 items-center">
                   <label className="flex items-center gap-1"><input type="checkbox" defaultChecked={f.isPublished} onChange={(e) => update(f, { isPublished: e.target.checked })} /><span>Published</span></label>
-                  <input defaultValue={f.category} onBlur={(e) => update(f, { category: e.target.value })} className="px-2 py-0.5 bg-slate-950 border border-slate-700 rounded text-white text-xs" />
+                  <input defaultValue={f.category} placeholder="category" onBlur={(e) => update(f, { category: e.target.value })} className="px-2 py-0.5 bg-slate-950 border border-slate-700 rounded text-white text-xs" />
+                  <input defaultValue={f.placement} placeholder="placement" list="faq-placement-list" onBlur={(e) => update(f, { placement: e.target.value })} className="px-2 py-0.5 bg-slate-950 border border-slate-700 rounded text-white text-xs min-w-[180px]" />
+                  <input type="number" defaultValue={f.sortOrder} placeholder="order" onBlur={(e) => update(f, { sortOrder: Number(e.target.value) })} className="w-16 px-2 py-0.5 bg-slate-950 border border-slate-700 rounded text-white text-xs" />
                 </div>
               </div>
               <button onClick={() => del(f.id)} className={btnDanger}>Delete</button>

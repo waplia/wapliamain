@@ -46,6 +46,7 @@ export default function ServiceDetail() {
         page={page}
         kicker="Services"
         kickerHref="/services"
+        faqPlacement={`service:${slug}`}
         ctaLabel={`Get a quote for ${item.name}`}
         related={related}
         relatedHeading="Other services you may need"
