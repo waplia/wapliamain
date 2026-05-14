@@ -1,0 +1,375 @@
+Upgrade only the visual design layer of the current Waplia website.
+
+Do NOT change:
+
+* Content
+* URLs
+* SEO metadata
+* Page routes
+* Forms logic
+* Admin panel
+* Database
+* Existing page structure
+* Header/footer links
+
+Focus only on:
+
+* Modern visual elements
+* Better images
+* Premium icons
+* GIF-style animations
+* Animated graphics
+* Creative background elements
+* Futuristic UI polish
+* More colorful modern look
+
+MAIN GOAL
+
+Make the website look visually powerful, modern, futuristic, colorful, and premium.
+
+The focus should be on:
+
+* Elements
+* Images
+* Icons
+* Animated graphics
+* Moving visuals
+* Background animations
+* Creative UI decorations
+* High-impact modern presentation
+
+The website should not look basic or static.
+
+VISUAL ELEMENTS TO ADD
+
+Add modern creative elements across homepage and inner pages:
+
+* Floating gradient blobs
+* Animated mesh gradients
+* Aurora backgrounds
+* Glowing circles
+* Abstract 3D shapes
+* Futuristic grid backgrounds
+* Moving dots/particles
+* Curved section dividers
+* Gradient line patterns
+* Neon glow borders
+* Floating mini cards
+* Decorative code blocks
+* Floating dashboard widgets
+* App screen mockups
+* Mobile screen mockups
+* Browser window mockups
+* AI/automation style visuals
+* Software workflow graphics
+* Gradient icon boxes
+* Tech orbit visuals
+* Animated arrows
+* Animated connection lines
+* Animated wave backgrounds
+
+These elements should make the website feel alive and premium.
+
+IMAGE / CREATIVE UPGRADE
+
+Replace basic visuals with high-quality modern creatives.
+
+Use or create:
+
+* Futuristic software illustrations
+* SaaS dashboard mockups
+* Mobile app mockups
+* Website design mockups
+* Abstract 3D technology visuals
+* Isometric development illustrations
+* AI automation graphics
+* Cloud/server graphics
+* Digital marketing graphics
+* CRM/software dashboard visuals
+* App development visuals
+* UI/UX wireframe visuals
+* Cyber/secure tech visuals
+* Global delivery/location visuals
+
+Avoid:
+
+* Cheap stock images
+* Random people photos
+* Low-quality icons
+* Boring flat images
+* Generic placeholder visuals
+
+All images should:
+
+* Match brand colors
+* Look premium
+* Be optimized
+* Have alt text
+* Load fast
+* Work on mobile
+
+ICONS UPGRADE
+
+Upgrade all service, industry, feature, and process icons.
+
+Icons should be:
+
+* Colorful
+* Modern
+* Consistent
+* Gradient-based
+* High-quality
+* Tech-style
+* Not basic black outline icons
+
+Use icons for:
+
+* Services
+* Industries
+* Features
+* Process steps
+* Technology stack
+* Benefits
+* Contact details
+* Locations
+* Blog categories
+* FAQ/support areas
+
+Add hover effects to icons:
+
+* Glow
+* Scale
+* Rotation
+* Gradient background
+* Soft shadow
+
+ANIMATION / GIF-STYLE MOTION
+
+Add subtle GIF-style animations and moving creative visuals.
+
+Use:
+
+* Lottie animations if suitable
+* CSS animated SVGs
+* Framer Motion animations
+* Looping micro animations
+* Animated icons
+* Floating mockups
+* Moving gradient blobs
+* Animated background mesh
+* Animated particles
+* Animated arrows
+* Animated lines between cards
+* Scroll reveal animations
+* Hover motion effects
+* Marquee tech stack
+* Infinite floating card movement
+* Typing/code animation if suitable
+* Animated orbit around technology icons
+
+Important:
+Animations should be smooth and premium, not childish.
+They should not slow the website.
+Do not overuse heavy GIF files.
+Prefer Lottie/SVG/CSS animations over large GIFs.
+
+HERO SECTION VISUAL UPGRADE
+
+Make hero section much more attractive.
+
+Add:
+
+* Large animated background
+* Floating SaaS dashboard mockup
+* Mobile app mockup
+* Animated service cards
+* Glowing gradient shapes
+* Abstract 3D elements
+* Animated code/AI cards
+* Modern trust badges
+* Gradient text highlight
+* Premium CTA buttons
+* Moving particles or subtle grid
+* Hero image/creative that clearly represents software/app development
+
+Hero must feel like a modern technology company, not a simple text section.
+
+SERVICE CARDS VISUAL UPGRADE
+
+Every service card should include:
+
+* Premium gradient icon
+* Small creative illustration or abstract shape
+* Hover glow
+* Motion lift effect
+* Gradient border
+* Better visual hierarchy
+* Modern CTA arrow
+
+Service cards should look colorful and high-end.
+
+INDUSTRY CARDS VISUAL UPGRADE
+
+Every industry card should include:
+
+* Industry-specific icon
+* Colorful visual style
+* Background pattern
+* Hover animation
+* Creative illustration feel
+
+Do not make industry cards plain.
+
+TECH STACK VISUAL UPGRADE
+
+Make tech stack section more dynamic.
+
+Add:
+
+* Logo chips
+* Animated marquee
+* Category tabs
+* Floating tech icons
+* Orbit animation if suitable
+* Dark glass panel
+* Gradient background
+* Subtle code background
+
+PROCESS SECTION VISUAL UPGRADE
+
+Make process section more creative.
+
+Add:
+
+* Animated timeline
+* Glowing step numbers
+* Icons for each step
+* Connecting animated lines
+* Hover effects
+* Alternating cards
+* Background elements
+
+CTA / CONTACT SECTION VISUAL UPGRADE
+
+Make CTA and contact form sections visually strong.
+
+Add:
+
+* Colorful gradient CTA panel
+* Floating icons
+* Modern form card
+* Glow button
+* Trust indicators
+* Background blobs
+* Animated arrow to form
+
+CONTACT DETAILS VISUAL UPGRADE
+
+Where contact details appear, add:
+
+* Modern contact cards
+* Phone/email/location icons
+* Map-style visual
+* Location badges
+* Global office visual elements
+
+FOOTER VISUAL UPGRADE
+
+Footer should remain compact but look premium.
+
+Add:
+
+* Dark gradient background
+* Glow top border
+* Better social icons
+* Better location visual
+* Small animated background element
+* Clean legal row
+* Compact CTA
+
+Do not add all services/industries in footer.
+
+INNER PAGE VISUAL UPGRADE
+
+Apply modern visuals to all pages:
+
+* Service pages
+* Industry pages
+* Trending solution pages
+* Hire developer pages
+* Blog pages
+* Contact page
+* About page
+
+Add:
+
+* Page hero visuals
+* Abstract background elements
+* Relevant icons
+* Modern section dividers
+* Better cards
+* More images/mockups
+* Better CTA visuals
+
+Do not change text content.
+
+MOBILE VISUAL UPGRADE
+
+Mobile must also look premium:
+
+* Better spacing
+* Visuals resized properly
+* Animations not breaking layout
+* No horizontal scroll
+* No overlapping floating elements
+* Cards stack beautifully
+* Hero looks strong on mobile
+
+PERFORMANCE RULES
+
+* Do not use heavy GIF files unless optimized
+* Prefer Lottie, SVG, CSS, and Framer Motion
+* Lazy load images/animations below fold
+* Use optimized WebP/SVG where possible
+* Keep Core Web Vitals strong
+* Avoid animation jank
+* Avoid huge libraries if not required
+
+QUALITY CHECK
+
+Before completing, verify:
+
+* Website looks visually upgraded
+* More elements are visible
+* More images/creatives are added
+* Icons are upgraded
+* Hero has strong animated visuals
+* Service cards look premium
+* Industry cards look premium
+* Tech stack looks dynamic
+* CTA/contact sections look modern
+* Footer looks compact but premium
+* Inner pages are visually improved
+* Animations work smoothly
+* Mobile layout is clean
+* No content changed
+* No routes changed
+* No SEO changed
+* No forms broken
+* No admin broken
+* No broken images
+
+FINAL RESULT
+
+The website should feel much more:
+
+* Modern
+* Futuristic
+* Colorful
+* Animated
+* Creative
+* Premium
+* High-tech
+* Attractive
+
+Focus mainly on elements, images, icons, animations, creative graphics, and modern frontend polish.

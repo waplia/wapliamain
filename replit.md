@@ -43,3 +43,6 @@ _Populate as you build — sharp edges, "always run X before Y" rules._
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+
+## Admin panel
+Lightweight CMS lives at `/admin` of the waplia app. See `artifacts/waplia/ADMIN_README.md` for module overview, bootstrap credentials, and CRM webhook payload format. Backed by `@workspace/api-server` routes under `/api/admin/*`, `/api/leads`, and `/api/site-config/*`.

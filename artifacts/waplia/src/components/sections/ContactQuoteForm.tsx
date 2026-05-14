@@ -73,13 +73,17 @@ export function ContactQuoteForm({
 
     setStatus("submitting");
 
-    // STUB endpoint — the project does not yet have a real contact API.
-    // We attempt POST /api/contact (so a future server-side handler will
-    // automatically pick up submissions); on any failure we fall back to
-    // a prefilled mailto so the visitor's enquiry is never silently lost.
+    // POST to the real lead intake on the API server. On any failure we
+    // fall back to a prefilled mailto so the visitor's enquiry is never
+    // silently lost. The honeypot field `website_url` is empty for real
+    // submissions and rejected server-side if filled.
     try {
-      const payload = Object.fromEntries(data.entries());
-      const res = await fetch("/api/contact", {
+      const payload = {
+        ...Object.fromEntries(data.entries()),
+        source: "contact-form",
+        pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+      };
+      const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
@@ -169,6 +173,15 @@ export function ContactQuoteForm({
           {subheading}
         </p>
       </div>
+      {/* Honeypot — hidden from real users, filled only by bots. */}
+      <input
+        type="text"
+        name="website_url"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field uid={uid} label="Full name" name="name" required inputCls={inputCls} labelCls={labelCls} error={errors.name} />
         <Field uid={uid} label="Email" name="email" type="email" required inputCls={inputCls} labelCls={labelCls} error={errors.email} />

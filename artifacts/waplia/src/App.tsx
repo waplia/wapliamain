@@ -30,6 +30,7 @@ const RefundPolicy = lazy(() => import("@/pages/legal/RefundPolicy"));
 const Disclaimer = lazy(() => import("@/pages/legal/Disclaimer"));
 const CookiePolicy = lazy(() => import("@/pages/legal/CookiePolicy"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+const AdminApp = lazy(() => import("@/admin/AdminApp"));
 
 const queryClient = new QueryClient();
 
@@ -47,7 +48,7 @@ function CareersRedirect() {
   return null;
 }
 
-function Router() {
+function PublicRouter() {
   return (
     <Suspense fallback={<RouteSkeleton />}>
       <Switch>
@@ -79,6 +80,26 @@ function Router() {
   );
 }
 
+/**
+ * Top-level router: the admin SPA lives at /admin/* and bypasses the public
+ * Layout (header / footer) entirely. All other routes render inside Layout.
+ */
+function RootRouter() {
+  const [location] = useLocation();
+  if (location === "/admin" || location.startsWith("/admin/")) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-slate-950 text-slate-400 flex items-center justify-center">Loading admin…</div>}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+  return (
+    <Layout>
+      <PublicRouter />
+    </Layout>
+  );
+}
+
 function App() {
   return (
     <HelmetProvider>
@@ -86,9 +107,7 @@ function App() {
         <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Layout>
-                <Router />
-              </Layout>
+              <RootRouter />
             </WouterRouter>
             <Toaster />
           </TooltipProvider>
