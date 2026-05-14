@@ -9,7 +9,7 @@ export default function ServiceDetail() {
   const [, params] = useRoute("/services/:slug");
   const slug = params?.slug ?? "";
   const item = ALL_SERVICES.find((s) => s.slug === slug);
-  const { page, loading } = useImportedPage(slug);
+  const { page, loading } = useImportedPage("services", slug);
 
   if (!item) return <NotInList type="Service" backHref="/services" backLabel="Browse all services" />;
   if (loading) return <RouteSkeleton />;

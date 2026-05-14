@@ -5,7 +5,7 @@ import { COMPANY } from "@/data/companyInfo";
 import { useImportedPage } from "@/lib/importedContent";
 
 export default function About() {
-  const { page } = useImportedPage("about-us");
+  const { page } = useImportedPage("static", "about-us");
   const introParagraphs = page?.intro ?? [];
   const sections = page?.sections ?? [];
 

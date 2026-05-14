@@ -9,7 +9,7 @@ export default function PortfolioDetail() {
   const [, params] = useRoute("/portfolio/:slug");
   const slug = params?.slug ?? "";
   const item = PORTFOLIO.find((p) => p.slug === slug);
-  const { page, loading } = useImportedPage(item?.importedSlug ?? "");
+  const { page, loading } = useImportedPage("portfolio", item?.importedSlug ?? "");
 
   if (!item) return <Missing />;
   if (loading) return <RouteSkeleton />;

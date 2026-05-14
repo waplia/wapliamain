@@ -1,14 +1,14 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { COMPANY } from "@/data/companyInfo";
-import { SERVICE_GROUPS, INDUSTRIES, HIRE_DEVELOPERS } from "@/data/canonical";
+import { SERVICE_GROUPS, INDUSTRIES, HIRE_DEVELOPERS, TRENDING_SOLUTIONS } from "@/data/canonical";
 
 export function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div>
             <Link href="/" className="flex items-center gap-2">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-base font-bold text-white">
                 W
@@ -57,27 +57,29 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Top Services</h4>
-            <ul className="space-y-2 text-sm">
-              {SERVICE_GROUPS.slice(0, 4).flatMap((g) => g.items.slice(0, 2)).slice(0, 8).map((it) => (
-                <li key={it.slug}>
-                  <Link href={`/services/${it.slug}`} className="hover:text-white">
-                    {it.name}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/services" className="font-semibold text-cyan-400 hover:text-cyan-300">
-                  All services →
-                </Link>
-              </li>
-            </ul>
+            <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Services</h4>
+            {SERVICE_GROUPS.map((g) => (
+              <div key={g.group} className="mb-4">
+                <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  {g.group}
+                </div>
+                <ul className="space-y-1 text-sm">
+                  {g.items.map((it) => (
+                    <li key={it.slug}>
+                      <Link href={`/services/${it.slug}`} className="hover:text-white">
+                        {it.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
           <div>
             <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Industries</h4>
-            <ul className="space-y-2 text-sm">
-              {INDUSTRIES.slice(0, 8).map((it) => (
+            <ul className="space-y-1 text-sm">
+              {INDUSTRIES.map((it) => (
                 <li key={it.slug}>
                   <Link href={`/industries/${it.slug}`} className="hover:text-white">
                     {it.name}
@@ -85,14 +87,24 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <h4 className="mb-4 mt-8 text-xs font-bold uppercase tracking-wider text-white">Hire Developers</h4>
+            <ul className="space-y-1 text-sm">
+              {HIRE_DEVELOPERS.map((it) => (
+                <li key={it.slug}>
+                  <Link href={`/hire/${it.slug}`} className="hover:text-white">
+                    {it.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>
-            <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Hire Developers</h4>
-            <ul className="space-y-2 text-sm">
-              {HIRE_DEVELOPERS.slice(0, 8).map((it) => (
+            <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-white">Trending Solutions</h4>
+            <ul className="space-y-1 text-sm">
+              {TRENDING_SOLUTIONS.map((it) => (
                 <li key={it.slug}>
-                  <Link href={`/hire/${it.slug}`} className="hover:text-white">
+                  <Link href={`/trending-solutions/${it.slug}`} className="hover:text-white">
                     {it.name}
                   </Link>
                 </li>

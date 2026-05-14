@@ -9,7 +9,7 @@ export default function IndustryDetail() {
   const [, params] = useRoute("/industries/:slug");
   const slug = params?.slug ?? "";
   const item = INDUSTRIES.find((s) => s.slug === slug);
-  const { page, loading } = useImportedPage(slug);
+  const { page, loading } = useImportedPage("industries", slug);
 
   if (!item) return <Missing href="/industries" label="Browse all industries" />;
   if (loading) return <RouteSkeleton />;

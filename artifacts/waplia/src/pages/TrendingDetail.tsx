@@ -9,7 +9,7 @@ export default function TrendingDetail() {
   const [, params] = useRoute("/trending-solutions/:slug");
   const slug = params?.slug ?? "";
   const item = TRENDING_SOLUTIONS.find((s) => s.slug === slug);
-  const { page, loading } = useImportedPage(slug);
+  const { page, loading } = useImportedPage("trending", slug);
 
   if (!item) return <Missing />;
   if (loading) return <RouteSkeleton />;

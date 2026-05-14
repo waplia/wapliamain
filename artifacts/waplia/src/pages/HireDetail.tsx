@@ -9,7 +9,7 @@ export default function HireDetail() {
   const [, params] = useRoute("/hire/:slug");
   const slug = params?.slug ?? "";
   const item = HIRE_DEVELOPERS.find((s) => s.slug === slug);
-  const { page, loading } = useImportedPage(slug);
+  const { page, loading } = useImportedPage("hire", slug);
 
   if (!item) return <Missing />;
   if (loading) return <RouteSkeleton />;

@@ -9,7 +9,7 @@ export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
   const slug = params?.slug ?? "";
   const post = BLOG_POSTS.find((p) => p.slug === slug);
-  const { page, loading } = useImportedPage(slug);
+  const { page, loading } = useImportedPage("blog", slug);
 
   if (!post) return <Missing />;
   if (loading) return <RouteSkeleton />;
