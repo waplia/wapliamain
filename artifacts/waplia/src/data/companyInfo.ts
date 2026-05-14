@@ -54,9 +54,9 @@ export const OFFICES: Office[] = [
     country: "United Arab Emirates",
     countryCode: "AE",
     type: "Branch",
-    line1: "Building A1, Office 65566",
-    line2: "IFZA Business Park, DDP, Dubai Silicon Oasis",
-    full: "Building A1, Office 65566, IFZA Business Park, DDP, Dubai Silicon Oasis, Dubai, United Arab Emirates",
+    line1: "Office 001, Building A1",
+    line2: "IFZA Business Park, DDP",
+    full: "Office 001, Building A1, IFZA Business Park, DDP, Dubai, UAE",
   },
   {
     key: "wyoming",
