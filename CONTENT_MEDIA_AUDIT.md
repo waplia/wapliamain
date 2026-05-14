@@ -340,3 +340,80 @@ _Generated audit of every detail slug across the four kinds. ✅ = has a `PageEn
 | `cluenex` | ⏳ |
 | `apitxt` | ⏳ |
 
+
+---
+
+## Blog upgrade (task #36)
+
+Lifts the blog from "text archive" to "real publication" for both live CMS
+posts and the 105 bundled imported posts.
+
+### Index page (`/blog`)
+- **Featured article hero** — first post in the unfiltered list is promoted
+  to a large two-column card with cover image, category chip, byline, and
+  CTA. Hidden when a search/filter is active so users always see what they
+  asked for.
+- **Real category chips** — derived from a new `data/blogCategoryMap.ts`
+  which exports `BLOG_CATEGORIES` (12 canonical labels) and
+  `categoryForBlogSlug(slug, title)`. Rule-based on slug/title keywords
+  with an explicit `OVERRIDES` table for edge cases; falls back to
+  "Industry Insights" so every post always has a category. Live CMS posts
+  with a curated `category` column win over the rule output.
+- **Pagination** — 12 cards per page with prev/next + first/last/neighbour
+  pagination strip; resets to page 1 whenever filters change.
+- **Card chrome** — every card now shows a category pill, byline and a
+  "Read →" affordance.
+- **Footer CTA** — "Want a deep dive on your own project?" so a 100+ post
+  archive doesn't dead-end.
+
+### Post detail page (`/blog/:slug`)
+- **In-body imagery** — `importedToHtml` injects a styled `<figure>` after
+  every section heading using a per-section image (precedence:
+  `page.sectionImages[i]` → `section.image` → hero for section 0). Result:
+  every imported post now renders at least one in-body image without
+  touching the 105 source JSONs. Editors can layer more later via the new
+  optional `sectionImages` / `section.image` fields on `ImportedPage`.
+- **Paragraph dedup** — many scraped posts repeat the same 6 paragraphs
+  verbatim across 5 sections. The synthesiser tracks seen paragraphs and
+  drops duplicates. Effect: posts that previously looked like padding now
+  read cleanly.
+- **Key-takeaway callout** — opens the body with a styled
+  `.blog-callout` block summarising the article (first sentence of the
+  second intro paragraph, no invented facts).
+- **Pro-tip callout** — mid-article, only when there are >3 sections, using
+  another existing intro paragraph.
+- **Pull-quote** — first intro paragraph rendered as a gradient-bordered
+  `<blockquote>` after section 1.
+- **Section dividers** — soft `.blog-divider` rules between sections.
+- **Header chip row** — category chip (links back to `/blog`), author
+  ("Waplia Team" for bundled, real value for CMS), real publish date
+  (CMS-only — never invented), and the existing read-time pill.
+- **JSON-LD** — `BlogPosting` now includes `articleSection: <category>`,
+  and `datePublished` / `dateModified` / `author` (`Person` type) when the
+  live CMS provides them; bundled posts keep the existing Organization
+  author and omit dates.
+
+### Typography
+- New `.blog-prose` class layered onto Tailwind `prose`:
+  - Gradient drop-cap on the first paragraph.
+  - Gradient underline after every `<h2>`.
+  - Fuchsia bullet markers on `<ul>`.
+  - Animated underline on `<a>` hover.
+  - Gradient-bordered, padded blockquote.
+  - Rounded, shadowed `<figure>` images with centred captions.
+- New `.blog-callout` and `.blog-callout--pro` skins, plus `.blog-divider`.
+
+### Schema additions (additive, optional)
+- `ImportedPage.sections[i].image?: string`
+- `ImportedPage.sectionImages?: Record<string, string>`
+  These let an editor attach inline imagery to any section without
+  changing the synthesiser. The 105 source JSON files are untouched —
+  posts fall back to the hero for the first section.
+
+### Constraints honoured
+- No fake publish dates introduced for the 105 bundled posts.
+- No invented author names — bundled posts show "Waplia Team".
+- Additive only: URLs, slugs, sitemap, FAQ JSON-LD, CMS overrides all
+  unchanged.
+- Animations gated on `prefers-reduced-motion` (inherited from the
+  existing `BlogArticleBody` motion configuration).

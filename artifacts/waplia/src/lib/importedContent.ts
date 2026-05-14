@@ -17,8 +17,12 @@ export interface ImportedPage {
   h1: string;
   hero?: string;
   intro: string[];
-  sections: Array<{ heading: string; paragraphs: string[]; items: string[] }>;
+  sections: Array<{ heading: string; paragraphs: string[]; items: string[]; image?: string }>;
   faqs: Array<{ question: string; answer: string }>;
+  // Optional per-section images keyed by section index (0-based). When
+  // present they take precedence over section.image and over the
+  // automatic in-body hero injection.
+  sectionImages?: Record<string, string>;
 }
 
 export type ImportedGroup =

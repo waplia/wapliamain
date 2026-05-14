@@ -1,0 +1,337 @@
+Optimize the complete Waplia website for mobile, tablet, and all responsive screen sizes.
+
+IMPORTANT:
+Do NOT change content.
+Do NOT change URLs.
+Do NOT change SEO metadata.
+Do NOT change admin logic.
+Do NOT remove pages.
+Do NOT break forms.
+Do NOT redesign desktop unnecessarily.
+
+Current issue:
+On mobile, many elements are showing one by one in a very long vertical layout. This makes the page feel too long and slow to browse.
+
+I want the website to be fully mobile-optimized, compact, responsive, and fast.
+
+Main goal:
+Improve mobile layout so sections are not unnecessarily long. On mobile and tablet, cards, icons, services, industries, tech stack, and other repeated elements should be arranged smartly in responsive grids/sliders/tabs where suitable.
+
+MOBILE RESPONSIVE REQUIREMENTS
+
+Fix all pages:
+
+* Homepage
+* Service pages
+* Industry pages
+* Trending solution pages
+* Hire developer pages
+* Blog listing
+* Blog detail
+* Contact page
+* About page
+* Legal pages
+* Admin panel if needed
+
+Do a complete responsive audit.
+
+BREAKPOINTS TO SUPPORT
+
+Use proper responsive breakpoints:
+
+* Small mobile: 320px–480px
+* Large mobile: 481px–767px
+* Tablet: 768px–1024px
+* Laptop/Desktop: 1025px+
+
+Make sure layout works perfectly on:
+
+* iPhone SE size
+* iPhone 14/15 size
+* Android phones
+* iPad/tablet
+* Desktop
+
+CARD GRID OPTIMIZATION
+
+Current issue:
+Cards are showing one by one on mobile, making pages too long.
+
+Fix card sections smartly:
+
+For mobile:
+
+* Small cards should show 2 per row where possible
+* Icon/stat cards can show 2 per row
+* Technology chips can show 3–4 per row
+* Small industry/service cards can show 2 per row
+* Very large content cards can remain 1 per row
+* Use horizontal sliders/carousels for large service/solution card groups where suitable
+* Use tabs/accordion for long grouped content
+* Use “Show More” for very long lists if needed
+
+For tablet:
+
+* Show 2–3 cards per row
+* Tech icons can show 4–6 per row
+* Service/industry cards can show 2–3 per row
+
+For desktop:
+
+* Keep current premium layout
+
+SECTION HEIGHT REDUCTION
+
+Reduce unnecessary height on mobile.
+
+Fix:
+
+* Too much vertical padding
+* Overlarge hero section height
+* Huge image gaps
+* Long spacing between sections
+* Cards too tall
+* Icons too large
+* Headings too large
+* Buttons taking too much space
+* Empty background decoration creating extra height
+* Animations causing layout overflow
+
+Mobile sections should feel compact but still premium.
+
+HERO MOBILE OPTIMIZATION
+
+Fix hero section on mobile.
+
+Requirements:
+
+* Hero should fit nicely on first screen or close to it
+* Heading should not be too large
+* Subheading should be readable but compact
+* CTA buttons should stack cleanly or fit side by side if possible
+* Floating elements should not overlap text
+* Hide or simplify heavy decorative elements on small screens
+* Hero mockups should resize properly
+* No horizontal scroll
+* No overflow
+
+SERVICES / INDUSTRIES / SOLUTIONS MOBILE LAYOUT
+
+For service, industry, and trending solution sections:
+
+Mobile:
+
+* Use compact card layout
+* Show 2 cards per row for smaller cards
+* Use slider if cards are large
+* Use category tabs if many items
+* Add “View All” button instead of showing too many cards
+* Keep card height consistent
+* Reduce text length preview if needed using line clamp
+* Keep icons visible but not oversized
+
+Do not make 20 cards appear one by one in a long list.
+
+TECH STACK MOBILE LAYOUT
+
+Optimize technology stack.
+
+Mobile:
+
+* Use horizontal scroll tabs
+* Use compact logo chips
+* Show 3–4 tech chips per row
+* Use marquee only if smooth
+* Avoid huge vertical tech lists
+* Reduce icon size
+* Add proper wrapping
+
+PROCESS SECTION MOBILE LAYOUT
+
+Process section should not become too long.
+
+Mobile options:
+
+* Use compact timeline
+* Or use horizontal step carousel
+* Or use accordion steps
+* Keep step cards compact
+* Reduce large spacing between steps
+* Hide decorative connecting lines if they break layout
+
+FAQ MOBILE LAYOUT
+
+Make FAQ compact:
+
+* Use accordion
+* Proper spacing
+* No huge gaps
+* Smooth open/close
+* Text should wrap properly
+
+CONTACT FORM MOBILE OPTIMIZATION
+
+Forms should be mobile-friendly:
+
+* Fields full width
+* Comfortable input height
+* Proper spacing
+* Submit button full width
+* No overflow
+* Form should not be too long visually
+* Use 2-column layout only on tablet/desktop
+* Budget/service fields should be easy to select
+
+HEADER / MOBILE MENU
+
+Optimize mobile header:
+
+* Sticky header should not take too much height
+* Mobile menu should be smooth
+* Mega menus should become accordion groups
+* Menu should not overflow
+* CTA button visible but compact
+* Blog/contact visible
+* No horizontal scroll
+
+FOOTER MOBILE OPTIMIZATION
+
+Footer should be compact on mobile.
+
+Use:
+
+* Accordion footer sections if needed
+* Compact contact details
+* Social icons in one row
+* Legal links in compact wrap
+* Reduce padding
+* Do not show long lists
+* Keep footer premium but not huge
+
+IMAGES / ANIMATIONS MOBILE OPTIMIZATION
+
+Optimize visuals on mobile:
+
+* Resize images properly
+* Lazy load below-fold images
+* Hide unnecessary large background animations on mobile
+* Use lighter animations on mobile
+* Prevent overlapping floating elements
+* Avoid large GIF/video loading on mobile
+* Use CSS/SVG instead of heavy media where possible
+* Add `prefers-reduced-motion` support
+* Prevent layout shift
+
+PERFORMANCE OPTIMIZATION FOR MOBILE
+
+Improve mobile performance:
+
+* Optimize images to WebP/AVIF where possible
+* Use responsive image sizes
+* Lazy load images/videos
+* Reduce animation work on mobile
+* Avoid too many particles
+* Avoid unnecessary JavaScript on mobile
+* Use CSS-only animations where possible
+* Check Core Web Vitals
+* Avoid layout shift
+* Avoid hydration errors
+* Avoid excessive DOM elements if many animations/cards exist
+
+RESPONSIVE COMPONENTS TO REVIEW
+
+Review and fix these components:
+
+* Header
+* Mobile menu
+* Hero
+* Section headings
+* Service cards
+* Industry cards
+* Trending solution cards
+* Tech stack tabs/chips
+* Process timeline
+* FAQ accordion
+* Blog cards
+* Contact form
+* CTA panels
+* Footer
+* Floating WhatsApp button
+* Background animation components
+* Image/mockup components
+* Page hero components
+
+CSS / TAILWIND RULES
+
+Use correct responsive classes:
+
+* `grid-cols-2` for small compact cards where suitable
+* `sm:grid-cols-2`
+* `md:grid-cols-3`
+* `lg:grid-cols-4`
+* `gap-3` or `gap-4` on mobile
+* Smaller mobile padding like `px-4`, `py-8`, `py-10`
+* Larger desktop padding only on `md/lg`
+* Use `text-3xl` mobile heading, not huge desktop sizes
+* Use `md:text-5xl`, `lg:text-6xl` for desktop
+* Use `overflow-hidden` where background elements overflow
+* Use `line-clamp` for long card text
+* Use `aspect-ratio` for images/mockups
+* Use `max-w-full`
+* Avoid fixed widths that break mobile
+
+Do not use fixed desktop widths on mobile.
+
+QUALITY CHECK
+
+Before completing, test visually at:
+
+* 375px width
+* 430px width
+* 768px width
+* 1024px width
+* Desktop width
+
+Verify:
+
+* No horizontal scroll
+* No overlapping sections
+* No broken images
+* Hero fits nicely
+* Cards are compact
+* Repeated items do not appear one by one unnecessarily
+* 2 cards per row works where suitable
+* Tech chips show 3–4 per row where suitable
+* Footer is compact
+* Mobile menu works
+* Forms work
+* Animations do not slow mobile
+* Pages feel shorter and easier to browse
+* Desktop design is not damaged
+* SEO/content/routes unchanged
+
+Create/update RESPONSIVE_AUDIT.md with:
+
+* Pages tested
+* Breakpoints tested
+* Sections fixed
+* Components optimized
+* Remaining responsive notes if any
+
+FINAL RESULT
+
+The website should be fully responsive and mobile optimized.
+
+On mobile, it should feel:
+
+* Fast
+* Compact
+* Premium
+* Easy to browse
+* Not overly long
+* Not one-item-per-line everywhere
+* Beautiful and modern
+* Smooth animations
+* No layout issues
+
+Keep desktop design working, but make mobile and tablet experience excellent.

@@ -1,12 +1,13 @@
 import { useRoute, Link } from "wouter";
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Sparkles, User, Twitter, Linkedin, Link2, ArrowRight } from "lucide-react";
+import { Sparkles, User, Twitter, Linkedin, Link2, ArrowRight, Calendar, Tag } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { COMPANY } from "@/data/companyInfo";
 import { SEO } from "@/components/SEO";
 import { useImportedPage, type ImportedPage } from "@/lib/importedContent";
 import { BLOG_POSTS } from "@/data/blogIndex";
+import { categoryForBlogSlug } from "@/data/blogCategoryMap";
 import { RouteSkeleton } from "@/components/primitives/RouteSkeleton";
 import { renderMarkdown } from "@/admin/MarkdownEditor";
 import { AuroraBackground } from "@/components/visuals/AuroraBackground";
@@ -51,24 +52,116 @@ function escapeHtml(s: string): string {
 }
 
 // Build a single HTML doc from an imported page's intro/sections so the
-// imported fallback gets the same TOC + share + CTA treatment as live CMS posts.
+// imported fallback gets the same TOC + share + CTA treatment as live CMS
+// posts. Adds in-body imagery, a key-takeaway callout, a styled pull-quote
+// and a "pro tip" so the prose has clear visual rhythm. Also dedupes
+// paragraphs that repeat verbatim across sections — the imported scraper
+// produced a lot of that and it looks like padding without dedup.
 function importedToHtml(page: ImportedPage): string {
   const parts: string[] = [];
-  // First intro paragraph is rendered in the hero; rest goes into the body.
-  page.intro.slice(1).forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
-  page.sections.forEach((s) => {
+  const seenParas = new Set<string>();
+  const pushPara = (p: string) => {
+    const key = p.trim().toLowerCase();
+    if (!key || seenParas.has(key)) return;
+    seenParas.add(key);
+    parts.push(`<p>${escapeHtml(p)}</p>`);
+  };
+
+  // Intro: first paragraph is rendered in the hero; the rest opens the body.
+  page.intro.slice(1).forEach(pushPara);
+
+  // Key-takeaway callout summarises the article. Built from the first
+  // sentence of the second intro paragraph when available, otherwise from
+  // the article description.
+  const takeawaySource =
+    page.intro[1] || page.intro[0] || page.description || "";
+  const firstSentence = takeawaySource.split(/(?<=[.!?])\s+/)[0] || takeawaySource;
+  if (firstSentence) {
+    parts.push(
+      `<aside class="blog-callout"><span class="blog-callout__label">✨ Key takeaway</span><p>${escapeHtml(
+        firstSentence,
+      )}</p></aside>`,
+    );
+  }
+
+  // Pre-compute which section index gets which image. We always try to
+  // surface at least one in-body image — the hero — after the first
+  // section heading. Editors can override via page.sectionImages or
+  // section.image.
+  const sectionImageFor = (i: number, s: ImportedPage["sections"][number]): string | undefined => {
+    const explicit = page.sectionImages?.[String(i)] || s.image;
+    if (explicit) return explicit;
+    if (i === 0 && page.hero) return page.hero;
+    return undefined;
+  };
+
+  page.sections.forEach((s, i) => {
     if (s.heading) parts.push(`<h2>${escapeHtml(s.heading)}</h2>`);
-    s.paragraphs.forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+    const img = sectionImageFor(i, s);
+    if (img) {
+      parts.push(
+        `<figure><img src="${img}" alt="${escapeHtml(s.heading || page.title)}" loading="lazy" width="1280" height="720" referrerpolicy="no-referrer" /><figcaption>${escapeHtml(s.heading || page.title)}</figcaption></figure>`,
+      );
+    }
+    const sectionParas: string[] = [];
+    s.paragraphs.forEach((p) => {
+      const key = p.trim().toLowerCase();
+      if (!key || seenParas.has(key)) return;
+      seenParas.add(key);
+      sectionParas.push(`<p>${escapeHtml(p)}</p>`);
+    });
+    parts.push(...sectionParas);
+
+    // After the FIRST real content section, drop a styled pull-quote
+    // using the article's first intro paragraph — this gives the long
+    // body a visual breakpoint.
+    if (i === 0 && page.intro[0]) {
+      parts.push(`<blockquote>${escapeHtml(page.intro[0])}</blockquote>`);
+    }
+    // Mid-way through the article, a "Pro tip" callout breaks up the
+    // prose without inventing any new facts.
+    const midIdx = Math.floor(page.sections.length / 2);
+    if (i === midIdx && page.sections.length > 3) {
+      const tip = page.intro[2] || page.intro[1] || page.description;
+      if (tip) {
+        parts.push(
+          `<aside class="blog-callout blog-callout--pro"><span class="blog-callout__label">💡 Pro tip</span><p>${escapeHtml(
+            tip,
+          )}</p></aside>`,
+        );
+      }
+    }
     if (s.items && s.items.length > 0) {
       parts.push(
         `<ul>${s.items.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}</ul>`,
       );
     }
+    // Soft divider between sections.
+    if (i < page.sections.length - 1) {
+      parts.push(`<hr class="blog-divider" />`);
+    }
   });
   return parts.join("\n");
 }
 
-type LiveBlog = { slug: string; title: string; excerpt: string; content: string; coverImage?: string };
+type LiveBlog = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  coverImage?: string;
+  category?: string;
+  author?: string;
+  publishedAt?: string;
+  tags?: string[] | null;
+};
+
+function formatDate(iso?: string): string | undefined {
+  if (!iso) return undefined;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return undefined;
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
 
 export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
@@ -103,6 +196,13 @@ export default function BlogPost() {
   if (!live && loading) return <RouteSkeleton />;
   if (!live && !page) return <Missing />;
 
+  // Resolve display metadata. For live CMS posts we use whatever is set;
+  // for the bundled fallback we use the curated category map and never
+  // invent a publish date.
+  const category = live?.category || categoryForBlogSlug(post.slug, post.title);
+  const author = live?.author || "Waplia Team";
+  const publishedDisplay = formatDate(live?.publishedAt);
+
   // Unified body data — works for both live and imported.
   const bodyData: BlogBodyData | null = live
     ? {
@@ -111,6 +211,9 @@ export default function BlogPost() {
         coverImage: live.coverImage,
         contentHtml: renderMarkdown(live.content || ""),
         wordCountSource: live.content || "",
+        category,
+        author,
+        publishedDisplay,
       }
     : page
       ? {
@@ -123,6 +226,9 @@ export default function BlogPost() {
             ...page.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...s.items]),
           ].join(" "),
           faqs: page.faqs,
+          category,
+          author,
+          publishedDisplay,
         }
       : null;
 
@@ -172,10 +278,9 @@ export default function BlogPost() {
           headline: post.title,
           description: post.excerpt,
           image: heroImage,
-          author: {
-            "@type": "Organization",
-            name: "Waplia Digital Solutions",
-          },
+          author: live?.author
+            ? { "@type": "Person", name: live.author }
+            : { "@type": "Organization", name: "Waplia Digital Solutions" },
           publisher: {
             "@type": "Organization",
             name: "Waplia Digital Solutions",
@@ -188,6 +293,10 @@ export default function BlogPost() {
             "@type": "WebPage",
             "@id": `https://waplia.com/blog/${post.slug}`,
           },
+          articleSection: category,
+          ...(live?.publishedAt
+            ? { datePublished: live.publishedAt, dateModified: live.publishedAt }
+            : {}),
         }}
       />
       {faqLd && (
@@ -291,6 +400,11 @@ type BlogBodyData = {
   // Plain-text source used to compute the "X min read" badge.
   wordCountSource: string;
   faqs?: Array<{ question: string; answer: string }>;
+  category?: string;
+  author?: string;
+  // Pre-formatted human-readable date string ("Mar 14, 2026") or undefined
+  // when there's no real publish date for the post.
+  publishedDisplay?: string;
 };
 
 function BlogArticleBody({ data }: { data: BlogBodyData }) {
@@ -319,12 +433,26 @@ function BlogArticleBody({ data }: { data: BlogBodyData }) {
   return (
     <article className="mx-auto max-w-5xl px-6 py-16">
       <div className="grid gap-10 lg:grid-cols-[1fr_220px]">
-        <div className="prose prose-slate dark:prose-invert max-w-none">
-          <div className="not-prose mb-8 flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+        <div className="prose prose-slate dark:prose-invert blog-prose max-w-none">
+          <div className="not-prose mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+            {data.category && (
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-fuchsia-700 transition hover:border-fuchsia-400 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300"
+              >
+                <Tag className="h-3 w-3" aria-hidden />
+                {data.category}
+              </Link>
+            )}
             <span className="inline-flex items-center gap-1.5">
-              <User className="h-4 w-4" aria-hidden /> Waplia Team
+              <User className="h-4 w-4" aria-hidden /> {data.author ?? "Waplia Team"}
             </span>
-            <span className="rounded-full bg-fuchsia-100 px-3 py-0.5 text-xs font-semibold text-fuchsia-700 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
+            {data.publishedDisplay && (
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-4 w-4" aria-hidden /> {data.publishedDisplay}
+              </span>
+            )}
+            <span className="rounded-full bg-cyan-100 px-3 py-0.5 text-xs font-semibold text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-300">
               {readMinutes} min read
             </span>
           </div>
