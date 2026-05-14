@@ -63,11 +63,18 @@ const CMS_KIND_BY_GROUP: Partial<Record<ImportedGroup, string>> = {
   hire: "hire",
 };
 
+function getPreviewToken(): string {
+  if (typeof window === "undefined") return "";
+  const t = new URLSearchParams(window.location.search).get("preview");
+  return t ? `?preview=${encodeURIComponent(t)}` : "";
+}
+
 async function fetchCmsPage(group: ImportedGroup, slug: string): Promise<ImportedPage | undefined> {
   const kind = CMS_KIND_BY_GROUP[group];
   if (!kind) return undefined;
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}api/site-config/cms/${kind}/${encodeURIComponent(slug)}`);
+    const qs = getPreviewToken();
+    const res = await fetch(`${import.meta.env.BASE_URL}api/site-config/cms/${kind}/${encodeURIComponent(slug)}${qs}`);
     if (!res.ok) return undefined;
     const data = (await res.json()) as { page?: ImportedPage };
     return data.page;
@@ -82,7 +89,12 @@ export async function loadImportedPage(
   slug: string,
 ): Promise<ImportedPage | undefined> {
   const groups = Array.isArray(group) ? group : [group];
-  const key = `${groups.join("|")}/${slug}`;
+  // Include the preview token in the cache key so a draft preview load is
+  // never returned to a non-preview visitor (and vice versa).
+  const previewKey = typeof window !== "undefined"
+    ? new URLSearchParams(window.location.search).get("preview") || ""
+    : "";
+  const key = `${groups.join("|")}/${slug}${previewKey ? `::p=${previewKey}` : ""}`;
   if (key in cache) return cache[key];
   // Try the CMS first for groups that have an API equivalent. If absent or
   // the network fails, fall through to the bundled static JSON so the
@@ -113,7 +125,10 @@ export function useImportedPage(
   slug: string,
 ): { page: ImportedPage | undefined; loading: boolean } {
   const groups = Array.isArray(group) ? group : [group];
-  const key = `${groups.join("|")}/${slug}`;
+  const previewKey = typeof window !== "undefined"
+    ? new URLSearchParams(window.location.search).get("preview") || ""
+    : "";
+  const key = `${groups.join("|")}/${slug}${previewKey ? `::p=${previewKey}` : ""}`;
   const [page, setPage] = useState<ImportedPage | undefined>(() => cache[key]);
   const [loading, setLoading] = useState<boolean>(!(key in cache));
 
